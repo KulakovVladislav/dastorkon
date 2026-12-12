@@ -146,6 +146,14 @@ def test_phe_shares_add_to_100():
         assert phe_shares(dish_lines).sum() == 100
 
 
+def test_second_cuisine_uses_the_same_calculation():
+    """The Latin American recipes pass the checks and get ordered ranges."""
+    recipes, ingredients, factors, dish_names = load_data("recipes_latam.csv", "dish_names_latam.csv")
+    table = dish_table(recipes, ingredients, factors, dish_names)
+    assert len(table) == 3
+    assert (table["phe_low"] <= table["phe_mid"]).all() and (table["phe_mid"] <= table["phe_high"]).all()
+
+
 if __name__ == "__main__":
     tests = [value for name, value in list(globals().items()) if name.startswith("test_")]
     for test in tests:

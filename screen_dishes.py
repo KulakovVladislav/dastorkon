@@ -14,11 +14,11 @@ USDA_PAGE = "https://fdc.nal.usda.gov/fdc-app.html#/food-details/{}/nutrients"
 
 
 def dish_label(row):
-    """Name in three languages."""
-    return f"{row['en']} · {row['ru']} · {row['ky']}"
+    """Name in the languages we have."""
+    return " · ".join(str(row[key]) for key in ["en", "ru", "ky"] if pd.notna(row[key]) and row[key] != "")
 
 
-def show_answers(dish):
+def show_answers(dish, removed_food):
     """Two cards: the family dish and the child's version."""
     left, right = st.columns(2)
     notes = [f"cautious end of our range: {whole_grams(dish['exchange_g_cautious'])}–{whole_grams(dish['exchange_g_max'])} g",
@@ -33,7 +33,7 @@ def show_answers(dish):
     with right:
         heading = "Cooked separately without meat, egg, pulses"
         if "mostly_meat" in str(dish["flags"]):
-            answer_card(heading, "mostly meat", ["no child's version: over 40% of the raw weight would be removed"])
+            answer_card(heading, f"mostly {removed_food}", ["no child's version: over 40% of the raw weight would be removed"])
         else:
             answer_card(heading, f"≈ {whole_grams(dish['child_exchange_g_cautious'])} g",
                         [f"range: {whole_grams(dish['child_exchange_g_cautious'])}–"
@@ -79,7 +79,7 @@ def show_chart(dishes):
     st.altair_chart(bars + points)
 
 
-def show_all_dishes(dishes):
+def show_all_dishes(dishes, table_file, removed_food):
     """Table or chart of all dishes, with a download button."""
     st.subheader("All dishes")
     view = st.radio("View", ["Table", "Chart"], horizontal=True, label_visibility="collapsed")
@@ -92,28 +92,30 @@ def show_all_dishes(dishes):
             rows.append({"dish": dish_label(dish), "Phe/100 g": f"({dish['phe_mid']:.0f})",
                          "range": f"{dish['phe_low']:.0f}–{dish['phe_high']:.0f}",
                          "g / exch.": f"{whole_grams(dish['exchange_g_cautious'])}",
-                         "no meat, g": "mostly meat" if pd.isna(child) else f"{whole_grams(child)}",
+                         "no meat, g": f"mostly {removed_food}" if pd.isna(child) else f"{whole_grams(child)}",
                          "recipes": dish["n_recipes"]})
         st.table(pd.DataFrame(rows).set_index("dish"))  # st.table переносит строки: видны все колонки
     st.caption("Brackets mark calculated values. Grams per exchange use the upper Phe value.")
-    with open("output/dastorkon_phe_table.csv", "rb") as f:
-        st.download_button("Download data (CSV)", f.read(), "dastorkon_phe_table.csv", "text/csv")
+    with open("output/" + table_file, "rb") as f:
+        st.download_button("Download data (CSV)", f.read(), table_file, "text/csv")
 
 
-def show_dishes(dishes, lines):
+def show_dishes(dishes, lines, table_file, central_asia):
     """The whole tab."""
     ids = list(dishes["dish"])
     labels = {row["dish"]: dish_label(row) for _, row in dishes.iterrows()}
-    chosen = st.selectbox("Dish", ids, index=ids.index("plov"), format_func=labels.get)
+    chosen = st.selectbox("Dish", ids, index=ids.index("plov") if central_asia else 0, format_func=labels.get)
     dish = dishes.set_index("dish").loc[chosen]
-    show_answers(dish)
+    removed_food = "meat" if central_asia else "pulses"  # в gallo pinto убирают бобы, не мясо
+    show_answers(dish, removed_food)
     show_caveat()
     show_shares(lines[lines["dish"] == chosen], dish["en"])
     source_line(dish["n_recipes"])
-    st.download_button("Kitchen card (in Russian)", card_html(dish, datetime.date.today().isoformat()),
-                       f"dastorkon_{chosen}.html", "text/html")
+    if central_asia:  # памятка на русском есть только для блюд Центральной Азии
+        st.download_button("Kitchen card (in Russian)", card_html(dish, datetime.date.today().isoformat()),
+                           f"dastorkon_{chosen}.html", "text/html")
     with st.expander("How this number is calculated"):
         dish_lines = lines[lines["dish"] == chosen].copy()
         dish_lines["fdc_id_link"] = dish_lines["fdc_mid"].map(USDA_PAGE.format)
         show_lines(dish_lines)
-    show_all_dishes(dishes)
+    show_all_dishes(dishes, table_file, removed_food)

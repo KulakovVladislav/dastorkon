@@ -21,7 +21,9 @@ def load_data():
     """Read the ready tables once."""
     dishes = pd.read_csv("output/dastorkon_phe_table.csv")
     lines = pd.read_csv("output/dastorkon_lines.csv", keep_default_na=False)
-    return dishes, lines, load_inputs()
+    latam = (pd.read_csv("output/latam_phe_table.csv"),
+             pd.read_csv("output/latam_lines.csv", keep_default_na=False))
+    return dishes, lines, load_inputs(), latam
 
 
 def show_sidebar():
@@ -31,6 +33,17 @@ def show_sidebar():
         st.caption("USDA SR Legacy snapshot: April 2018 release.")
         st.markdown(f"[Code and data]({REPO})")
         st.caption("IndiBros, Bishkek · #BlindSpot2026")
+
+
+def show_cuisine(dishes, lines, latam):
+    """The Cuisine switch above the Dishes tab."""
+    cuisine = st.radio("Cuisine", ["Central Asia", "Latin America"], horizontal=True)
+    if cuisine == "Central Asia":
+        show_dishes(dishes, lines, "dastorkon_phe_table.csv", True)
+    else:
+        st.info(f"Method test, {len(latam[0])} dishes: the same formulas on other recipes. Recipes not reviewed. "
+                "Our checks cover Central Asian dishes only.")
+        show_dishes(latam[0], latam[1], "latam_phe_table.csv", False)
 
 
 def main():
@@ -47,14 +60,14 @@ def main():
         st.error("Data files not found. Run python phe.py first.")
         st.stop()
     try:
-        dishes, lines, inputs = load_data()
+        dishes, lines, inputs, latam = load_data()
     except DataError as error:
         st.error(f"Data problem:\n\n{error}")
         st.stop()
     dishes_tab, my_tab, check_tab, evaluation_tab, data_tab = st.tabs(
         ["Dishes", "My recipe", "Check a number", "Evaluation", "Data & method"])
     with dishes_tab:
-        show_dishes(dishes, lines)
+        show_cuisine(dishes, lines, latam)
     with my_tab:
         show_my_recipe(*inputs)
     with check_tab:

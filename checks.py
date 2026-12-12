@@ -93,9 +93,11 @@ def check_data(recipes, ingredients, dish_names, factors, file_name="recipes.csv
 def main():
     """Check the real data files."""
     ingredients = read_text_csv("data/ingredients.csv")
-    dish_names = read_text_csv("data/dish_names.csv")
     factors = read_text_csv("data/factors.csv")
-    for name in ["recipes.csv", "school_card_370.csv"]:
+    files = [("recipes.csv", "dish_names.csv"), ("school_card_370.csv", "dish_names.csv"),
+             ("recipes_latam.csv", "dish_names_latam.csv")]
+    for name, names_file in files:
+        dish_names = read_text_csv("data/" + names_file)
         recipes = read_text_csv("data/" + name)
         check_data(recipes, ingredients, dish_names, factors, name)
         print(f"data OK: {name}: {len(recipes)} recipe lines, {recipes['dish'].nunique()} dishes")

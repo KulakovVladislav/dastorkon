@@ -12,11 +12,11 @@ YIELD_LEVEL = {"low": "high", "mid": "mid", "high": "low"}
 NUMBER_COLUMNS = ["phe_low", "phe_mid", "phe_high", "protein_low", "protein_mid", "protein_high"]
 
 
-def load_data(recipe_file="recipes.csv"):
+def load_data(recipe_file="recipes.csv", names_file="dish_names.csv"):
     """Read, check and convert the input tables."""
     recipes = read_text_csv("data/" + recipe_file)
     ingredients = read_text_csv("data/ingredients.csv")
-    dish_names = read_text_csv("data/dish_names.csv")
+    dish_names = read_text_csv("data/" + names_file)
     factors = read_text_csv("data/factors.csv")
     check_data(recipes, ingredients, dish_names, factors, recipe_file)
     recipes["grams"] = recipes["grams"].astype(float)
@@ -172,17 +172,25 @@ def lab_share(recipes, ingredients):
     return (with_phe["phe_derivation"] == "A").sum(), len(used)
 
 
+def write_tables(recipes, ingredients, factors, dish_names, dishes_file, lines_file):
+    """Calculate one cuisine and write its two tables."""
+    dishes = dish_table(recipes, ingredients, factors, dish_names)
+    dishes.round(3).to_csv("output/" + dishes_file, index=False, encoding="utf-8-sig")
+    lines = line_table(recipes, ingredients, factors)
+    lines.round(3).to_csv("output/" + lines_file, index=False, encoding="utf-8-sig")
+    print(f"wrote output/{dishes_file}: {len(dishes)} dishes, {len(lines)} recipe lines")
+
+
 def main():
-    """Write the two open tables into output/."""
+    """Write the open tables into output/."""
     recipes, ingredients, factors, dish_names = load_data()
     os.makedirs("output", exist_ok=True)
-    dishes = dish_table(recipes, ingredients, factors, dish_names)
-    dishes.round(3).to_csv("output/dastorkon_phe_table.csv", index=False, encoding="utf-8-sig")
-    lines = line_table(recipes, ingredients, factors)
-    lines.round(3).to_csv("output/dastorkon_lines.csv", index=False, encoding="utf-8-sig")
+    write_tables(recipes, ingredients, factors, dish_names, "dastorkon_phe_table.csv", "dastorkon_lines.csv")
     lab, used = lab_share(recipes, ingredients)
-    print(f"wrote output/: {len(dishes)} dishes, {len(lines)} recipe lines")
     print(f"Phe analysed in a lab (USDA code A): {lab} of {used} ingredients used")
+    # вторая кухня: те же формулы, другой файл рецептов
+    latam = load_data("recipes_latam.csv", "dish_names_latam.csv")
+    write_tables(*latam, "latam_phe_table.csv", "latam_lines.csv")
 
 
 if __name__ == "__main__":

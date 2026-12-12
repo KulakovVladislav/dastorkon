@@ -8,6 +8,7 @@ from checks import DataError
 from look import add_style
 from phe import load_data as load_inputs
 from screen_dishes import show_dishes
+from screen_my_recipe import show_my_recipe
 
 REPO = "https://github.com/KulakovVladislav/dastorkon"
 
@@ -17,8 +18,7 @@ def load_data():
     """Read the ready tables once."""
     dishes = pd.read_csv("output/dastorkon_phe_table.csv")
     lines = pd.read_csv("output/dastorkon_lines.csv", keep_default_na=False)
-    recipes, ingredients, factors, _ = load_inputs()
-    return dishes, lines, recipes, ingredients, factors
+    return dishes, lines, load_inputs()
 
 
 def show_sidebar():
@@ -44,13 +44,15 @@ def main():
         st.error("Data files not found. Run python phe.py first.")
         st.stop()
     try:
-        dishes, lines, recipes, ingredients, factors = load_data()
+        dishes, lines, inputs = load_data()
     except DataError as error:
         st.error(f"Data problem:\n\n{error}")
         st.stop()
-    dishes_tab, = st.tabs(["Dishes"])
+    dishes_tab, my_tab = st.tabs(["Dishes", "My recipe"])
     with dishes_tab:
         show_dishes(dishes, lines)
+    with my_tab:
+        show_my_recipe(*inputs)
 
 
 main()

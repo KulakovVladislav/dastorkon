@@ -1,5 +1,6 @@
 """Tests for the data checks and the calculation: python tests.py"""
 from checks import DataError, check_data, read_text_csv
+from my_pot import my_pot
 from phe import child_version, dish_table, exchange_grams, load_data, recipe_lines, recipe_total
 
 
@@ -91,6 +92,26 @@ def test_exchange_grams():
     assert round(exchange_grams(60)) == 83
     assert round(200 / 60 * 100) == 333
     assert exchange_grams(0) is None
+
+
+def test_my_recipe_matches_dishes_and_drops_meat():
+    """Without edits the pot equals the recipe; without meat it has no high-protein lines."""
+    recipes, ingredients, factors, _ = load_data()
+    plov = recipes[(recipes["dish"] == "plov") & (recipes["variant"] == "P3")]
+    totals, _, _ = my_pot(plov, ingredients, factors, False, None, None)
+    assert totals["mid"] == recipe_total(recipe_lines(plov, ingredients, factors, "mid"))
+    child, lines, _ = my_pot(plov, ingredients, factors, True, None, None)
+    assert "high_protein" not in set(lines["kind"])
+    assert child["mid"]["phe_per_100g"] < totals["mid"]["phe_per_100g"]
+
+
+def test_low_protein_flour_lowers_phe():
+    """Flour with 0.5 g protein has far less Phe than ordinary flour."""
+    recipes, ingredients, factors, _ = load_data()
+    manty = recipes[(recipes["dish"] == "manty") & (recipes["variant"] == "M1")]
+    ordinary, _, _ = my_pot(manty, ingredients, factors, True, None, None)
+    special, _, _ = my_pot(manty, ingredients, factors, True, 0.5, None)
+    assert special["high"]["phe_mg"] < ordinary["high"]["phe_mg"] / 3
 
 
 if __name__ == "__main__":

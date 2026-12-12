@@ -12,3 +12,4 @@ N9,"Meat broth is not water: USDA beef stock, Phe estimated from its protein."
 N10,Cooked weight comes from one factor per group of ingredients (factors.csv).
 N11,A soup whose source gives no water gets water as in a similar recipe.
 N12,Lagman sauce is treated like a soup; glass noodles (funchoza) like dry pasta.
+N13,"In plov and kuurdak, where onion, carrot and potato are fried or stewed openly, they lose weight (Bognar 2002; factors.csv). Fillings and soups are left unchanged."

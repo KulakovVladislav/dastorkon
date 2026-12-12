@@ -1,7 +1,7 @@
 dish,variant,source_url,ingredient,grams,part,group,servings,flags
 plov,card370,https://sh-spck-nazarovskaya-r04.gosweb.gosuslugi.ru/netcat_files/33/46/TK_NAZAROVO_2021_NOVYE.pdf,beef,65,,meat,1,yield_estimated
 plov,card370,https://sh-spck-nazarovskaya-r04.gosweb.gosuslugi.ru/netcat_files/33/46/TK_NAZAROVO_2021_NOVYE.pdf,rice_dry,54,,rice,1,yield_estimated
-plov,card370,https://sh-spck-nazarovskaya-r04.gosweb.gosuslugi.ru/netcat_files/33/46/TK_NAZAROVO_2021_NOVYE.pdf,carrot,20,,other,1,
-plov,card370,https://sh-spck-nazarovskaya-r04.gosweb.gosuslugi.ru/netcat_files/33/46/TK_NAZAROVO_2021_NOVYE.pdf,onion,8,,other,1,
+plov,card370,https://sh-spck-nazarovskaya-r04.gosweb.gosuslugi.ru/netcat_files/33/46/TK_NAZAROVO_2021_NOVYE.pdf,carrot,20,,carrot_stewed,1,yield_estimated
+plov,card370,https://sh-spck-nazarovskaya-r04.gosweb.gosuslugi.ru/netcat_files/33/46/TK_NAZAROVO_2021_NOVYE.pdf,onion,8,,onion_fried,1,yield_estimated
 plov,card370,https://sh-spck-nazarovskaya-r04.gosweb.gosuslugi.ru/netcat_files/33/46/TK_NAZAROVO_2021_NOVYE.pdf,butter,3,,other,1,
 plov,card370,https://sh-spck-nazarovskaya-r04.gosweb.gosuslugi.ru/netcat_files/33/46/TK_NAZAROVO_2021_NOVYE.pdf,sunflower_oil,4,,other,1,

@@ -1,7 +1,8 @@
 """Data checks: stop loudly instead of changing a number silently."""
 import pandas as pd
 
-GROUPS = ["meat", "rice", "pasta_dry", "pulses_dry", "soup", "fried_dough", "baked_dough", "other"]
+GROUPS = ["meat", "rice", "pasta_dry", "pulses_dry", "soup", "fried_dough", "baked_dough",
+          "onion_fried", "carrot_stewed", "potato_fried", "other"]
 PARTS = ["", "bone", "soupset"]
 KINDS = ["high_protein", "flour", "broth", "other"]
 

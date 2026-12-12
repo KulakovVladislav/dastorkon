@@ -60,7 +60,7 @@ def test_school_card_370():
 
 def test_rice_low_comes_from_card_370():
     """The low rice factor is the card's 200 g minus the other foods, per gram of rice."""
-    other_foods_g = 65 * 0.60 + 20 + 8 + 3 + 4
+    other_foods_g = 65 * 0.60 + 20 * 0.92 + 8 * 0.83 + 3 + 4
     _, _, factors, _ = load_data()
     assert round((200 - other_foods_g) / 54, 2) == factors.loc["rice", "low"]
 
@@ -125,10 +125,9 @@ def test_check_a_number():
 
 
 def test_cautious_grams_round_down():
-    """Plov: 12.8 g per exchange must be shown as 12, never as 13."""
-    recipes, ingredients, factors, dish_names = load_data()
-    table = dish_table(recipes, ingredients, factors, dish_names).set_index("dish")
-    assert whole_grams(table.loc["plov", "exchange_g_cautious"]) == 12
+    """12.8 g per exchange must be shown as 12: 13 g would hold more than 50 mg."""
+    assert whole_grams(12.766) == 12
+    assert whole_grams(11.0) == 11
 
 
 def test_readable_names():

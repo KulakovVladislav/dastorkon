@@ -121,7 +121,8 @@ def main():
     checks = pd.DataFrame([
         ["A. Raw vs cooked USDA pairs", "our cooking yields, by protein (pairs fixed beforehand)", result_a],
         ["B. School card 370", "weight and protein of a norm, not a lab; rice low was calibrated on this card, "
-         "so the yield match is not independent; protein is", check_b()],
+         "so the yield match is not independent; only the protein per portion is independent "
+         "(it does not use the kitchen factors)", check_b()],
         ["C. Cooked rice", "only the choice of the USDA row", result_c],
         ["D. Kymyz", "sanity check, not evidence: the 20-65 range is wide", result_d],
         ["E. Kyrgyz table 2022", "protein only; their values are calculated too, plov there has barberry", result_e],

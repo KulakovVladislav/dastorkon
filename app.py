@@ -7,6 +7,7 @@ import streamlit as st
 from checks import DataError
 from look import add_style
 from phe import load_data as load_inputs
+from screen_check import show_check_number
 from screen_dishes import show_dishes
 from screen_evaluation import show_evaluation
 from screen_my_recipe import show_my_recipe
@@ -49,11 +50,13 @@ def main():
     except DataError as error:
         st.error(f"Data problem:\n\n{error}")
         st.stop()
-    dishes_tab, my_tab, evaluation_tab = st.tabs(["Dishes", "My recipe", "Evaluation"])
+    dishes_tab, my_tab, check_tab, evaluation_tab = st.tabs(["Dishes", "My recipe", "Check a number", "Evaluation"])
     with dishes_tab:
         show_dishes(dishes, lines)
     with my_tab:
         show_my_recipe(*inputs)
+    with check_tab:
+        show_check_number(inputs[2])
     with evaluation_tab:
         show_evaluation(inputs[3])
 

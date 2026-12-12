@@ -1,4 +1,5 @@
 """Tests for the data checks and the calculation: python tests.py"""
+from check_number import judge_number
 from checks import DataError, check_data, read_text_csv
 from my_pot import my_pot
 from phe import child_version, dish_table, exchange_grams, load_data, recipe_lines, recipe_total
@@ -112,6 +113,14 @@ def test_low_protein_flour_lowers_phe():
     ordinary, _, _ = my_pot(manty, ingredients, factors, True, None, None)
     special, _, _ = my_pot(manty, ingredients, factors, True, 0.5, None)
     assert special["high"]["phe_mg"] < ordinary["high"]["phe_mg"] / 3
+
+
+def test_check_a_number():
+    """A web page value with 4 mg Phe and 9 g protein must raise a warning."""
+    assert judge_number(4, 9, 20, 65) == "outside"
+    assert judge_number(370, 9.4, 20, 65) == "consistent"
+    assert judge_number(10, 0.5, 20, 65) == "too_little_protein"
+    assert judge_number(5, 0, 20, 65) == "outside"
 
 
 if __name__ == "__main__":

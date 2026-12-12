@@ -8,6 +8,7 @@ from checks import DataError
 from look import add_style
 from phe import load_data as load_inputs
 from screen_dishes import show_dishes
+from screen_evaluation import show_evaluation
 from screen_my_recipe import show_my_recipe
 
 REPO = "https://github.com/KulakovVladislav/dastorkon"
@@ -48,11 +49,13 @@ def main():
     except DataError as error:
         st.error(f"Data problem:\n\n{error}")
         st.stop()
-    dishes_tab, my_tab = st.tabs(["Dishes", "My recipe"])
+    dishes_tab, my_tab, evaluation_tab = st.tabs(["Dishes", "My recipe", "Evaluation"])
     with dishes_tab:
         show_dishes(dishes, lines)
     with my_tab:
         show_my_recipe(*inputs)
+    with evaluation_tab:
+        show_evaluation(inputs[3])
 
 
 main()

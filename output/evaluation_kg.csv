@@ -1,0 +1,7 @@
+﻿dish,kg_name,protein_mid,protein_low,protein_high,protein_100g,difference_%,inside_range,exchange_g_cautious,exchange_g_mid,exchange_g_protein_x50
+beshbarmak,Бешбармак,15.43,12.12,28.48,9.22,67.39,False,4.31,7.78,10.85
+plov,Плов с барбарисом,5.66,4.62,9.23,8.14,-30.5,True,12.77,19.38,12.29
+manty,Манты с мясом,9.38,6.95,11.38,10.5,-10.62,True,10.54,12.39,9.52
+lagman,Лагман,5.14,3.6,7.52,7.99,-35.61,False,16.07,22.42,12.52
+shorpo,Кайнатма шорпо,3.81,1.58,5.52,4.9,-22.29,True,22.38,32.42,20.41
+mastava,Мастава,3.81,2.23,7.16,2.9,31.41,True,15.65,31.59,34.48

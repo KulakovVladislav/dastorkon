@@ -1,8 +1,11 @@
 """Tab "Dishes": pick a dish, get grams per exchange, see every line behind it."""
+import datetime
+
 import altair as alt
 import pandas as pd
 import streamlit as st
 
+from kitchen_card import card_html
 from look import answer_card, source_line
 
 USDA_PAGE = "https://fdc.nal.usda.gov/fdc-app.html#/food-details/{}/nutrients"
@@ -92,6 +95,8 @@ def show_dishes(dishes, lines):
     dish = dishes.set_index("dish").loc[chosen]
     show_answers(dish)
     source_line(dish["n_recipes"])
+    st.download_button("Kitchen card (in Russian)", card_html(dish, datetime.date.today().isoformat()),
+                       f"dastorkon_{chosen}.html", "text/html")
     with st.expander("How this number is calculated"):
         dish_lines = lines[lines["dish"] == chosen].copy()
         dish_lines["fdc_id_link"] = dish_lines["fdc_mid"].map(USDA_PAGE.format)

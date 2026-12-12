@@ -1,5 +1,6 @@
 """Tests for the data checks and the calculation: python tests.py"""
 from checks import DataError, check_data, read_text_csv
+from phe import load_data, recipe_lines, recipe_total
 
 
 def load_inputs():
@@ -40,6 +41,25 @@ def test_all_problems_reported_at_once():
     recipes.loc[2, "group"] = "ricee"
     for expected in ["line 2:", "line 3:", "line 4: unknown group 'ricee'"]:
         assert_data_error(recipes, ingredients, dish_names, factors, expected)
+
+
+def test_school_card_370():
+    """One portion of the school plov card, written out by hand from USDA values."""
+    # Ожидание: граммы из карты × значение USDA на 100 г / 100.
+    # Сверка с расчётом на бумаге ещё впереди.
+    expected_phe_mg = (65 * 670 + 54 * 381 + 20 * 61 + 8 * 25 + 3 * 41 + 4 * 0) / 100
+    expected_protein_g = (65 * 17.17 + 54 * 7.13 + 20 * 0.93 + 8 * 1.10 + 3 * 0.85 + 4 * 0) / 100
+    recipes, ingredients, factors, _ = load_data("school_card_370.csv")
+    total = recipe_total(recipe_lines(recipes, ingredients, factors, "mid"))
+    assert abs(total["phe_mg"] - expected_phe_mg) <= 0.01 * expected_phe_mg
+    assert abs(total["protein_g"] - expected_protein_g) <= 0.01 * expected_protein_g
+
+
+def test_rice_low_comes_from_card_370():
+    """The low rice factor is the card's 200 g minus the other foods, per gram of rice."""
+    other_foods_g = 65 * 0.60 + 20 + 8 + 3 + 4
+    _, _, factors, _ = load_data()
+    assert round((200 - other_foods_g) / 54, 2) == factors.loc["rice", "low"]
 
 
 if __name__ == "__main__":

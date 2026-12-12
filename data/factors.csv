@@ -1,7 +1,7 @@
 factor,low,mid,high,source
 phe_per_protein,20,50,65,"mg Phe per g protein, used only when USDA has no Phe value: Kim & Boutin 2015 (doi 10.1016/j.jfca.2015.03.001); 50 is the clinical rule (PMC7329487)"
 meat,0.54,0.60,0.72,"cooked / raw weight: USDA Table of Cooking Yields for Meat and Poultry, 2012; school card 370 gives 40/65 = 0.62"
-rice,2.65,2.65,2.65,"cooked / raw weight from USDA protein, rice raw 7.13 / cooked 2.69 (169756 / 168878); low is still to be computed from card 370"
+rice,2.33,2.65,2.65,"mid and high: USDA protein, rice raw 7.13 / cooked 2.69 (169756 / 168878); low: school card 370, (200 g yield - 74 g of other foods after factors) / 54 g rice"
 pasta_dry,3.12,3.12,3.12,"USDA protein, dry 14.16 / cooked 4.54 (169755 / 169732)"
 pulses_dry,2.31,2.31,2.31,"USDA protein, chickpeas dry 20.47 / cooked 8.86 (173756 / 173757)"
 soup,0.8,0.9,1.0,"our assumption: water boils off"

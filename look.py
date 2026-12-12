@@ -3,6 +3,9 @@ import streamlit as st
 
 CSS = """
 <style>
+.block-container { padding-top: 2.5rem; }
+@media (max-width: 600px) { [data-testid="stTable"] table { font-size: 0.68rem; }
+  [data-testid="stTable"] th, [data-testid="stTable"] td { padding: 0.2rem 0.25rem; } }
 .big-number { font-size: 2.8rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .muted { color: #5E5A52; font-size: 0.85rem; }
 </style>
@@ -29,7 +32,7 @@ def add_style():
 
 def answer_card(heading, value, notes):
     """A bordered card: heading, one big answer, small notes under it."""
-    with st.container(border=True):
+    with st.container(border=True, height="stretch"):
         st.markdown(f"**{heading}**")
         st.markdown(f"<div class='big-number'>{value}</div>", unsafe_allow_html=True)
         for note in notes:

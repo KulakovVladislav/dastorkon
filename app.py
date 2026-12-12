@@ -1,0 +1,56 @@
+"""Dastorkon web app: streamlit run app.py. It shows results; the calculation lives in phe.py."""
+import os
+
+import pandas as pd
+import streamlit as st
+
+from checks import DataError
+from look import add_style
+from phe import load_data as load_inputs
+from screen_dishes import show_dishes
+
+REPO = "https://github.com/KulakovVladislav/dastorkon"
+
+
+@st.cache_data
+def load_data():
+    """Read the ready tables once."""
+    dishes = pd.read_csv("output/dastorkon_phe_table.csv")
+    lines = pd.read_csv("output/dastorkon_lines.csv", keep_default_na=False)
+    recipes, ingredients, factors, _ = load_inputs()
+    return dishes, lines, recipes, ingredients, factors
+
+
+def show_sidebar():
+    """Short facts about the project."""
+    with st.sidebar:
+        st.write("Phenylalanine in Central Asian home dishes, from public recipes and USDA data.")
+        st.caption("USDA SR Legacy snapshot: April 2018 release.")
+        st.markdown(f"[Code and data]({REPO})")
+        st.caption("IndiBros, Bishkek · #BlindSpot2026")
+
+
+def main():
+    """Page header and tabs."""
+    st.set_page_config(page_title="Dastorkon", layout="centered", initial_sidebar_state="collapsed")
+    add_style()
+    show_sidebar()
+    st.title("Dastorkon")
+    st.subheader("After a PKU diagnosis: what's for dinner?")
+    st.write("How much of a home dish fits one 50 mg phenylalanine (Phe) exchange — calculated from "
+             "public recipes and USDA data, with every source shown.")
+    st.markdown("**Not medical advice. Portions are agreed with your dietitian.**")
+    if not os.path.exists("output/dastorkon_phe_table.csv"):
+        st.error("Data files not found. Run python phe.py first.")
+        st.stop()
+    try:
+        dishes, lines, recipes, ingredients, factors = load_data()
+    except DataError as error:
+        st.error(f"Data problem:\n\n{error}")
+        st.stop()
+    dishes_tab, = st.tabs(["Dishes"])
+    with dishes_tab:
+        show_dishes(dishes, lines)
+
+
+main()

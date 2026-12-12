@@ -1,0 +1,99 @@
+"""Tab "Dishes": pick a dish, get grams per exchange, see every line behind it."""
+import altair as alt
+import pandas as pd
+import streamlit as st
+
+from look import answer_card, source_line
+
+USDA_PAGE = "https://fdc.nal.usda.gov/fdc-app.html#/food-details/{}/nutrients"
+
+
+def dish_label(row):
+    """Name in three languages."""
+    return f"{row['en']} · {row['ru']} · {row['ky']}"
+
+
+def show_answers(dish):
+    """Two cards: the family dish and the child's version."""
+    left, right = st.columns(2)
+    notes = [f"cautious end of our range: {dish['exchange_g_cautious']:.0f}–{dish['exchange_g_max']:.0f} g",
+             f"{dish['phe_low']:.0f}–{dish['phe_high']:.0f} mg Phe per 100 g · calculated, not measured",
+             f"{dish['n_recipes']} recipe(s)"]
+    if dish["n_recipes"] == 1:
+        notes.append("one recipe only — the range does not cover other recipes")
+    if dish["share_estimated"] > 0:
+        notes.append(f"≈ {dish['share_estimated']:.0%} of its Phe is estimated from protein")
+    with left:
+        answer_card("1 exchange (50 mg Phe) of the family dish", f"≈ {dish['exchange_g_cautious']:.0f} g", notes)
+    with right:
+        heading = "Cooked separately without meat, egg, pulses"
+        if "mostly_meat" in str(dish["flags"]):
+            answer_card(heading, "mostly meat", ["no child's version: over 40% of the raw weight would be removed"])
+        else:
+            answer_card(heading, f"≈ {dish['child_exchange_g_cautious']:.0f} g",
+                        [f"range: {dish['child_exchange_g_cautious']:.0f}–{dish['child_exchange_g_max']:.0f} g "
+                         "per 1 exchange",
+                         "a separate pot — not a portion picked out of the shared one"])
+
+
+def show_lines(lines):
+    """Every recipe line with its USDA row and its share of the Phe."""
+    st.write("Phe per 100 g = (sum of Phe from all ingredients) ÷ (cooked weight) × 100. "
+             "Below: the middle values. The dish figure is the median of its recipes.")
+    for variant, recipe in lines.groupby("variant"):
+        phe = recipe["phe_mg_mid"].sum()
+        cooked = recipe["cooked_g_mid"].sum()
+        st.markdown(f"**Recipe {variant}** · [source page ↗]({recipe['source_url'].iloc[0]}) · "
+                    f"{phe:.0f} mg ÷ {cooked:.0f} g × 100 = **{phe / cooked * 100:.0f} mg per 100 g**")
+        table = pd.DataFrame({
+            "ingredient": recipe["ingredient"], "grams": recipe["grams"],
+            "Phe, mg": recipe["phe_mg_mid"].round(0), "share, %": (recipe["share_of_recipe_phe"] * 100).round(0),
+            "USDA row": recipe["fdc_description"], "link": recipe["fdc_id_link"]})
+        st.dataframe(table, hide_index=True,
+                     column_config={"link": st.column_config.LinkColumn("", display_text="USDA ↗")})
+
+
+def show_chart(dishes):
+    """Range bar and middle point for every dish."""
+    base = alt.Chart(dishes).encode(y=alt.Y("en:N", sort=alt.SortField("phe_mid"), title=None))
+    bars = base.mark_rule(strokeWidth=8, color="#E0A526").encode(
+        x=alt.X("phe_low:Q", title="mg phenylalanine per 100 g"), x2="phe_high:Q",
+        tooltip=["en", "phe_low", "phe_mid", "phe_high"])
+    points = base.mark_point(filled=True, size=90, color="#A8481F", opacity=1).encode(x="phe_mid:Q")
+    st.altair_chart(bars + points)
+
+
+def show_all_dishes(dishes):
+    """Table or chart of all dishes, with a download button."""
+    st.subheader("All dishes")
+    view = st.radio("View", ["Table", "Chart"], horizontal=True, label_visibility="collapsed")
+    if view == "Chart":
+        show_chart(dishes)
+    else:
+        rows = []
+        for _, dish in dishes.iterrows():
+            child = dish["child_exchange_g_cautious"]
+            rows.append({"dish": dish_label(dish), "Phe mg/100 g": f"({dish['phe_mid']:.0f})",
+                         "range": f"{dish['phe_low']:.0f}–{dish['phe_high']:.0f}",
+                         "g per exchange": f"{dish['exchange_g_cautious']:.0f}",
+                         "without meat": "mostly meat" if pd.isna(child) else f"{child:.0f}",
+                         "recipes": dish["n_recipes"]})
+        st.dataframe(pd.DataFrame(rows), hide_index=True)
+    st.caption("Brackets mark calculated values. Grams per exchange use the upper Phe value.")
+    with open("output/dastorkon_phe_table.csv", "rb") as f:
+        st.download_button("Download data (CSV)", f.read(), "dastorkon_phe_table.csv", "text/csv")
+
+
+def show_dishes(dishes, lines):
+    """The whole tab."""
+    ids = list(dishes["dish"])
+    labels = {row["dish"]: dish_label(row) for _, row in dishes.iterrows()}
+    chosen = st.selectbox("Dish", ids, index=ids.index("plov"), format_func=labels.get)
+    dish = dishes.set_index("dish").loc[chosen]
+    show_answers(dish)
+    source_line(dish["n_recipes"])
+    with st.expander("How this number is calculated"):
+        dish_lines = lines[lines["dish"] == chosen].copy()
+        dish_lines["fdc_id_link"] = dish_lines["fdc_mid"].map(USDA_PAGE.format)
+        show_lines(dish_lines)
+    show_all_dishes(dishes)

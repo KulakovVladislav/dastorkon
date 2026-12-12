@@ -1,7 +1,8 @@
 ﻿check,what it actually tests,result
-A. Raw vs cooked USDA pairs,"our cooking yields, by protein (pairs fixed beforehand)","8 pairs: median difference 12%, worst 31%, 3 of 8 inside our range"
-B. School card 370,"weight and protein of a norm, not a lab; rice low was calibrated on this card, so the yield match is not independent; only the protein per portion is independent (it does not use the kitchen factors)",cooked weight 217 g vs card 200 g; protein 15.3 g vs card 13.89 g
+A. Raw vs cooked USDA pairs,"our cooking yields, by protein (pairs fixed beforehand); first run","8 pairs: median difference 12%, worst 31%, 3 of 8 inside our range; 4 of the 5 misses had a factor with no range"
+A2. Second set,"added after A: vegetable yields from Bognar 2002; 20 other pairs, chosen by rule beforehand (mostly New Zealand beef); a factor with no range counts as a hit within 1%","20 pairs: median difference 10%, worst 40%, 16 of 20 inside our range; 1 of the 4 misses had a factor with no range"
+B. School card 370,"weight and protein of a norm, not a lab; rice low was calibrated on this card, so the yield match is not independent; only the protein per portion is independent (it does not use the kitchen factors)",cooked weight 214 g vs card 200 g; protein 15.3 g vs card 13.89 g
 C. Cooked rice,only the choice of the USDA row,USDA row 144 mg vs measured 158.5 mg per 100 g (-9%)
 D. Kymyz,"sanity check, not evidence: the 20-65 range is wide","estimate 48-155 mg, measured 122 mg per 100 g: inside"
-E. Kyrgyz table 2022,"protein only; their values are calculated too, plov there has barberry","6 dishes: median difference 31%, 4 of 6 inside our range"
-F. Raw Kayseri manti,a whole dish against one laboratory value (sample recipe not published),Phe 544-639 mg vs laboratory 691 mg; protein 11.6-14.2 g vs 12.63 g per 100 g
+E. Kyrgyz table 2022,"protein only; their values are calculated too, plov there has barberry","6 dishes: median difference 30%, 4 of 6 inside our range"
+F. Raw Kayseri manti,a whole dish against one laboratory value (sample recipe not published),"Phe 544-639 mg vs laboratory 691 mg; protein 11.6-14.2 g vs 12.63 g per 100 g. Protein is inside, but the lab sample has 54.7 mg Phe per g of protein, our variants 45-47: a limit of the food tables, and our range does not cover it"

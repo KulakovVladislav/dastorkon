@@ -77,14 +77,14 @@ def ingredient_row(choice, line_no, usda, ratios):
     return row
 
 
-def write_pair_values(usda):
-    """Protein of the raw and cooked USDA rows in data/pairs.csv, so check A runs without the zip."""
+def write_pair_values(usda, name):
+    """Protein of the raw and cooked USDA rows of one pair list, so the check runs without the zip."""
     descriptions, protein, _, _ = usda
-    pairs = pd.read_csv("data/pairs.csv")
+    pairs = pd.read_csv(f"data/{name}.csv")
     for state in ["raw", "cooked"]:
         pairs[state + "_protein"] = pairs[state + "_fdc"].map(protein["amount"])
         pairs[state + "_description"] = pairs[state + "_fdc"].map(descriptions)
-    pairs.to_csv("data/pairs_values.csv", index=False)
+    pairs.to_csv(f"data/{name}_values.csv", index=False)
 
 
 def main():
@@ -102,7 +102,8 @@ def main():
                "protein_low", "protein_mid", "protein_high", "water_g", "method", "phe_derivation", "protein_derivation"]
     table = pd.DataFrame(rows)[columns]
     table.to_csv("data/ingredients.csv", index=False)
-    write_pair_values(usda)
+    write_pair_values(usda, "pairs")
+    write_pair_values(usda, "pairs_second")
     estimated = (table["method"] == "estimated_from_protein").sum()
     print(f"wrote data/ingredients.csv: {len(table)} ingredients, {estimated} estimated_from_protein")
 

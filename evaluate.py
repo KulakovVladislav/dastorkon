@@ -9,9 +9,12 @@ def median_error(table):
     return table["difference_%"].abs().median()
 
 
-def check_a(factors):
-    """Kitchen factors: predicted cooked protein against the cooked USDA row."""
-    table = pd.read_csv("data/pairs_values.csv")
+def check_pairs(name, factors, tolerance):
+    """Kitchen factors: predicted cooked protein against the cooked USDA row.
+
+    tolerance: a group without a range counts as a hit if it differs by no more than this, percent.
+    """
+    table = pd.read_csv(f"data/{name}_values.csv")
     yields = table["group"].map(factors["mid"])
     table["predicted_protein"] = table["raw_protein"] / yields
     table["difference_%"] = (table["predicted_protein"] / table["cooked_protein"] - 1) * 100
@@ -19,9 +22,14 @@ def check_a(factors):
     low = table["raw_protein"] / table["group"].map(factors["high"])
     high = table["raw_protein"] / table["group"].map(factors["low"])
     table["inside_range"] = table["cooked_protein"].between(low, high)
+    no_range = table["group"].map(factors["low"]) == table["group"].map(factors["high"])
+    table.loc[no_range & (table["difference_%"].abs() <= tolerance), "inside_range"] = True
     result = (f"{len(table)} pairs: median difference {median_error(table):.0f}%, "
               f"worst {table['difference_%'].abs().max():.0f}%, "
               f"{table['inside_range'].sum()} of {len(table)} inside our range")
+    misses = ~table["inside_range"]
+    if misses.any():
+        result += f"; {(misses & no_range).sum()} of the {misses.sum()} misses had a factor with no range"
     return table, result
 
 
@@ -80,7 +88,19 @@ def check_f(ingredients, factors):
     protein = table["protein_g_100g"]
     result = (f"Phe {phe.min():.0f}-{phe.max():.0f} mg vs laboratory {lab['phe_mg_100g']:.0f} mg; "
               f"protein {protein.min():.1f}-{protein.max():.1f} g vs {lab['protein_g_100g']} g per 100 g")
-    return table, result
+    return table, result + ratio_note(table, lab)
+
+
+def ratio_note(table, lab):
+    """Why check F misses: Phe per gram of protein in the lab sample and in our calculation."""
+    phe_above = lab["phe_mg_100g"] > table["phe_mg_100g"].max()
+    protein = lab["protein_g_100g"]
+    if not (phe_above and table["protein_g_100g"].min() <= protein <= table["protein_g_100g"].max()):
+        return ""
+    ours = table["phe_mg_100g"] / table["protein_g_100g"]
+    return (f". Protein is inside, but the lab sample has {lab['phe_mg_100g'] / protein:.1f} mg Phe per g of "
+            f"protein, our variants {ours.min():.0f}-{ours.max():.0f}: a limit of the food tables, and our range "
+            f"does not cover it")
 
 
 def dish_medians(recipes, ingredients, factors, level, kitchen_level):
@@ -114,12 +134,16 @@ def main():
     """Run every check and write the results."""
     recipes, ingredients, factors, _ = load_data()
     dishes = pd.read_csv("output/dastorkon_phe_table.csv")
-    pairs, result_a = check_a(factors)
+    pairs, result_a = check_pairs("pairs", factors, 0)  # первый прогон оставлен как был
+    second, result_a2 = check_pairs("pairs_second", factors, 1)
     kg, result_e = check_e(dishes)
     manti, result_f = check_f(ingredients, factors)
     result_c, result_d = check_c_and_d(ingredients, factors)
     checks = pd.DataFrame([
-        ["A. Raw vs cooked USDA pairs", "our cooking yields, by protein (pairs fixed beforehand)", result_a],
+        ["A. Raw vs cooked USDA pairs", "our cooking yields, by protein (pairs fixed beforehand); first run",
+         result_a],
+        ["A2. Second set", "added after A: vegetable yields from Bognar 2002; 20 other pairs, chosen by rule "
+         "beforehand (mostly New Zealand beef); a factor with no range counts as a hit within 1%", result_a2],
         ["B. School card 370", "weight and protein of a norm, not a lab; rice low was calibrated on this card, "
          "so the yield match is not independent; only the protein per portion is independent "
          "(it does not use the kitchen factors)", check_b()],
@@ -129,7 +153,7 @@ def main():
         ["F. Raw Kayseri manti", "a whole dish against one laboratory value (sample recipe not published)", result_f],
     ], columns=["check", "what it actually tests", "result"])
     checks.to_csv("output/evaluation_checks.csv", index=False, encoding="utf-8-sig")
-    for name, table in [("pairs", pairs), ("kg", kg), ("manti", manti),
+    for name, table in [("pairs", pairs), ("pairs_second", second), ("kg", kg), ("manti", manti),
                         ("uncertainty", uncertainty(recipes, ingredients, factors, dishes))]:
         table.round(2).to_csv(f"output/evaluation_{name}.csv", index=False, encoding="utf-8-sig")
     for row in checks.itertuples():

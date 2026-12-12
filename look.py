@@ -9,6 +9,19 @@ CSS = """
 """
 
 
+# слова в конце имени, которые на экране пишем через запятую: rice_dry -> "rice, dry"
+STATES = ["dry", "cooked", "ground", "red", "green", "whole", "lowfat", "lean"]
+
+
+def readable(ingredient):
+    """Show an ingredient id from data/ as words."""
+    words = ingredient.split("_")
+    states = []
+    while len(words) > 1 and words[-1] in STATES:
+        states.insert(0, words.pop())
+    return ", ".join([" ".join(words)] + states)
+
+
 def add_style():
     """Add the CSS once per page."""
     st.markdown(CSS, unsafe_allow_html=True)

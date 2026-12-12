@@ -6,7 +6,7 @@ import pandas as pd
 import streamlit as st
 
 from kitchen_card import card_html
-from look import answer_card, source_line
+from look import answer_card, readable, source_line
 from phe import whole_grams
 
 USDA_PAGE = "https://fdc.nal.usda.gov/fdc-app.html#/food-details/{}/nutrients"
@@ -51,7 +51,7 @@ def show_lines(lines):
         st.markdown(f"**Recipe {variant}** · [source page ↗]({recipe['source_url'].iloc[0]}) · "
                     f"{phe:.0f} mg ÷ {cooked:.0f} g × 100 = **{phe / cooked * 100:.0f} mg per 100 g**")
         table = pd.DataFrame({
-            "ingredient": recipe["ingredient"], "grams": recipe["grams"],
+            "ingredient": recipe["ingredient"].map(readable), "grams": recipe["grams"],
             "Phe, mg": recipe["phe_mg_mid"].round(0), "share, %": (recipe["share_of_recipe_phe"] * 100).round(0),
             "USDA row": recipe["fdc_description"], "link": recipe["fdc_id_link"]})
         st.dataframe(table, hide_index=True,

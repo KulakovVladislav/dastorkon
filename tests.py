@@ -1,6 +1,7 @@
 """Tests for the data checks and the calculation: python tests.py"""
 from check_number import judge_number
 from checks import DataError, check_data, read_text_csv
+from look import readable
 from my_pot import my_pot
 from phe import child_version, dish_table, exchange_grams, load_data, recipe_lines, recipe_total, whole_grams
 
@@ -128,6 +129,13 @@ def test_cautious_grams_round_down():
     recipes, ingredients, factors, dish_names = load_data()
     table = dish_table(recipes, ingredients, factors, dish_names).set_index("dish")
     assert whole_grams(table.loc["plov", "exchange_g_cautious"]) == 12
+
+
+def test_readable_names():
+    """Screen names have no underscores."""
+    assert readable("rice_dry") == "rice, dry"
+    assert readable("fat_tail") == "fat tail"
+    assert readable("beef_ground_lean") == "beef, ground, lean"
 
 
 if __name__ == "__main__":

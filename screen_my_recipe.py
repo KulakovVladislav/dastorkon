@@ -1,6 +1,7 @@
 """Tab "My recipe": start from a recipe, change grams, see Phe per portion."""
 import streamlit as st
 
+from look import readable
 from my_pot import my_pot
 from phe import exchange_grams, whole_grams
 
@@ -38,7 +39,9 @@ def show_my_recipe(recipes, ingredients, factors, dish_names):
     recipe = recipes[recipes["dish"] + " " + recipes["variant"] == chosen].reset_index(drop=True)
     st.markdown(f"[Source page ↗]({recipe['source_url'].iloc[0]}) · change the grams to match your pot:")
     # key по рецепту: при смене рецепта старые правки не остаются
-    edited = st.data_editor(recipe[["ingredient", "grams"]], key=chosen, hide_index=True,
+    shown = recipe[["ingredient", "grams"]].copy()
+    shown["ingredient"] = shown["ingredient"].map(readable)
+    edited = st.data_editor(shown, key=chosen, hide_index=True,
                             disabled=["ingredient"],
                             column_config={"grams": st.column_config.NumberColumn(min_value=0.0, max_value=5000.0)})
     recipe["grams"] = edited["grams"].fillna(0)
@@ -58,4 +61,4 @@ def show_my_recipe(recipes, ingredients, factors, dish_names):
         st.write("This is the recipe **cooked separately** without them — not a portion picked out of the shared pot.")
     show_result(totals, portion, limit)
     st.caption("Phe by ingredient in the whole pot, mg")
-    st.bar_chart(lines.groupby("ingredient")["phe_mg"].sum(), horizontal=True)
+    st.bar_chart(lines.groupby(lines["ingredient"].map(readable))["phe_mg"].sum(), horizontal=True)

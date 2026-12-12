@@ -12,6 +12,7 @@ ZIP_PATH = "data/raw/sr_legacy.zip"
 FOLDER = "FoodData_Central_sr_legacy_food_csv_2018-04/"
 PROTEIN_ID = 1003  # номера веществ из nutrient.csv
 PHE_ID = 1217
+WATER_ID = 1051
 
 
 def download_zip():
@@ -43,13 +44,14 @@ def read_usda():
     amounts["code"] = amounts["code"].fillna("")
     protein = amounts[amounts["nutrient_id"] == PROTEIN_ID].set_index("fdc_id")
     phe = amounts[amounts["nutrient_id"] == PHE_ID].set_index("fdc_id")
+    water = amounts[amounts["nutrient_id"] == WATER_ID].set_index("fdc_id")["amount"]
     descriptions = food.set_index("fdc_id")["description"]
-    return descriptions, protein, phe
+    return descriptions, protein, phe, water
 
 
 def ingredient_row(choice, line_no, usda, ratios):
     """Build one line of ingredients.csv from one line of ingredient_map.csv."""
-    descriptions, protein, phe = usda
+    descriptions, protein, phe, water = usda
     row = {"ingredient": choice["ingredient"], "kind": choice["kind"]}
     for level in ["low", "mid", "high"]:
         fdc_id = choice["fdc_" + level]
@@ -63,6 +65,7 @@ def ingredient_row(choice, line_no, usda, ratios):
             row["phe_" + level] = round(grams_protein * ratios[level], 1)  # оценка по белку
     mid = choice["fdc_mid"]
     row["fdc_mid"] = mid
+    row["water_g"] = water.get(mid)  # вода нужна только для проверки мант
     row["fdc_description"] = descriptions.loc[mid]
     if mid in phe.index:
         row["method"] = "usda"
@@ -86,7 +89,7 @@ def main():
     for index, choice in ingredient_map.iterrows():
         rows.append(ingredient_row(choice, index + 2, usda, ratios))  # строка файла = индекс + 2
     columns = ["ingredient", "kind", "fdc_mid", "fdc_description", "phe_low", "phe_mid", "phe_high",
-               "protein_low", "protein_mid", "protein_high", "method", "phe_derivation", "protein_derivation"]
+               "protein_low", "protein_mid", "protein_high", "water_g", "method", "phe_derivation", "protein_derivation"]
     table = pd.DataFrame(rows)[columns]
     table.to_csv("data/ingredients.csv", index=False)
     estimated = (table["method"] == "estimated_from_protein").sum()

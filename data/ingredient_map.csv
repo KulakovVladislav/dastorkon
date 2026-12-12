@@ -3,6 +3,7 @@ lamb,high_protein,174321,174370,174419,cut not stated: ribs / ground / shoulder
 lamb_ground,high_protein,174370,174370,174370,
 beef,high_protein,174036,174036,170809,cut not stated: ground 80/20 / chuck for stew
 beef_ground,high_protein,174036,174036,174036,
+beef_ground_lean,high_protein,174030,174030,174030,lean ground beef (90/10) for the manti check
 salted_beef,high_protein,170809,170809,170809,proxy for sogym (salted beef)
 horse,high_protein,175086,175086,175086,
 lamb_heart,high_protein,172527,172527,172527,

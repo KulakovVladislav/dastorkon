@@ -1,0 +1,23 @@
+[theme]
+base = "light"
+primaryColor = "#A8481F"
+backgroundColor = "#FAF7F0"
+secondaryBackgroundColor = "#F2EDE3"
+textColor = "#22201C"
+linkColor = "#A8481F"
+borderColor = "#E4DED2"
+baseRadius = "6px"
+font = "Inter, sans-serif"
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/fonts/Inter.ttf"
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false

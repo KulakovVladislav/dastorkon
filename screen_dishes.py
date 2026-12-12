@@ -41,6 +41,16 @@ def show_answers(dish):
                          "a separate pot — not a portion picked out of the shared one"])
 
 
+def show_caveat():
+    """Right next to the answer: "cautious" is not a guarantee. Numbers come from the check files."""
+    ours = pd.read_csv("output/evaluation_manti.csv")["phe_mg_100g"].max()
+    lab = pd.read_csv("data/measured.csv").set_index("item").loc["manti_kayseri_raw", "phe_mg_100g"]
+    side = "above" if lab > ours else "not above"
+    st.markdown(f"**“Cautious” means the upper end of our recipes, not a guarantee.** In our only laboratory "
+                f"check of a whole dish (raw Kayseri manti) the measured Phe was {side} our upper value "
+                f"({lab:.0f} vs {ours:.0f} mg per 100 g).")
+
+
 def show_lines(lines):
     """Every recipe line with its USDA row and its share of the Phe."""
     st.write("Phe per 100 g = (sum of Phe from all ingredients) ÷ (cooked weight) × 100. "
@@ -96,6 +106,7 @@ def show_dishes(dishes, lines):
     chosen = st.selectbox("Dish", ids, index=ids.index("plov"), format_func=labels.get)
     dish = dishes.set_index("dish").loc[chosen]
     show_answers(dish)
+    show_caveat()
     source_line(dish["n_recipes"])
     st.download_button("Kitchen card (in Russian)", card_html(dish, datetime.date.today().isoformat()),
                        f"dastorkon_{chosen}.html", "text/html")

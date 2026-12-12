@@ -3,7 +3,8 @@ from check_number import judge_number
 from checks import DataError, check_data, read_text_csv
 from look import readable
 from my_pot import my_pot
-from phe import child_version, dish_table, exchange_grams, load_data, recipe_lines, recipe_total, whole_grams
+from share_chart import phe_shares
+from phe import child_version, dish_table, exchange_grams, line_table, load_data, recipe_lines, recipe_total, whole_grams
 
 
 def load_inputs():
@@ -135,6 +136,14 @@ def test_readable_names():
     assert readable("rice_dry") == "rice, dry"
     assert readable("fat_tail") == "fat tail"
     assert readable("beef_ground_lean") == "beef, ground, lean"
+
+
+def test_phe_shares_add_to_100():
+    """The bars on the Dishes tab add up to 100 % for every dish."""
+    recipes, ingredients, factors, _ = load_data()
+    lines = line_table(recipes, ingredients, factors)
+    for _, dish_lines in lines.groupby("dish"):
+        assert phe_shares(dish_lines).sum() == 100
 
 
 if __name__ == "__main__":

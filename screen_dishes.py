@@ -8,6 +8,7 @@ import streamlit as st
 from kitchen_card import card_html
 from look import answer_card, readable, source_line
 from phe import whole_grams
+from share_chart import show_shares
 
 USDA_PAGE = "https://fdc.nal.usda.gov/fdc-app.html#/food-details/{}/nutrients"
 
@@ -22,7 +23,7 @@ def show_answers(dish):
     left, right = st.columns(2)
     notes = [f"cautious end of our range: {whole_grams(dish['exchange_g_cautious'])}–{whole_grams(dish['exchange_g_max'])} g",
              f"{dish['phe_low']:.0f}–{dish['phe_high']:.0f} mg Phe per 100 g · calculated, not measured",
-             f"{dish['n_recipes']} recipe(s)"]
+             "1 recipe" if dish["n_recipes"] == 1 else f"{dish['n_recipes']} recipes"]
     if dish["n_recipes"] == 1:
         notes.append("one recipe only — the range does not cover other recipes")
     if dish["share_estimated"] > 0:
@@ -88,12 +89,12 @@ def show_all_dishes(dishes):
         rows = []
         for _, dish in dishes.iterrows():
             child = dish["child_exchange_g_cautious"]
-            rows.append({"dish": dish_label(dish), "Phe mg/100 g": f"({dish['phe_mid']:.0f})",
+            rows.append({"dish": dish_label(dish), "Phe/100 g": f"({dish['phe_mid']:.0f})",
                          "range": f"{dish['phe_low']:.0f}–{dish['phe_high']:.0f}",
-                         "g per exchange": f"{whole_grams(dish['exchange_g_cautious'])}",
-                         "without meat": "mostly meat" if pd.isna(child) else f"{whole_grams(child)}",
+                         "g / exch.": f"{whole_grams(dish['exchange_g_cautious'])}",
+                         "no meat, g": "mostly meat" if pd.isna(child) else f"{whole_grams(child)}",
                          "recipes": dish["n_recipes"]})
-        st.dataframe(pd.DataFrame(rows), hide_index=True)
+        st.table(pd.DataFrame(rows).set_index("dish"))  # st.table переносит строки: видны все колонки
     st.caption("Brackets mark calculated values. Grams per exchange use the upper Phe value.")
     with open("output/dastorkon_phe_table.csv", "rb") as f:
         st.download_button("Download data (CSV)", f.read(), "dastorkon_phe_table.csv", "text/csv")
@@ -107,6 +108,7 @@ def show_dishes(dishes, lines):
     dish = dishes.set_index("dish").loc[chosen]
     show_answers(dish)
     show_caveat()
+    show_shares(lines[lines["dish"] == chosen], dish["en"])
     source_line(dish["n_recipes"])
     st.download_button("Kitchen card (in Russian)", card_html(dish, datetime.date.today().isoformat()),
                        f"dastorkon_{chosen}.html", "text/html")

@@ -1,6 +1,6 @@
 """Tests for the data checks and the calculation: python tests.py"""
 from checks import DataError, check_data, read_text_csv
-from phe import load_data, recipe_lines, recipe_total
+from phe import child_version, dish_table, exchange_grams, load_data, recipe_lines, recipe_total
 
 
 def load_inputs():
@@ -60,6 +60,37 @@ def test_rice_low_comes_from_card_370():
     other_foods_g = 65 * 0.60 + 20 + 8 + 3 + 4
     _, _, factors, _ = load_data()
     assert round((200 - other_foods_g) / 54, 2) == factors.loc["rice", "low"]
+
+
+def test_dish_ranges_are_ordered():
+    """low <= mid <= high for every dish."""
+    recipes, ingredients, factors, dish_names = load_data()
+    for _, dish in dish_table(recipes, ingredients, factors, dish_names).iterrows():
+        assert dish["phe_low"] <= dish["phe_mid"] <= dish["phe_high"]
+
+
+def test_child_version_keeps_the_family_recipe():
+    """Removing meat must not change the original table."""
+    recipes, ingredients, factors, _ = load_data()
+    lines = recipe_lines(recipes, ingredients, factors, "mid")
+    before = lines.copy()
+    child = child_version(lines)
+    assert lines.equals(before)
+    assert "high_protein" not in set(child["kind"])
+
+
+def test_kefir_and_rice_from_protein_and_usda():
+    """100 g of kefir is estimated from protein; 100 g of raw rice is a USDA value."""
+    table = read_text_csv("data/ingredients.csv").set_index("ingredient")
+    assert [round(float(table.loc["kefir", "phe_" + level])) for level in ["low", "mid", "high"]] == [76, 190, 246]
+    assert float(table.loc["rice_dry", "phe_mid"]) == 381
+
+
+def test_exchange_grams():
+    """60 mg per 100 g: one 50 mg exchange is 83 g, a 200 mg limit is 333 g."""
+    assert round(exchange_grams(60)) == 83
+    assert round(200 / 60 * 100) == 333
+    assert exchange_grams(0) is None
 
 
 if __name__ == "__main__":

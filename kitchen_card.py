@@ -1,6 +1,8 @@
 """Kitchen card: a one-page sheet in Russian that a family can print or keep on the phone."""
 import pandas as pd
 
+from phe import whole_grams
+
 REPO = "https://github.com/KulakovVladislav/dastorkon"
 
 
@@ -11,14 +13,14 @@ def child_line(dish):
     if dish["child_exchange_g_cautious"] == dish["exchange_g_cautious"]:
         return "В этих рецептах нет мяса, яиц и бобовых: число то же."
     return (f"Приготовленный ОТДЕЛЬНО без мяса, яиц и бобовых: 1 обмен ≈ "
-            f"<b>{dish['child_exchange_g_cautious']:.0f} г</b>.")
+            f"<b>{whole_grams(dish['child_exchange_g_cautious'])} г</b>.")
 
 
 def card_html(dish, date):
     """Build the page for one dish."""
     lines = [
         f"<h2>{dish['ru']} ({dish['ky']})</h2>",
-        f"<p>1 обмен (50 мг фенилаланина) ≈ <b>{dish['exchange_g_cautious']:.0f} г</b> семейного блюда.</p>",
+        f"<p>1 обмен (50 мг фенилаланина) ≈ <b>{whole_grams(dish['exchange_g_cautious'])} г</b> семейного блюда.</p>",
         "<p>Это осторожный край расчёта. Порции задаёт диетолог.</p>",
         f"<p>{child_line(dish)}</p>",
         "<p>Без мяса — не значит без фенилаланина: рис, мука и овощи тоже считаются.</p>",

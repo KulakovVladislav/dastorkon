@@ -1,4 +1,5 @@
 """The calculation: phenylalanine per recipe and per dish, with low / mid / high values."""
+import math
 import os
 
 import pandas as pd
@@ -59,6 +60,11 @@ def exchange_grams(phe_per_100g):
     if phe_per_100g == 0:
         return None
     return 50 / phe_per_100g * 100
+
+
+def whole_grams(grams):
+    """Grams for the screen, always rounded DOWN: 12.8 g shown as 13 would be more than one exchange."""
+    return math.floor(grams)
 
 
 def child_version(lines):

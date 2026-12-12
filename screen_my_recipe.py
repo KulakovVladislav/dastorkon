@@ -2,7 +2,7 @@
 import streamlit as st
 
 from my_pot import my_pot
-from phe import exchange_grams
+from phe import exchange_grams, whole_grams
 
 
 def ask_settings():
@@ -26,7 +26,7 @@ def show_result(totals, portion, limit):
         st.write(f"That is **{high / limit:.0%}** of the daily limit, counted at the upper end of the range.")
     grams = exchange_grams(totals["high"]["phe_per_100g"])
     if grams:
-        st.write(f"1 exchange (50 mg Phe) ≈ **{grams:.0f} g** (cautious end).")
+        st.write(f"1 exchange (50 mg Phe) ≈ **{whole_grams(grams)} g** (cautious end).")
 
 
 def show_my_recipe(recipes, ingredients, factors, dish_names):

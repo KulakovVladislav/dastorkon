@@ -2,7 +2,7 @@
 from check_number import judge_number
 from checks import DataError, check_data, read_text_csv
 from my_pot import my_pot
-from phe import child_version, dish_table, exchange_grams, load_data, recipe_lines, recipe_total
+from phe import child_version, dish_table, exchange_grams, load_data, recipe_lines, recipe_total, whole_grams
 
 
 def load_inputs():
@@ -121,6 +121,13 @@ def test_check_a_number():
     assert judge_number(370, 9.4, 20, 65) == "consistent"
     assert judge_number(10, 0.5, 20, 65) == "too_little_protein"
     assert judge_number(5, 0, 20, 65) == "outside"
+
+
+def test_cautious_grams_round_down():
+    """Plov: 12.8 g per exchange must be shown as 12, never as 13."""
+    recipes, ingredients, factors, dish_names = load_data()
+    table = dish_table(recipes, ingredients, factors, dish_names).set_index("dish")
+    assert whole_grams(table.loc["plov", "exchange_g_cautious"]) == 12
 
 
 if __name__ == "__main__":

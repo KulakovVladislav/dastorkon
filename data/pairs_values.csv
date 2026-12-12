@@ -1,0 +1,9 @@
+raw_fdc,cooked_fdc,group,note,raw_protein,raw_description,cooked_protein,cooked_description
+174370,172544,meat,lamb ground: raw -> broiled,16.56,"Lamb, ground, raw",24.75,"Lamb, ground, cooked, broiled"
+174036,171799,meat,"beef ground 80/20: raw -> crumbles, pan-browned",17.17,"Beef, ground, 80% lean meat / 20% fat, raw",27.0,"Beef, ground, 80% lean meat / 20% fat, crumbles, cooked, pan-browned"
+170809,171204,meat,beef chuck for stew: raw -> braised,21.9,"Beef, chuck for stew, separable lean and fat, select, raw",32.29,"Beef, chuck for stew, separable lean and fat, select, cooked, braised"
+171052,171451,meat,chicken meat only: raw -> stewed,21.39,"Chicken, broilers or fryers, meat only, raw",27.29,"Chicken, broilers or fryers, meat only, cooked, stewed"
+170026,170438,other,"potato: raw -> boiled in skin, flesh",2.05,"Potatoes, flesh and skin, raw",1.87,"Potatoes, boiled, cooked in skin, flesh, without salt"
+170393,170394,other,carrot: raw -> boiled,0.93,"Carrots, raw",0.76,"Carrots, cooked, boiled, drained, without salt"
+170000,170001,other,onion: raw -> boiled,1.1,"Onions, raw",1.36,"Onions, cooked, boiled, drained, without salt"
+171287,173424,other,egg: raw -> hard-boiled,12.56,"Egg, whole, raw, fresh",12.58,"Egg, whole, cooked, hard-boiled"

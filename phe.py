@@ -25,15 +25,17 @@ def load_data(recipe_file="recipes.csv"):
     return recipes, ingredients, factors, dish_names
 
 
-def recipe_lines(recipes, ingredients, factors, level):
+def recipe_lines(recipes, ingredients, factors, level, kitchen_level=None):
     """Add eaten grams, Phe, protein and cooked weight to every recipe line."""
+    # kitchen_level нужен только в evaluate.py: менять кухню отдельно от продуктов
+    kitchen_level = kitchen_level or level
     # how="left": ни одна строка рецепта не пропадёт
     lines = pd.merge(recipes, ingredients, on="ingredient", how="left")
-    shares = {"": 1.0, "bone": factors.loc["bone", level], "soupset": factors.loc["soupset", level]}
+    shares = {"": 1.0, "bone": factors.loc["bone", kitchen_level], "soupset": factors.loc["soupset", kitchen_level]}
     lines["eaten_g"] = lines["grams"] * lines["part"].map(shares)
     lines["phe_mg"] = lines["eaten_g"] * lines["phe_" + level] / 100
     lines["protein_g"] = lines["eaten_g"] * lines["protein_" + level] / 100
-    yields = factors[YIELD_LEVEL[level]]
+    yields = factors[YIELD_LEVEL[kitchen_level]]
     lines["cooked_g"] = lines["eaten_g"] * lines["group"].map(yields)
     return lines
 

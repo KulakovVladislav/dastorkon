@@ -1,0 +1,2 @@
+factor,low,mid,high,source
+phe_per_protein,20,50,65,"mg Phe per g protein, used only when USDA has no Phe value: Kim & Boutin 2015 (doi 10.1016/j.jfca.2015.03.001); 50 is the clinical rule (PMC7329487)"

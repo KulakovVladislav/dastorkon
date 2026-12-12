@@ -1,0 +1,75 @@
+ingredient,kind,fdc_mid,fdc_description,phe_low,phe_mid,phe_high,protein_low,protein_mid,protein_high,method,phe_derivation,protein_derivation
+lamb,high_protein,174370,"Lamb, ground, raw",591.0,674.0,808.0,14.52,16.56,19.88,usda,,
+lamb_ground,high_protein,174370,"Lamb, ground, raw",674.0,674.0,674.0,16.56,16.56,16.56,usda,,
+beef,high_protein,174036,"Beef, ground, 80% lean meat / 20% fat, raw",670.0,670.0,854.0,17.17,17.17,21.9,usda,AR,AR
+beef_ground,high_protein,174036,"Beef, ground, 80% lean meat / 20% fat, raw",670.0,670.0,670.0,17.17,17.17,17.17,usda,AR,AR
+salted_beef,high_protein,170809,"Beef, chuck for stew, separable lean and fat, select, raw",854.0,854.0,854.0,21.9,21.9,21.9,usda,AR,AR
+horse,high_protein,175086,"Game meat, horse, raw",879.0,879.0,879.0,21.39,21.39,21.39,usda,,
+lamb_heart,high_protein,172527,"Lamb, variety meats and by-products, heart, raw",712.0,712.0,712.0,16.47,16.47,16.47,usda,,
+lamb_liver,high_protein,172531,"Lamb, variety meats and by-products, liver, raw",910.0,910.0,910.0,20.38,20.38,20.38,usda,,
+lamb_kidney,high_protein,174354,"Lamb, variety meats and by-products, kidneys, raw",729.0,729.0,729.0,15.74,15.74,15.74,usda,,
+chicken_cooked,high_protein,171451,"Chicken, broilers or fryers, meat only, cooked, stewed",1083.0,1083.0,1083.0,27.29,27.29,27.29,usda,,
+egg,high_protein,171287,"Egg, whole, raw, fresh",680.0,680.0,680.0,12.56,12.56,12.56,usda,A,A
+egg_yolk,high_protein,172184,"Egg, yolk, raw, fresh",681.0,681.0,681.0,15.86,15.86,15.86,usda,A,A
+chickpea_dry,high_protein,173756,"Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",1103.0,1103.0,1103.0,20.47,20.47,20.47,usda,A,A
+chickpea_cooked,high_protein,173757,"Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",475.0,475.0,475.0,8.86,8.86,8.86,usda,,
+mung_bean_dry,high_protein,174256,"Mung beans, mature seeds, raw",1443.0,1443.0,1443.0,23.86,23.86,23.86,usda,,
+black_beans_cooked,high_protein,173735,"Beans, black, mature seeds, cooked, boiled, without salt",479.0,479.0,479.0,8.86,8.86,8.86,usda,,
+sesame_seeds,high_protein,170150,"Seeds, sesame seeds, whole, dried",940.0,940.0,940.0,17.73,17.73,17.73,usda,,
+mozzarella,high_protein,170845,"Cheese, mozzarella, whole milk",1011.0,1011.0,1011.0,22.17,22.17,22.17,usda,A,A
+cottage_cheese,high_protein,172179,"Cheese, cottage, creamed, large or small curd",577.0,577.0,577.0,11.12,11.12,11.12,usda,A,A
+wheat_flour,flour,169761,"Wheat flour, white, all-purpose, unenriched",520.0,520.0,520.0,10.33,10.33,10.33,usda,,
+bread_flour,flour,168896,"Wheat flour, white, bread, enriched",591.0,591.0,591.0,11.98,11.98,11.98,usda,,
+egg_noodles_dry,flour,169755,"Noodles, egg, dry, unenriched",748.0,748.0,748.0,14.16,14.16,14.16,usda,A,A
+egg_noodles_cooked,flour,169732,"Noodles, egg, enriched, cooked",240.0,240.0,240.0,4.54,4.54,4.54,usda,A,A
+corn_masa_flour,flour,169694,"Corn flour, masa, enriched, white",411.0,411.0,411.0,8.46,8.46,8.46,usda,A,A
+beef_broth,broth,172883,"Soup, stock, beef, home-prepared",39.4,98.5,128.0,1.97,1.97,1.97,estimated_from_protein,,
+water,other,173647,"Beverages, water, tap, drinking",0.0,0.0,0.0,0.0,0.0,0.0,no_protein,,BFZN
+sugar,other,169655,"Sugars, granulated",0.0,0.0,0.0,0.0,0.0,0.0,no_protein,,A
+vinegar,other,172237,"Vinegar, distilled",0.0,0.0,0.0,0.0,0.0,0.0,no_protein,,A
+corn_starch,other,169698,Cornstarch,13.0,13.0,13.0,0.26,0.26,0.26,usda,,
+mung_starch_noodles,other,174258,"Noodles, chinese, cellophane or long rice (mung beans), dehydrated",10.0,10.0,10.0,0.16,0.16,0.16,usda,,
+yeast_dry,other,175043,"Leavening agents, yeast, baker's, active dry",1750.0,1750.0,1750.0,40.44,40.44,40.44,usda,A,A
+milk,other,171265,"Milk, whole, 3.25% milkfat, with added vitamin D",163.0,163.0,163.0,3.15,3.15,3.15,usda,A,A
+sheep_milk,other,170882,"Milk, sheep, fluid",284.0,284.0,284.0,5.98,5.98,5.98,usda,,
+goat_milk,other,171278,"Milk, goat, fluid, with added vitamin D",155.0,155.0,155.0,3.56,3.56,3.56,usda,,
+yogurt_whole,other,171284,"Yogurt, plain, whole milk",189.0,189.0,189.0,3.47,3.47,3.47,usda,,
+yogurt_lowfat,other,170886,"Yogurt, plain, low fat",286.0,286.0,286.0,5.25,5.25,5.25,usda,,
+cream,other,170859,"Cream, fluid, heavy whipping",130.0,130.0,130.0,2.84,2.84,2.84,usda,A,A
+sour_cream,other,171257,"Cream, sour, cultured",157.0,157.0,157.0,2.44,2.44,2.44,usda,A,A
+kefir,other,170904,"Kefir, lowfat, plain, LIFEWAY",75.8,189.5,246.4,3.79,3.79,3.79,estimated_from_protein,,A
+butter,other,173410,"Butter, salted",41.0,41.0,41.0,0.85,0.85,0.85,usda,,
+margarine,other,171018,"Margarine, regular, hard, soybean (hydrogenated)",41.0,41.0,41.0,0.9,0.9,0.9,usda,,
+lard,other,171401,Lard,0.0,0.0,0.0,0.0,0.0,0.0,usda,,
+beef_tallow,other,171400,"Fat, beef tallow",0.0,0.0,0.0,0.0,0.0,0.0,usda,,
+soybean_oil,other,172370,"Oil, vegetable, soybean, refined",0.0,0.0,0.0,0.0,0.0,0.0,usda,BFZN,BFZN
+cottonseed_oil,other,171024,"Oil, cottonseed, salad or cooking",0.0,0.0,0.0,0.0,0.0,0.0,usda,,
+sunflower_oil,other,171025,"Oil, sunflower, linoleic, (approx. 65%)",0.0,0.0,0.0,0.0,0.0,0.0,usda,,
+sesame_oil,other,171016,"Oil, sesame, salad or cooking",0.0,0.0,0.0,0.0,0.0,0.0,usda,,
+fat_tail,other,174435,"Lamb, New Zealand, imported, subcutaneous fat, raw",0.0,152.0,152.0,0.0,3.87,3.87,usda,A,A
+lamb_fat,other,174435,"Lamb, New Zealand, imported, subcutaneous fat, raw",152.0,152.0,152.0,3.87,3.87,3.87,usda,A,A
+rice_dry,other,169756,"Rice, white, long-grain, regular, raw, unenriched",381.0,381.0,381.0,7.13,7.13,7.13,usda,,
+rice_cooked,other,168878,"Rice, white, long-grain, regular, enriched, cooked",144.0,144.0,144.0,2.69,2.69,2.69,usda,,
+carrot,other,170393,"Carrots, raw",61.0,61.0,61.0,0.93,0.93,0.93,usda,JA,JO
+onion,other,170000,"Onions, raw",25.0,25.0,25.0,1.1,1.1,1.1,usda,A,JO
+leek,other,169246,"Leeks, (bulb and lower leaf-portion), raw",55.0,55.0,55.0,1.5,1.5,1.5,usda,,
+potato,other,170026,"Potatoes, flesh and skin, raw",81.0,81.0,81.0,2.05,2.05,2.05,usda,A,A
+radish,other,169276,"Radishes, raw",36.0,36.0,36.0,0.68,0.68,0.68,usda,JA,JO
+daikon,other,168451,"Radishes, oriental, raw",20.0,20.0,20.0,0.6,0.6,0.6,usda,,
+turnip,other,170465,"Turnips, raw",17.0,17.0,17.0,0.9,0.9,0.9,usda,,
+pumpkin,other,168448,"Pumpkin, raw",32.0,32.0,32.0,1.0,1.0,1.0,usda,,
+tomato,other,170457,"Tomatoes, red, ripe, raw, year round average",27.0,27.0,27.0,0.88,0.88,0.88,usda,JA,JO
+tomato_paste,other,170459,"Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)",130.0,130.0,130.0,4.32,4.32,4.32,usda,JO,JO
+bell_pepper_red,other,170108,"Peppers, sweet, red, raw",50.0,50.0,50.0,0.99,0.99,0.99,usda,A,A
+bell_pepper_green,other,170427,"Peppers, sweet, green, raw",92.0,92.0,92.0,0.86,0.86,0.86,usda,JA,JO
+garlic,other,169230,"Garlic, raw",183.0,183.0,183.0,6.36,6.36,6.36,usda,,
+cabbage,other,169975,"Cabbage, raw",32.0,32.0,32.0,1.28,1.28,1.28,usda,A,A
+chinese_cabbage,other,169979,"Cabbage, chinese (pe-tsai), raw",35.0,35.0,35.0,1.2,1.2,1.2,usda,,
+celery,other,169988,"Celery, raw",20.0,20.0,20.0,0.69,0.69,0.69,usda,DA,A
+green_beans,other,169961,"Beans, snap, green, raw",67.0,67.0,67.0,1.83,1.83,1.83,usda,DA,JA
+eggplant,other,169228,"Eggplant, raw",43.0,43.0,43.0,0.98,0.98,0.98,usda,,JO
+parsley,other,170416,"Parsley, fresh",145.0,145.0,145.0,2.97,2.97,2.97,usda,,
+coriander_leaves,other,169997,"Coriander (cilantro) leaves, raw",42.6,106.5,138.4,2.13,2.13,2.13,estimated_from_protein,,
+dried_apricot,other,173941,"Apricots, dried, sulfured, uncooked",62.0,62.0,62.0,3.39,3.39,3.39,usda,A,A
+raisins,other,168165,"Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)",66.0,165.0,214.5,3.3,3.3,3.3,estimated_from_protein,,A
+soy_sauce,other,174277,Soy sauce made from soy and wheat (shoyu),353.0,353.0,353.0,8.14,8.14,8.14,usda,DA,A

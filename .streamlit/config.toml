@@ -6,6 +6,7 @@ secondaryBackgroundColor = "#F2EDE3"
 textColor = "#22201C"
 linkColor = "#A8481F"
 borderColor = "#E4DED2"
+chartCategoricalColors = ["#A8481F", "#E0A526", "#4F6B2E"]
 baseRadius = "6px"
 font = "Inter, sans-serif"
 

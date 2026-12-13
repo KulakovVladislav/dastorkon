@@ -4,7 +4,7 @@ import datetime
 import streamlit as st
 
 from kitchen_card import my_card_html
-from look import answer_card, readable, rule_note, show_cards, still_bars
+from look import answer_card, panel, readable, rule_note, show_cards, still_bars
 from my_pot import PART_WORDS, add_ingredients, my_pot
 from phe import exchange_grams, whole_grams
 from texts import FOODS_RU, choose, is_russian, t
@@ -12,16 +12,17 @@ from texts import FOODS_RU, choose, is_russian, t
 
 def ask_settings(recipe_name):
     """Optional inputs under the answer. The weighed pot belongs to one recipe: another recipe starts without it."""
-    st.markdown(t("**Make it yours**"))
+    st.markdown(t("#### Make it yours"))
     left, right = st.columns(2)
     flour = left.number_input(t("Protein in your flour, g/100 g"), 0.0, 20.0, None, 0.1, "%g", key="flour",
                               placeholder=t("ordinary flour"))
-    pot = right.number_input(t("Cooked weight, g, no pot, no bones"), 100.0, 50000.0, None, 50.0, "%g", key="pot " + recipe_name,
+    pot = right.number_input(t("Cooked weight, no bones, g"), 100.0, 50000.0, None, 50.0, "%g", key="pot " + recipe_name,
                              placeholder=t("our estimate"))
     portion = left.number_input(t("Portion, g"), 1.0, 2000.0, 100.0, 10.0, "%g", key="portion")
     limit = right.number_input(t("Daily Phe limit, mg"), 1.0, 5000.0, None, 10.0, "%g", key="limit",
                                placeholder=t("not set"))
-    st.caption(t("50 mg is a counting unit, not a recommended amount. Your dietitian sets the limit."))
+    st.caption(t("Weigh the food without the pot. 50 mg is a counting unit, not a recommended amount. "
+                 "Your dietitian sets the limit."))
     return flour, pot, portion, limit
 
 
@@ -81,13 +82,15 @@ def show_my_card(lines, totals, settings, without_meat):
 
 def show_my_recipe(recipes, ingredients, factors, dish_names):
     """The whole tab."""
-    left, right = st.columns([5, 6], gap="large")
-    with left:
+    left, right = st.columns(2)
+    with left, panel("recipe"):
         recipe, chosen = ask_recipe(recipes, ingredients, dish_names)
     with right:
         without_meat = st.toggle(t("**Cook without meat, egg, cheese and pulses**"), key="without meat")
         st.caption(t("Without meat is not without phenylalanine: rice, flour and vegetables still count."))
         answer = st.container()  # место для ответа: он стоит выше полей, от которых зависит
+    settings_place, chart_place = st.columns(2)
+    with settings_place, panel("settings"):
         flour, pot, portion, limit = ask_settings(chosen)
         save = st.container()  # кнопка стоит после полей, а считается в самом конце
     if recipe["grams"].sum() == 0:
@@ -106,5 +109,6 @@ def show_my_recipe(recipes, ingredients, factors, dish_names):
         show_my_card(lines, totals, (flour, pot, portion, limit), without_meat)
     pot = lines.groupby(lines["ingredient"].map(readable))["phe_mg"].sum().sort_values(ascending=False).reset_index()
     pot = pot[pot["phe_mg"] >= 1]  # вода и масло на графике только мешают
-    st.markdown(t("**Where the phenylalanine comes from**"))
-    still_bars(pot, "ingredient", "phe_mg", t("mg Phe in the whole pot"))
+    with chart_place, panel("pot"):
+        st.markdown(t("#### Where the phenylalanine comes from"))
+        still_bars(pot, "ingredient", "phe_mg", t("mg Phe in the whole pot"))

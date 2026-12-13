@@ -32,8 +32,8 @@ def load_data():
 
 def show_cuisine(dishes, lines, latam):
     """The Cuisine switch above the Dishes tab."""
-    cuisine = choose(st.radio, "Cuisine", ["Central Asia", "Latin America"], "cuisine", "Central Asia",
-                     horizontal=True, label_visibility="collapsed", format_func=t)
+    cuisine = choose(st.segmented_control, "Cuisine", ["Central Asia", "Latin America"], "cuisine", "Central Asia",
+                     required=True, label_visibility="collapsed", format_func=t)
     if cuisine == "Central Asia":
         show_dishes(dishes, lines, "dastorkon_phe_table.csv", True)
     else:

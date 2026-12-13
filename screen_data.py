@@ -2,7 +2,7 @@
 import pandas as pd
 import streamlit as st
 
-from look import show_stats
+from look import panel, show_stats
 from texts import is_russian, keep_together, t
 
 
@@ -30,9 +30,10 @@ def show_data(lines, ingredients, factors):
     st.write(t("Units: mg of phenylalanine (Phe) per 100 g of the cooked dish; 1 exchange = 50 mg. "
              "Food values: USDA FoodData Central SR Legacy, April 2018 release."))
     show_downloads()
-    st.subheader(t("Where the Phe values come from"))
-    show_stats([(f"{share:.0%}", t(origin)) for origin, share in phe_by_origin(lines, ingredients).items()])
-    st.caption(t("Share of all the Phe in our recipes."))
+    with panel("origin"):
+        st.subheader(t("Where the Phe values come from"))
+        show_stats([(f"{share:.0%}", t(origin)) for origin, share in phe_by_origin(lines, ingredients).items()])
+        st.caption(t("Share of all the Phe in our recipes."))
     with st.expander(t("Kitchen factors")):
         st.dataframe(factors.reset_index(), hide_index=True)
     with st.expander(t("Our assumptions and limits")):

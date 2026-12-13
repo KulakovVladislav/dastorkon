@@ -6,7 +6,7 @@ import pandas as pd
 import streamlit as st
 
 from kitchen_card import card_html
-from look import PLATE_G, answer_card, range_note, readable, rule_note, show_cards, show_chart_wide, source_line, span
+from look import PLATE_G, answer_card, panel, range_note, readable, rule_note, show_cards, show_chart_wide, source_line, span
 from phe import CLINIC_RULE, whole_grams
 from share_chart import show_shares
 from texts import SEPARATOR, choose, is_russian, t, tenths
@@ -66,9 +66,10 @@ def show_caveat():
     ours = check["phe_mg_100g"].max()
     rule = check["protein_g_100g"].max() * CLINIC_RULE
     lab = pd.read_csv("data/measured.csv").set_index("item").loc["manti_kayseri_raw", "phe_mg_100g"]
-    st.markdown(t("**“Cautious” is not a guarantee.** In our only laboratory check (raw manti) the real value was higher than "
-                  "ours: {lab:.0f} mg against {ours:.0f}. The protein × 50 rule gave {rule:.0f}, so we show both numbers."
-                  ).format(lab=lab, ours=ours, rule=rule))
+    with st.container(key="caveat"):
+        st.markdown(t("**“Cautious” is not a guarantee.** In our only laboratory check (raw manti) the real value was higher than "
+                      "ours: {lab:.0f} mg against {ours:.0f}. The protein × 50 rule gave {rule:.0f}, so we show both numbers."
+                      ).format(lab=lab, ours=ours, rule=rule))
 
 
 def show_lines(lines):
@@ -100,8 +101,10 @@ def show_chart(dishes):
     base = alt.Chart(dishes, height=alt.Step(34)).encode(
         y=alt.Y("name:N", sort=alt.SortField("phe_mid"), title=None), tooltip=tooltip)
     bars = base.mark_bar(height=12, cornerRadius=4, color="#E0A526").encode(
-        x=alt.X("phe_low:Q", title=t("mg phenylalanine per 100 g"), axis=alt.Axis(format="d")), x2="phe_high:Q")
-    points = base.mark_point(filled=True, size=110, color="#A8481F", opacity=1, stroke="#FAF7F0", strokeWidth=2).encode(
+        x=alt.X("phe_low:Q", title=t("mg phenylalanine per 100 g"), axis=alt.Axis(format="d"),
+                # справа оставляем место для подписи с граммами
+                scale=alt.Scale(domain=[0, dishes["phe_high"].max() * 1.2], nice=False)), x2="phe_high:Q")
+    points = base.mark_point(filled=True, size=110, color="#A8481F", opacity=1, stroke="#FFFFFF", strokeWidth=2).encode(
         x="phe_mid:Q")
     grams = base.mark_text(align="left", dx=8, fontSize=14, fontWeight=700, color="#22201C").encode(
         x="phe_high:Q", text="grams:N")
@@ -112,7 +115,7 @@ def show_chart(dishes):
 def show_all_dishes(dishes, removed_food):
     """Table or chart of all dishes."""
     st.subheader(t("All dishes"))
-    view = choose(st.radio, t("View"), ["Chart", "Table"], "view", "Chart", horizontal=True,
+    view = choose(st.segmented_control, t("View"), ["Chart", "Table"], "view", "Chart", required=True,
                   label_visibility="collapsed", format_func=t)
     if view == "Chart":
         show_chart(dishes)
@@ -132,7 +135,7 @@ def show_all_dishes(dishes, removed_food):
 def show_kitchen_card(dish):
     """The page a family takes home, in Russian."""
     card = card_html(dish, datetime.date.today().isoformat())
-    st.markdown(t("**Take it to the kitchen**"))
+    st.markdown(t("#### Take it to the kitchen"))
     st.write(t("One page in Russian with these numbers, for the family and the dietitian."))
     st.download_button(t("Save or print the card"), card, f"dastorkon_{dish['en'].lower()}.html", "text/html", type="primary")
     with st.expander(t("Read the card here")):
@@ -150,15 +153,18 @@ def show_dishes(dishes, lines, table_file, central_asia):
     show_title(dish)
     show_answers(dish, removed_food)
     show_caveat()
-    chart, card_place = st.columns([3, 2], gap="large")
-    with chart:
-        show_shares(lines[lines["dish"] == chosen])
     if central_asia:  # памятка на русском есть только для блюд Центральной Азии
-        with card_place:
+        chart, card_place = st.columns([3, 2])
+        with card_place, panel("kitchen"):
             show_kitchen_card(dish)
+    else:
+        chart = st.container()
+    with chart, panel("shares"):
+        show_shares(lines[lines["dish"] == chosen])
     source_line(dish["n_recipes"])
     with st.expander(t("How this number is calculated")):
         dish_lines = lines[lines["dish"] == chosen].copy()
         dish_lines["fdc_id_link"] = dish_lines["fdc_mid"].map(USDA_PAGE.format)
         show_lines(dish_lines)
-    show_all_dishes(dishes, removed_food)
+    with panel("all dishes"):
+        show_all_dishes(dishes, removed_food)

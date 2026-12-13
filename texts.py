@@ -73,16 +73,16 @@ RU = {
     "How this number is calculated": "Как получено это число",
     # share_chart.py
     "rice or flour": "рис или мука", "other food": "другие продукты", "other": "остальное",
-    "**Where the phenylalanine comes from**": "**Откуда фенилаланин**",
+    "#### Where the phenylalanine comes from": "#### Откуда фенилаланин",
     "The biggest source is {food}: {percent}% of the phenylalanine.":
         "Больше всего фенилаланина даёт {food}: {percent}%.",
     "Share in each recipe, averaged over the recipes of this dish.":
         "Доля в каждом рецепте, в среднем по рецептам блюда.",
     # screen_my_recipe.py
-    "**Make it yours**": "**Под вашу кухню**",
+    "#### Make it yours": "#### Под вашу кухню",
     "Portion, g": "Порция, г",
-    "50 mg is a counting unit, not a recommended amount. Your dietitian sets the limit.":
-        "50 мг — единица счёта, а не рекомендованное количество. Лимит назначает диетолог.",
+    "Weigh the food without the pot. 50 mg is a counting unit, not a recommended amount. Your dietitian sets the limit.":
+        "Взвешивайте еду без посуды. 50 мг — единица счёта, а не рекомендованное количество. Лимит назначает диетолог.",
     "{dish} · recipe {name}": "{dish} · рецепт {name}",
     "Start from": "Взять за основу",
     "[Source page ↗]({link}) · change the grams to match your pot:":
@@ -151,7 +151,7 @@ RU = {
     "Dish table (CSV)": "Таблица блюд (CSV)", "Every recipe line (CSV)": "Все строки рецептов (CSV)",
     "Where the Phe values come from": "Откуда значения ФА",
     "USDA value, not marked as analysed": "значение USDA без пометки об анализе",
-    "analysed in a laboratory (USDA code A)": "измерено в лаборатории (код A в USDA)",
+    "analysed in a laboratory (USDA code A)": "измерено в лаборатории (код A в USDA)",
     "estimated from protein": "оценено по белку",
     "Kitchen factors": "Кухонные коэффициенты",
     "Our assumptions and limits": "Наши допущения и ограничения",
@@ -189,7 +189,7 @@ RU = {
     "not a recommended amount.":
         "Закрашенный кусочек — столько граммов от порции {plate} г. 50 мг — единица счёта, "
         "а не рекомендованное количество.",
-    "**Take it to the kitchen**": "**Возьмите на кухню**",
+    "#### Take it to the kitchen": "#### Возьмите на кухню",
     "One page in Russian with these numbers, for the family and the dietitian.":
         "Одна страница с этими числами: для семьи и для разговора с диетологом.",
     "Read the card here": "Прочитать памятку здесь",
@@ -199,7 +199,7 @@ RU = {
     # новые надписи в «Моём рецепте»
     "**Cook without meat, egg, cheese and pulses**": "**Готовить без мяса, яиц, сыра и бобовых**",
     "Protein in your flour, g/100 g": "Белок в вашей муке, г/100 г", "ordinary flour": "обычная мука",
-    "Cooked weight, g, no pot, no bones": "Вес готового, г, без посуды и костей", "our estimate": "наша оценка",
+    "Cooked weight, no bones, g": "Вес готового без костей, г", "our estimate": "наша оценка",
     "Daily Phe limit, mg": "Дневной лимит ФА, мг", "not set": "не задан",
     # новые надписи в «Проверить число»
     "Can you trust a number from the internet?": "Можно ли верить числу из интернета?",
@@ -313,8 +313,8 @@ def tenths(number):
 
 def ask_language():
     """The switch on top of the page. A link with ?lang=ru opens the app in Russian."""
-    start = 1 if st.query_params.get("lang") == "ru" else 0
-    st.radio("Language · Язык", LANGUAGES, index=start, horizontal=True, label_visibility="collapsed", key="language")
+    start = LANGUAGES[1] if st.query_params.get("lang") == "ru" else LANGUAGES[0]
+    st.segmented_control("Language · Язык", LANGUAGES, default=start, required=True, label_visibility="collapsed", key="language")
 
 
 def choose(widget, label, options, name, start=None, **settings):

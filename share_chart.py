@@ -46,7 +46,7 @@ def phe_shares(lines):
 def show_shares(lines):
     """One sentence from the data and the bars under it."""
     percents = phe_shares(lines)
-    st.markdown(t("**Where the phenylalanine comes from**"))
+    st.markdown(t("#### Where the phenylalanine comes from"))
     st.write(t("The biggest source is {food}: {percent}% of the phenylalanine.").format(
         food=readable(percents.index[0]), percent=percents.iloc[0]))
     table = pd.DataFrame({

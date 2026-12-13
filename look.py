@@ -33,6 +33,11 @@ def add_style():
     st.html(Path("style.css"))
 
 
+def panel(name):
+    """A white box, the same as the answer cards: one box for one question."""
+    return st.container(border=True, key="panel " + name, height="stretch")
+
+
 def show_keys(colours):
     """What each colour of a chart means: {words: colour}."""
     keys = "".join(f"<span><i style='background:{colour}'></i>{words}</span>" for words, colour in colours.items())
@@ -41,7 +46,7 @@ def show_keys(colours):
 
 def show_chart_wide(chart):
     """Show a chart with labels large enough for a phone and a video."""
-    st.altair_chart(chart.configure_axis(tickCount=6, labelBound=True, labelFontSize=14, titleFontSize=13, labelLimit=200, labelColor="#22201C")
+    st.altair_chart(chart.properties(background="transparent").configure_axis(tickCount=6, labelBound=True, labelFontSize=14, titleFontSize=13, labelLimit=200, labelColor="#22201C")
                     .configure_legend(labelFontSize=13, labelLimit=300))
 
 

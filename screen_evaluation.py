@@ -3,7 +3,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from look import show_chart_wide, show_keys, show_stats, still_bars
+from look import panel, show_chart_wide, show_keys, show_stats, still_bars
 from texts import is_russian, keep_together, t, tenths
 
 
@@ -35,7 +35,7 @@ def show_kg_chart(kg):
         alt.Tooltip("protein_high", title=t("ours, high")), alt.Tooltip("protein_100g", title=t("Kyrgyz table"))])
     bars = base.mark_bar(height=12, cornerRadius=4, color="#E0A526").encode(
         x=alt.X("protein_low:Q", title=t("g of protein per 100 g")), x2="protein_high:Q")
-    points = base.mark_point(filled=True, size=130, opacity=1, stroke="#FAF7F0", strokeWidth=2).encode(
+    points = base.mark_point(filled=True, size=130, opacity=1, stroke="#FFFFFF", strokeWidth=2).encode(
         x="protein_100g:Q",
         shape=alt.Shape("answer:N", legend=None, scale=alt.Scale(domain=list(colours), range=["circle", "diamond"])),
         color=alt.Color("answer:N", legend=None, scale=alt.Scale(domain=list(colours), range=list(colours.values()))))
@@ -64,10 +64,11 @@ def show_evaluation(dish_names):
     st.write(t("What we could check, what each check really tests, and what came out. "
                "No Central Asian dish has been measured in a laboratory for this project."))
     show_summary()
-    st.subheader(t("Protein: our range and the Kyrgyz table"))
     kg = read("kg")
     kg.insert(0, "Dish", kg.pop("dish").map(names))
-    show_kg_chart(kg)
+    with panel("kg"):
+        st.subheader(t("Protein: our range and the Kyrgyz table"))
+        show_kg_chart(kg)
     with st.expander(t("Every check, with its weak side")):
         if is_russian():  # подробные таблицы пишет evaluate.py, они на английском
             st.caption("Подробности — на английском.")

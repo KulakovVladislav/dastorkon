@@ -2,6 +2,7 @@
 import streamlit as st
 
 from check_number import judge_number
+from look import panel
 from texts import t, tenths
 
 EXAMPLE_PAGE = "https://health-diet.ru/table_calorie_users/603669/"
@@ -21,8 +22,8 @@ def show_check_number(factors):
     """The whole tab."""
     lowest = factors.loc["phe_per_protein", "low"]
     highest = factors.loc["phe_per_protein", "high"]
-    left, right = st.columns(2, gap="large")
-    with left:
+    left, right = st.columns(2)
+    with left, panel("question"):
         st.subheader(t("Can you trust a number from the internet?"))
         st.markdown(t("Protein is made of amino acids, and phenylalanine (Phe) is one of them. So the two figures must fit "
                       "each other. Type both from the same page."))
@@ -30,7 +31,7 @@ def show_check_number(factors):
         protein = st.number_input(t("Protein, g per 100 g"), 0.0, 100.0, 9.0, 0.1, "%g", key="protein")
         st.caption(t("4 and 9 come from a real [baursak page]({link}). We opened 8 calculator pages with Central Asian "
                      "dishes, and 3 of them fail this check.").format(link=EXAMPLE_PAGE))
-    with right:
+    with right, panel("verdict"):
         show_verdict(phe, protein, lowest, highest)
 
 

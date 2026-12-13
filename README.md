@@ -33,7 +33,7 @@ We made 125 searches in ten languages ([log](prep/аналоги_ФКУ.md)) and
 | [PheLena](https://apps.apple.com/app/id6769055425), [PKU Diet](https://apps.apple.com/app/id1534022932) | Phe diaries, your own recipes | ready entries for these dishes: none when we searched inside PKU Diet, none named on PheLena's store page (we did not install it) |
 | [TürKomp](https://web.archive.org/web/20190719063910/http://www.turkomp.gov.tr:80/component_result-fenilalanin-101) (archived copy), Turkey's food database | Phe measured in a lab | plov, lagman, beshbarmak |
 
-**Isn't this just protein × 50?** For the family pot, nearly. But that rule cannot show what happens without meat, which ingredient carries the Phe, or how far recipes differ. The version without meat is the main thing we add, and it is calculated too: no lab has tested it.
+**Isn't this just protein × 50?** For the family pot, nearly: with our own protein figure that rule gives 9 g of plov per exchange, we give 11 g, and the app shows both. But that rule cannot show what happens without meat, which ingredient carries the Phe, or how far recipes differ. The version without meat is the main thing we add, and it is calculated too: no lab has tested it.
 
 **Would this exist if we hadn't built it?** We found no project building it. The data and recipes are public; the work is joining them for these dishes and showing where each number comes from. [All the tools we looked at](docs/details.md#2-neglectedness--what-exists-and-what-is-missing).
 
@@ -60,7 +60,7 @@ Recipe grams × USDA food data ÷ cooked weight = Phe per 100 g. No accounts, no
 | School recipe card for plov | tests recipe arithmetic, not Phe; the result is in the app, *Evaluation*, check B |
 | **Raw Kayseri mantı against a laboratory** | **measured 691 mg of Phe, above our 544–639 mg** |
 
-The last line matters most: our cautious end is not a guarantee. The common rule of 50 mg of Phe per gram of protein does cover that lab value, so the app shows it next to our number. [What each check tests and what we changed](docs/details.md#4-does-it-work).
+The last line matters most: our cautious end (the smaller number of grams) is not a guarantee. The common rule of 50 mg of Phe per gram of protein does cover that lab value, so the app shows it next to our number. [What each check tests and what we changed](docs/details.md#4-does-it-work).
 
 ## Honesty: what it can't do yet
 - No lab has measured these dishes for us. No dietitian and no family has used the tool; that families need it is our hypothesis.

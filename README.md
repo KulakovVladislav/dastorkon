@@ -30,7 +30,7 @@ We made 125 searches in ten languages ([log](prep/аналоги_ФКУ.md)) and
 | Nearest miss | What it does | What is missing |
 |---|---|---|
 | [Kyrgyzstan's Food Composition Table](https://figshare.com/articles/book/Kyrgyzstan_s_Food_Composition_Table/20237163) (2022) | protein for 11 traditional dishes | Phe for any dish |
-| [PheLena](https://apps.apple.com/app/id6769055425), [PKU Diet](https://apps.apple.com/app/id1534022932) | Phe diaries, your own recipes | we found no ready entries for these dishes |
+| [PheLena](https://apps.apple.com/app/id6769055425), [PKU Diet](https://apps.apple.com/app/id1534022932) | Phe diaries, your own recipes | ready entries for these dishes: none when we searched inside PKU Diet, none named on PheLena's store page (we did not install it) |
 | [TürKomp](https://web.archive.org/web/20190719063910/http://www.turkomp.gov.tr:80/component_result-fenilalanin-101) (archived copy), Turkey's food database | Phe measured in a lab | plov, lagman, beshbarmak |
 
 **Isn't this just protein × 50?** For the family pot, nearly. But that rule cannot show what happens without meat, which ingredient carries the Phe, or how far recipes differ. The version without meat is the main thing we add, and it is calculated too: no lab has tested it.
@@ -103,7 +103,7 @@ Our code is MIT ([LICENSE](LICENSE)); our tables in `output/` and `data/` are CC
 
 **Prepared before kickoff, no project code.** Declared to the organizers and approved (rules §6.1): research notes, search logs, recipe list and choice of USDA rows in [`prep/`](prep/), and text drafts with results left blank. Also prepared, but not named in that email, so we declare it here: the specification, the prompts for Claude Code, the screen and style rules, and draft Kyrgyz dish names. The code, data files, calculations, app, tests and video were made during the event.
 
-**AI tools and how we used them.** Claude Code (Anthropic; Claude Opus 5.5 and Sonnet 5.5, smaller Claude models for some searches). Before kickoff: searching, summarising sources, drafting notes and texts. During the event: it wrote the first version of the code overnight from our specification, re-checked the recipes, reviewed the app and designed its look. It also drafted this README and the video text. One search on 12 December used an Arena.ai agent, which does not name its model. No AI model runs inside the product. It put the demo video together from screenshots of the working app, with a drawn cursor; the voice is Vlad's own, and speech recognition built into macOS timed the captions.
+**AI tools and how we used them.** Claude Code (Anthropic; Claude Opus 5.5 and Sonnet 5.5, smaller Claude models for some searches). Before kickoff: searching, summarising sources, drafting notes and texts. During the event: it wrote the first version of the code overnight from our specification, re-checked the recipes, reviewed the app and designed its look. It also drafted this README and the video text. One search on 12 December used an Arena.ai agent, which does not name its model. Claude Code also put the demo video together from screenshots of the working app, with a drawn cursor; the voice is Vlad's own, and speech recognition built into macOS timed the captions. No AI model runs inside the product.
 
 **Who did what.** Ramis: research, sources, dish names. Vlad: product and design decisions, the code together with Claude Code, publishing the app, the voice in the video.
 

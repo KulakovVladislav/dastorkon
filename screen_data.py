@@ -5,8 +5,6 @@ import streamlit as st
 from look import show_stats
 from texts import is_russian, t
 
-REPO = "https://github.com/KulakovVladislav/dastorkon"
-
 
 def phe_by_origin(lines, ingredients):
     """Share of all Phe in the recipes by the kind of USDA value behind it."""
@@ -35,19 +33,12 @@ def show_data(lines, ingredients, factors):
     st.subheader(t("Where the Phe values come from"))
     show_stats([(f"{share:.0%}", t(origin)) for origin, share in phe_by_origin(lines, ingredients).items()])
     st.caption(t("Share of all the Phe in our recipes."))
-    st.subheader(t("Kitchen factors"))
-    st.dataframe(factors.reset_index(), hide_index=True)
-    st.subheader(t("Our assumptions"))
-    for row in pd.read_csv("data/assumptions.csv").itertuples():
-        st.write(f"- **{row.id}.** {row.assumption_ru if is_russian() else row.assumption}")
-    st.subheader(t("Limitations"))
-    st.write(t("- No dish here was measured in a laboratory by us.\n"
-             "- Home recipes differ; the range covers only the recipes we used.\n"
-             "- In the one laboratory check of a whole dish (raw manti) our range is below the measured value.\n"
-             "- Kyrgyz dish names are a draft, not checked by a language expert.\n"
-             "- Not medical advice. Portions are agreed with your dietitian."))
-    st.subheader(t("Licences"))
-    st.write(t("Code: MIT. Our tables: CC BY 4.0. USDA data: CC0. Kyrgyz food composition table 2022: CC BY 4.0. "
-             "Inter font: SIL Open Font License. Recipes: ingredient amounts only, each with a link to its page."))
-    st.subheader(t("How to cite"))
-    st.code(f"IndiBros (2026). Dastorkon: phenylalanine in Central Asian home dishes. {REPO}", language=None)
+    with st.expander(t("Kitchen factors")):
+        st.dataframe(factors.reset_index(), hide_index=True)
+    with st.expander(t("Our assumptions and limits")):
+        for row in pd.read_csv("data/assumptions.csv").itertuples():
+            st.write(f"- **{row.id}.** {row.assumption_ru if is_russian() else row.assumption}")
+        st.write(t("- The range covers only the recipes we used; home recipes differ.\n"
+                   "- Kyrgyz dish names are a draft, not checked by a language expert."))
+    st.caption(t("Code: MIT. Our tables: CC BY 4.0. USDA data: CC0. Kyrgyz food composition table 2022: CC BY 4.0. "
+                 "Inter font: SIL Open Font License. Recipes: ingredient amounts only, each with a link to its page."))

@@ -44,6 +44,19 @@ def show_kg_chart(kg):
     st.caption(t("Bar: our range. Mark: the figure in the Kyrgyz table, which is calculated too, not measured."))
 
 
+def show_doubt(names):
+    """Which of the three sources of doubt makes the range wide, and what a laboratory should measure first."""
+    table = read("uncertainty")
+    table["dish"] = table["dish"].map(names)
+    st.caption(t("Width of the range, mg Phe per 100 g, when only one thing changes."))
+    words = {"recipes": t("which recipe"), "usda_rows": t("which USDA row"), "kitchen": t("kitchen weight loss")}
+    long = table.rename(columns=words).melt("dish", list(words.values()), "source", "width")
+    still_bars(long, "dish", "width", t("mg Phe per 100 g"), "source")
+    first = ", ".join(t("{dish} ({ratio} times)").format(dish=row.dish, ratio=tenths(row.high_to_low))
+                      for row in table.head(3).itertuples())
+    st.write(t("A laboratory should measure these first, their upper value is furthest from the lower one: {first}.").format(first=first))
+
+
 def show_evaluation(dish_names):
     """The whole tab."""
     names = dict(zip(dish_names["dish"], dish_names["ru" if is_russian() else "en"]))
@@ -54,10 +67,10 @@ def show_evaluation(dish_names):
     kg = read("kg")
     kg.insert(0, "Dish", kg.pop("dish").map(names))
     show_kg_chart(kg)
-    st.subheader(t("Every check, with its weak side"))
-    if is_russian():  # подробные таблицы пишет evaluate.py, они на английском
-        st.caption("Подробные таблицы ниже — на английском.")
-    st.table(read("checks").set_index("check"))
+    with st.expander(t("Every check, with its weak side")):
+        if is_russian():  # подробные таблицы пишет evaluate.py, они на английском
+            st.caption("Подробные таблицы — на английском.")
+        st.table(read("checks").set_index("check"))
     with st.expander(t("Numbers behind these checks")):
         st.markdown(t("**The Kyrgyz table in numbers**"))
         st.dataframe(kg.drop(columns="kg_name"), hide_index=True)
@@ -66,15 +79,5 @@ def show_evaluation(dish_names):
                    "exchange. It cannot show the share of each ingredient, a child's version or a range."))
         st.markdown(t("**Raw Kayseri manti**"))
         st.dataframe(read("manti"), hide_index=True)
-    st.subheader(t("Where the doubt comes from"))
-    table = read("uncertainty")
-    table["dish"] = table["dish"].map(names)
-    st.caption(t("Width of the range, mg Phe per 100 g, when only one thing changes."))
-    words = {"recipes": t("which recipe"), "usda_rows": t("which USDA row"), "kitchen": t("kitchen weight loss")}
-    long = table.rename(columns=words).melt("dish", list(words.values()), "source", "width")
-    still_bars(long, "dish", "width", t("mg Phe per 100 g"), "source")
-    st.subheader(t("Measure these first"))
-    st.write(t("Dishes whose upper value is furthest from the lower one:"))
-    for row in table.head(3).itertuples():
-        st.write(t("- **{dish}**: the upper value is {ratio} times the lower one").format(
-            dish=row.dish, ratio=tenths(row.high_to_low)))
+    with st.expander(t("Where the doubt comes from")):
+        show_doubt(names)

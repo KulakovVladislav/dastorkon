@@ -120,6 +120,7 @@ def main():
         [t(name) for name in ["Dishes", "My recipe", "Check a number", "Evaluation", "Data & method"]])
     with dishes_tab:
         show_cuisine(dishes, lines, latam)
+        show_reasons(dishes)
     with my_tab:
         show_my_recipe(*inputs)
     with check_tab:
@@ -128,7 +129,6 @@ def main():
         show_evaluation(inputs[3])
     with data_tab:
         show_data(lines, inputs[1], inputs[2])
-    show_reasons(dishes)
     show_foot()
 
 

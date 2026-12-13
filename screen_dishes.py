@@ -69,9 +69,8 @@ def show_caveat():
     ours = check["phe_mg_100g"].max()
     rule = check["protein_g_100g"].max() * CLINIC_RULE
     lab = pd.read_csv("data/measured.csv").set_index("item").loc["manti_kayseri_raw", "phe_mg_100g"]
-    st.markdown(t("**“Cautious” means the upper end of our recipes, not a guarantee.** In our only laboratory check "
-                  "of a whole dish (raw Kayseri manti) the measured Phe was {lab:.0f} mg per 100 g; our upper value "
-                  "was {ours:.0f}, the protein × 50 rule gave {rule:.0f}. So we show both: take them to your dietitian."
+    st.markdown(t("**“Cautious” is not a guarantee.** In our only laboratory check (raw manti) the real value was higher than "
+                  "ours: {lab:.0f} mg against {ours:.0f}. The protein × 50 rule gave {rule:.0f}, so we show both numbers."
                   ).format(lab=lab, ours=ours, rule=rule))
 
 
@@ -113,8 +112,8 @@ def show_chart(dishes):
     st.caption(t("Bar: lowest to highest value over the recipes; dot: the middle. Number: grams in one 50 mg exchange, cautious end."))
 
 
-def show_all_dishes(dishes, table_file, removed_food):
-    """Table or chart of all dishes, with a download button."""
+def show_all_dishes(dishes, removed_food):
+    """Table or chart of all dishes."""
     st.subheader(t("All dishes"))
     view = choose(st.radio, t("View"), ["Chart", "Table"], "view", "Chart", horizontal=True,
                   label_visibility="collapsed", format_func=t)
@@ -131,8 +130,6 @@ def show_all_dishes(dishes, table_file, removed_food):
                          "recipes": dish["n_recipes"]})
         st.table(pd.DataFrame(rows).rename(columns=t).set_index(t("dish")))  # st.table переносит строки: видны все колонки
         st.caption(t("Brackets mark calculated values. Grams per exchange use the upper Phe value."))
-    with open("output/" + table_file, "rb") as f:
-        st.download_button(t("Download data (CSV)"), f.read(), table_file, "text/csv")
 
 
 def show_kitchen_card(dish):
@@ -167,4 +164,4 @@ def show_dishes(dishes, lines, table_file, central_asia):
         dish_lines = lines[lines["dish"] == chosen].copy()
         dish_lines["fdc_id_link"] = dish_lines["fdc_mid"].map(USDA_PAGE.format)
         show_lines(dish_lines)
-    show_all_dishes(dishes, table_file, removed_food)
+    show_all_dishes(dishes, removed_food)

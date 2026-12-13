@@ -40,12 +40,11 @@ RU = {
         "детской версии нет: пришлось бы убрать больше 40% сырого веса",
     "a separate pot — not a portion picked out of the shared one":
         "готовится в отдельной кастрюле, а не выбирается из общего казана",
-    "**“Cautious” means the upper end of our recipes, not a guarantee.** In our only laboratory check "
-    "of a whole dish (raw Kayseri manti) the measured Phe was {lab:.0f} mg per 100 g; our upper value "
-    "was {ours:.0f}, the protein × 50 rule gave {rule:.0f}. So we show both: take them to your dietitian.":
-        "**«Осторожный» — это верх наших рецептов, а не гарантия.** В единственной лабораторной проверке "
-        "целого блюда (сырые манты Кайсери) измерили {lab:.0f} мг ФА в 100 г; наше верхнее значение "
-        "{ours:.0f}, правило «белок × 50» дало {rule:.0f}. Поэтому показываем оба числа: обсудите их с диетологом.",
+    "**“Cautious” is not a guarantee.** In our only laboratory check (raw manti) the real value was higher than "
+    "ours: {lab:.0f} mg against {ours:.0f}. The protein × 50 rule gave {rule:.0f}, so we show both numbers.":
+        "**«Осторожный» — не гарантия.** В единственной лабораторной проверке (сырые манты) измеренное значение "
+        "оказалось выше нашего: {lab:.0f} мг против {ours:.0f}. Правило «белок × 50» дало {rule:.0f}, поэтому "
+        "показываем оба числа.",
     "Phe per 100 g = (sum of Phe from all ingredients) ÷ (cooked weight) × 100. "
     "Below: the middle values. The dish figure is the median of its recipes.":
         "ФА в 100 г = (сумма ФА всех продуктов) ÷ (вес готового блюда) × 100. "
@@ -61,7 +60,6 @@ RU = {
     "no meat, g": "без мяса, г", "recipes": "рецепты",
     "Brackets mark calculated values. Grams per exchange use the upper Phe value.":
         "В скобках расчётные значения. Граммы на обмен посчитаны по верхнему значению ФА.",
-    "Download data (CSV)": "Скачать данные (CSV)",
     "Save or print the card": "Сохранить или распечатать памятку",
     "How this number is calculated": "Как получено это число",
     # share_chart.py
@@ -133,9 +131,9 @@ RU = {
         "Ширина диапазона, мг ФА в 100 г, если меняется только одно.",
     "which recipe": "выбор рецепта", "which USDA row": "выбор строки USDA", "kitchen weight loss": "потеря веса на кухне",
     "mg Phe per 100 g": "мг ФА в 100 г",
-    "Measure these first": "Что измерить первым",
-    "Dishes whose upper value is furthest from the lower one:": "Блюда, у которых верх сильнее всего отличается от низа:",
-    "- **{dish}**: the upper value is {ratio} times the lower one": "- **{dish}**: верх больше низа в {ratio} раза",
+    "{dish} ({ratio} times)": "{dish} (в {ratio} раза)",
+    "A laboratory should measure these first, their upper value is furthest from the lower one: {first}.":
+        "В лаборатории первыми стоит измерить блюда, у которых верх сильнее всего отличается от низа: {first}.",
     # screen_data.py
     "Units: mg of phenylalanine (Phe) per 100 g of the cooked dish; 1 exchange = 50 mg. "
     "Food values: USDA FoodData Central SR Legacy, April 2018 release.":
@@ -146,23 +144,16 @@ RU = {
     "USDA value, not marked as analysed": "значение USDA без пометки об анализе",
     "analysed in a laboratory (USDA code A)": "измерено в лаборатории (код A в USDA)",
     "estimated from protein": "оценено по белку",
-    "Kitchen factors": "Кухонные коэффициенты", "Our assumptions": "Наши допущения", "Limitations": "Ограничения",
-    "- No dish here was measured in a laboratory by us.\n"
-    "- Home recipes differ; the range covers only the recipes we used.\n"
-    "- In the one laboratory check of a whole dish (raw manti) our range is below the measured value.\n"
-    "- Kyrgyz dish names are a draft, not checked by a language expert.\n"
-    "- Not medical advice. Portions are agreed with your dietitian.":
-        "- Ни одно блюдо мы не измеряли в лаборатории.\n"
-        "- Домашние рецепты разные; диапазон охватывает только те, что мы взяли.\n"
-        "- В единственной лабораторной проверке целого блюда (сырые манты) наш диапазон ниже измеренного.\n"
-        "- Кыргызские названия — черновик, языковед их не проверял.\n"
-        "- Это не медицинская рекомендация. Порции согласуйте с диетологом.",
-    "Licences": "Лицензии",
+    "Kitchen factors": "Кухонные коэффициенты",
+    "Our assumptions and limits": "Наши допущения и ограничения",
+    "- The range covers only the recipes we used; home recipes differ.\n"
+    "- Kyrgyz dish names are a draft, not checked by a language expert.":
+        "- Диапазон охватывает только те рецепты, что мы взяли; домашние отличаются.\n"
+        "- Кыргызские названия — черновик, языковед их не проверял.",
     "Code: MIT. Our tables: CC BY 4.0. USDA data: CC0. Kyrgyz food composition table 2022: CC BY 4.0. "
     "Inter font: SIL Open Font License. Recipes: ingredient amounts only, each with a link to its page.":
         "Код: MIT. Наши таблицы: CC BY 4.0. Данные USDA: CC0. Кыргызская таблица состава 2022: CC BY 4.0. "
         "Шрифт Inter: SIL Open Font License. Рецепты: только количества продуктов, у каждого ссылка на страницу.",
-    "How to cite": "Как ссылаться",
     # тарелка, карточки и шапка
     "the cloth a family eats around": "скатерть, за которой ест вся семья",
     "A child with PKU has to count phenylalanine (Phe), which is in almost all protein. Pick a home dish "

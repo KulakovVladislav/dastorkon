@@ -103,9 +103,9 @@ Our code is MIT ([LICENSE](LICENSE)); our tables in `output/` and `data/` are CC
 
 **Prepared before kickoff, no project code.** Declared to the organizers and approved (rules §6.1): research notes, search logs, recipe list and choice of USDA rows in [`prep/`](prep/), and text drafts with results left blank. Also prepared, but not named in that email, so we declare it here: the specification, the prompts for Claude Code, the screen and style rules, and draft Kyrgyz dish names. The code, data files, calculations, app, tests and video were made during the event.
 
-**AI tools and how we used them.** Claude Code (Anthropic; Claude Opus 5.5 and Sonnet 5.5, smaller Claude models for some searches). Before kickoff: searching, summarising sources, drafting notes and texts. During the event: it wrote the first version of the code overnight from our specification, re-checked the recipes, reviewed the app and designed its look. It also drafted this README and the video text. One search on 12 December used an Arena.ai agent, which does not name its model. No AI model runs inside the product.
+**AI tools and how we used them.** Claude Code (Anthropic; Claude Opus 5.5 and Sonnet 5.5, smaller Claude models for some searches). Before kickoff: searching, summarising sources, drafting notes and texts. During the event: it wrote the first version of the code overnight from our specification, re-checked the recipes, reviewed the app and designed its look. It also drafted this README and the video text. One search on 12 December used an Arena.ai agent, which does not name its model. No AI model runs inside the product. It put the demo video together from screenshots of the working app, with a drawn cursor; the voice is Vlad's own, and speech recognition built into macOS timed the captions.
 
-**Who did what.** Ramis: research, sources, dish names. Vlad: product and design decisions, the code together with Claude Code, publishing the app, the video.
+**Who did what.** Ramis: research, sources, dish names. Vlad: product and design decisions, the code together with Claude Code, publishing the app, the voice in the video.
 
 ---
 Team IndiBros: Vlad (captain; code, video), Ramis (research, data) — both Grade 10 students at School No. 17, Bishkek, Kyrgyzstan; both under 18, not yet at university. #BlindSpot2026

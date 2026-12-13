@@ -10,11 +10,24 @@ def read(name):
     return pd.read_csv(f"output/evaluation_{name}.csv")
 
 
+def show_summary():
+    """The three results a reader needs first, counted from the files."""
+    first, second, kg, manti = (read(name) for name in ["pairs", "pairs_second", "kg", "manti"])
+    lab = pd.read_csv("data/measured.csv").set_index("item").loc["manti_kayseri_raw", "phe_mg_100g"]
+    st.markdown(f"- **Cooking arithmetic:** {first['inside_range'].sum()} of {len(first)} foods inside our range in "
+                f"the first set, {second['inside_range'].sum()} of {len(second)} in the second.\n"
+                f"- **Against the Kyrgyz food table (protein):** {kg['inside_range'].sum()} of {len(kg)} dishes inside.\n"
+                f"- **The only laboratory value for a whole dish:** {lab:.0f} mg of Phe, above our "
+                f"{manti['phe_mg_100g'].min():.0f}–{manti['phe_mg_100g'].max():.0f} mg. "
+                "So our cautious end is not a guarantee.")
+
+
 def show_evaluation(dish_names):
     """The whole tab."""
     names = dict(zip(dish_names["dish"], dish_names["en"]))
     st.write("What we could check, what each check really tests, and what came out. "
              "No Central Asian dish has been measured in a laboratory for this project.")
+    show_summary()
     st.table(read("checks").set_index("check"))
     st.subheader("Against the Kyrgyz table 2022, protein per 100 g")
     kg = read("kg")

@@ -9,7 +9,9 @@ RULE_PAGE = "https://pmc.ncbi.nlm.nih.gov/articles/PMC7329487/"  # 1 г белк
 CSS = """
 <style>
 .block-container { padding-top: 2.5rem; }
-@media (max-width: 600px) { [data-testid="stTable"] table { font-size: 0.68rem; }
+@media (max-width: 600px) { h1 { font-size: 1.9rem !important; padding-bottom: 0 !important; }
+  h3 { font-size: 1.25rem !important; }
+  [data-testid="stTable"] table { font-size: 0.68rem; }
   [data-testid="stTable"] th, [data-testid="stTable"] td { padding: 0.2rem 0.25rem; } }
 .big-number { font-size: 2.8rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .muted { color: #5E5A52; font-size: 0.85rem; padding-bottom: 1rem; }

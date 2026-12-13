@@ -15,7 +15,7 @@ A child with PKU has to count phenylalanine (Phe), which is in almost all protei
 
 <img src="docs/dishes.jpg" width="70%" alt="Dishes tab: the coloured slice of a plate shows 11 g of plov per exchange, 37 g when cooked without meat"> <img src="docs/phone.jpg" width="26%" alt="The same tab on a phone">
 
-**[Open the app](https://dastorkon-pku.streamlit.app)** (if it is asleep, press the button to wake it) · the 2-minute demo video is linked in our submission form · [Run it yourself](#how-to-run) · [All the evidence](docs/details.md)
+**[Open the app](https://dastorkon-pku.streamlit.app)** (if it is asleep, press the button to wake it) · **[Watch the 2-minute demo](https://youtu.be/M_R1ovrRD-w)** · [Run it yourself](#how-to-run) · [All the evidence](docs/details.md)
 
 **Not medical advice. Calculated, not measured. Portions are agreed with the child's dietitian.**
 

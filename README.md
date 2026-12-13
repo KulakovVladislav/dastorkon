@@ -37,7 +37,7 @@ We fixed 30 dishes and a search rule in advance, then searched in Russian, Kazak
 
 ## Build
 1. **Dishes** — 11 dishes, 39 recipe versions from 36 public pages: grams per exchange, a range, the share of each ingredient, every USDA row linked.
-2. **My recipe** — your grams, your own ingredients, your flour, your weighed pot, with or without meat.
+2. **My recipe** — your grams, your own ingredients, your flour, your weighed food, with or without meat.
 3. **Check a number** — flags a Phe figure outside 20–65 mg per gram of protein, the range of over 97% of foods ([Kim & Boutin 2015](https://agris.fao.org/search/en/records/65df573db766d82b180145b5)).
 4. **Evaluation, Data & method, kitchen card in Russian.**
 
@@ -56,7 +56,7 @@ How it works: `recipes.csv` (grams) × USDA SR Legacy (Phe per 100 g) ÷ cooked 
 
 **What check A taught us.** Vegetables had kept their full weight in our model, so "cautious" was not cautious enough. We added published weight yields ([Bognár 2002](https://www.fao.org/uploads/media/bognar_bfe-r-02-03.pdf)); plov went from 12 g to 11 g per exchange. We did not change the factors after A2.
 
-**What check F means.** The lab sample has 54.7 mg of Phe per gram of protein, our USDA-based variants 45–47. That is a limit of food tables, and our range does not cover it. "Cautious" is the upper end of our recipes, not a guarantee. The common rule of 50 mg of Phe per gram of protein gives 580–709 mg for the same recipe and does cover the lab value, so the app now shows that second number next to ours: 9 g for plov.
+**What check F means.** The lab sample has 54.7 mg of Phe per gram of protein, our USDA-based variants 45–47. That is a limit of food tables, and our range does not cover it. "Cautious" is the upper end of our recipes, not a guarantee. The common rule of 50 mg of Phe per gram of protein gives 580–709 mg for the same recipe and does cover the lab value, so the app now shows that second number next to ours: 9 g for plov, 36 g for its child's version. For shorpo without meat the gap is wider, 120 g against our 152 g.
 
 **What re-reading every recipe taught us.** On Sunday morning Claude Code compared all 41 recipe pages with our rows again, then a second session repeated it for the 36 Central Asian pages: ten corrections in all. Two errors had made Phe too low: one exchange of ashlyan-fu went from 32 g to 21 g. The corrections made check E slightly worse (it was 4 of 6), and we kept them. [The list](docs/recipe_check.md).
 
@@ -68,7 +68,7 @@ How it works: `recipes.csv` (grams) × USDA SR Legacy (Phe per 100 g) ÷ cooked 
 - The interface is in English. Kyrgyz dish names have not been checked by a language expert.
 - Recipes were transcribed and re-checked against their pages by an AI assistant; a person has not repeated the whole check.
 
-**Next:** ask a metabolic dietitian at the national centre in Bishkek to review ten dishes; have the five widest ranges measured in a lab (about €1,800, [Measurlabs](https://measurlabs.com/products/total-amino-acid-profile-food-feed-supplement/)). [More limits](docs/details.md#6-honesty--what-it-cant-do-yet).
+**Next:** ask a metabolic dietitian at the national centre in Bishkek to review ten dishes; have the five widest ranges measured in a lab (about €1,800, [Measurlabs](https://measurlabs.com/products/total-amino-acid-profile-food-feed-supplement/)). [More limits](docs/details.md#5-honesty--what-it-cant-do-yet).
 
 ## How to run
 ```bash

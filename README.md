@@ -20,12 +20,12 @@ A child with PKU has to count phenylalanine (Phe), which is in almost all protei
 **Not medical advice. Calculated, not measured. Portions are agreed with the child's dietitian.**
 
 ## Importance
-**The harm.** In treated children, each extra 100 µmol/L of Phe in the blood over childhood predicted 1.3–3.1 fewer IQ points, at levels of 423–750 µmol/L ([van Wegberg 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5639803/)). To keep it low, a family has to know how much Phe is in what it cooks.
+**The harm.** In treated children, each extra 100 µmol/L of Phe in the blood over childhood predicted a difference of 1.3–3.1 IQ points, at levels of 423–750 µmol/L ([van Wegberg 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5639803/)). To keep it low, a family has to know how much Phe is in what it cooks.
 
 **Here's the maths.** 1.86 million births a year in five Central Asian countries × 1 in 22,500 to 1 in 6,980 × 18 years = **about 1,500–4,800 children, if all were diagnosed**. Kazakhstan registers 227, which points to the low end; Kyrgyzstan knows of four. [Every step and source](docs/details.md#the-maths).
 
 ## Neglectedness
-We made 125 searches in ten languages ([log](prep/аналоги_ФКУ.md)) and **found no figure for plov, lagman or manty that a dietitian can check**. Websites do publish numbers, but 3 of the 8 pages we opened contradict their own protein figure. [One](https://health-diet.ru/table_calorie_users/603669/) gives 4 mg of Phe next to 9 g of protein; about 450 mg would be normal.
+We made 125 searches in ten languages ([log](prep/аналоги_ФКУ.md)) and **found no figure for plov, lagman or manty that a dietitian can check**. Websites do publish numbers, but 3 of the 8 pages we opened (not a random sample) contradict their own protein figure. [One](https://health-diet.ru/table_calorie_users/603669/) gives 4 mg of Phe next to 9 g of protein; about 450 mg would be normal.
 
 | Nearest miss | What it does | What is missing |
 |---|---|---|
@@ -33,12 +33,12 @@ We made 125 searches in ten languages ([log](prep/аналоги_ФКУ.md)) and
 | [PheLena](https://apps.apple.com/app/id6769055425), [PKU Diet](https://apps.apple.com/app/id1534022932) | Phe diaries, your own recipes | we found no ready entries for these dishes |
 | [TürKomp](https://web.archive.org/web/20190719063910/http://www.turkomp.gov.tr:80/component_result-fenilalanin-101) (archived copy), Turkey's food database | Phe measured in a lab | plov, lagman, beshbarmak |
 
-**Isn't this just protein × 50?** For the family pot, nearly. But that rule cannot show what happens without meat, which ingredient carries the Phe, or how far recipes differ.
+**Isn't this just protein × 50?** For the family pot, nearly. But that rule cannot show what happens without meat, which ingredient carries the Phe, or how far recipes differ. The version without meat is the main thing we add, and it is calculated too: no lab has tested it.
 
 **Would this exist if we hadn't built it?** We found no project building it. The data and recipes are public; the work is joining them for these dishes and showing where each number comes from. [All the tools we looked at](docs/details.md#2-neglectedness--what-exists-and-what-is-missing).
 
 ## Build
-- **Dishes:** 11 dishes from 36 public recipes. Grams per exchange, the range, the share of each ingredient, a kitchen card in Russian to print.
+- **Dishes:** 11 dishes from 36 public recipes (39 versions: three lagman and ashlyan-fu recipes are counted with fresh and with dry noodles). Grams per exchange, the range, the share of each ingredient, a kitchen card in Russian to print.
 - **My recipe:** your grams, your ingredients, with or without meat, and a page with the result to take to the dietitian.
 - **Check a number:** does a figure from the internet fit its own protein?
 - **Evaluation, Data & method:** our checks, the good and the bad, and open tables.
@@ -49,7 +49,7 @@ Recipe grams × USDA food data ÷ cooked weight = Phe per 100 g. No accounts, no
 
 **Could it help somewhere else?** Yes, where a cuisine is missing from Phe tables: it needs its own recipe file. Arepa, gallo pinto and tamales already run through the same formulas, as a method test.
 
-**Next step:** a metabolic dietitian at the national centre in Bishkek reviews ten dishes; then a lab measures the five widest ranges.
+**Next step:** a metabolic dietitian at the national centre in Bishkek reviews ten dishes; then a lab measures the five widest ranges. We have not contacted either yet.
 
 ## Does it work?
 | Check | Result |
@@ -64,9 +64,9 @@ The last line matters most: our cautious end is not a guarantee. The common rule
 
 ## Honesty: what it can't do yet
 - No lab has measured these dishes for us. No dietitian and no family has used the tool; that families need it is our hypothesis.
-- Only 11 of 49 ingredients have a lab-analysed Phe value in USDA, and some kitchen factors are our own assumptions. The app lists them.
+- Only 11 of the 49 ingredients in our recipes have a lab-analysed Phe value in USDA, and some kitchen factors are our own assumptions. The app lists them.
 - "Without meat" still contains Phe, and it means a separate pot, not a portion picked out of the shared one.
-- Recipes were copied and re-checked by an AI assistant, which found ten errors ([list](docs/recipe_check.md)); a person has not repeated the whole check.
+- Recipes were copied and re-checked by an AI assistant, which found and fixed ten errors; a third pass found none ([list](docs/recipe_check.md)). A person has not repeated the whole check.
 - The app is in English and Russian, not yet in Kyrgyz, Kazakh or Uzbek.
 
 [All limits](docs/details.md#5-honesty--what-it-cant-do-yet)
@@ -101,9 +101,9 @@ Our code is MIT ([LICENSE](LICENSE)); our tables in `output/` and `data/` are CC
 
 **Prepared before kickoff, no project code.** Declared to the organizers and approved (rules §6.1): research notes, search logs, recipe list and choice of USDA rows in [`prep/`](prep/), and text drafts with results left blank. Also prepared, but not named in that email, so we declare it here: the specification, the prompts for Claude Code, the screen and style rules, and draft Kyrgyz dish names. The code, data files, calculations, app, tests and video were made during the event.
 
-**AI tools and how we used them.** Claude Code (Anthropic; Claude Opus 5.5 and Sonnet 5.5, smaller Claude models for some searches). Before kickoff: searching, summarising sources, drafting notes and texts. During the event: it wrote the first version of the code overnight from our specification, re-checked the recipes, reviewed the app and designed its look.<!-- add: the walkthrough and our own changes, only what really happened --> It also drafted this README and the video text. One search on 12 December used an Arena.ai agent, which does not name its model. No AI model runs inside the product.
+**AI tools and how we used them.** Claude Code (Anthropic; Claude Opus 5.5 and Sonnet 5.5, smaller Claude models for some searches). Before kickoff: searching, summarising sources, drafting notes and texts. During the event: it wrote the first version of the code overnight from our specification, re-checked the recipes, reviewed the app and designed its look. It also drafted this README and the video text. One search on 12 December used an Arena.ai agent, which does not name its model. No AI model runs inside the product.
 
-**Who did what.** Ramis: research, sources, dish names, video. Vlad: code.<!-- Ramis: one clause on what you actually checked or collected -->
+**Who did what.** Ramis: research, sources, dish names. Vlad: product and design decisions, the code together with Claude Code, publishing the app, the video.
 
 ---
-Team IndiBros: Vlad (captain; code), Ramis (research, data, video) — both Grade 10 students at School No. 17, Bishkek, Kyrgyzstan; both under 18, not yet at university. #BlindSpot2026
+Team IndiBros: Vlad (captain; code, video), Ramis (research, data) — both Grade 10 students at School No. 17, Bishkek, Kyrgyzstan; both under 18, not yet at university. #BlindSpot2026

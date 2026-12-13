@@ -1,7 +1,8 @@
 # Recipe check, 13 December 2026
 
 Claude Code opened all 36 recipe pages (39 versions) in `data/recipes.csv` and the 5 pages in `data/recipes_latam.csv`
-again and compared every ingredient and amount with our rows. A person has not repeated this check yet.
+again and compared every ingredient and amount with our rows. Two more passes followed the same day, see below. A person
+has not repeated this check yet.
 
 Seven recipes needed a correction:
 
@@ -30,5 +31,11 @@ raw USDA archive (largest difference 0.04 mg per 100 g, rounding) and read the 3
 | Mastava Ma1 | no garlic | 12 g (4 cloves) | almost none |
 
 The result of every check stayed the same.
+
+## Third pass, the same afternoon
+
+Claude Code opened the 36 Central Asian pages once more, read the ingredient list of each one and compared it with the final rows.
+Every amount we enter matches the page or its stated conversion (an onion 110 g, an egg 44 g, the middle of a span).
+No corrections. Amounts a page does not give are still our assumptions and are flagged in `data/recipes.csv`.
 
 Not entered, as before: salt, spices, herbs "to taste", water whose amount the page does not give (see `data/assumptions.csv`).

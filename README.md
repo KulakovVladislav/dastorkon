@@ -11,7 +11,7 @@ A child with PKU has to count phenylalanine (Phe), which is in almost all protei
 | Plov | One exchange (50 mg Phe) |
 |---|---|
 | from the family pot | **11 g** (range 11–23 g) |
-| cooked separately without meat, egg, pulses | **37 g** (range 37–49 g) |
+| cooked separately without meat, egg, cheese, pulses | **37 g** (range 37–49 g) |
 
 <img src="docs/dishes.jpg" width="70%" alt="Dishes tab: the coloured slice of a plate shows 11 g of plov per exchange, 37 g when cooked without meat"> <img src="docs/phone.jpg" width="26%" alt="The same tab on a phone">
 

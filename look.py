@@ -5,7 +5,7 @@ import altair as alt
 import streamlit as st
 
 from phe import rule_grams, whole_grams
-from texts import FOODS_RU, is_russian, t
+from texts import FOODS_RU, is_russian, keep_together, t
 
 RULE_PAGE = "https://pmc.ncbi.nlm.nih.gov/articles/PMC7329487/"  # 1 г белка считают за 50 мг Phe
 
@@ -41,7 +41,7 @@ def show_keys(colours):
 
 def show_chart_wide(chart):
     """Show a chart with labels large enough for a phone and a video."""
-    st.altair_chart(chart.configure_axis(tickCount=6, labelFontSize=14, titleFontSize=13, labelLimit=200, labelColor="#22201C")
+    st.altair_chart(chart.configure_axis(tickCount=6, labelBound=True, labelFontSize=14, titleFontSize=13, labelLimit=200, labelColor="#22201C")
                     .configure_legend(labelFontSize=13, labelLimit=300))
 
 
@@ -66,6 +66,20 @@ def show_cards(*cards):
     st.markdown(f"<div class='cards'>{''.join(cards)}</div>", unsafe_allow_html=True)
 
 
+def span(low, high):
+    """A range as text; one number when both ends are the same."""
+    low, high = f"{low:.0f}", f"{high:.0f}"
+    return low if low == high else keep_together(f"{low}–{high}")
+
+
+def range_note(grams_low, grams_high):
+    """Which end of the range the big number is."""
+    low, high = whole_grams(grams_low), whole_grams(grams_high)
+    if low == high:
+        return t("one recipe: no range")
+    return t("cautious end of our range: {low}–{high} g").format(low=low, high=high)
+
+
 def rule_note(protein_per_100g):
     """The second number: grams per exchange if 1 g of protein is counted as 50 mg of Phe."""
     grams = whole_grams(rule_grams(protein_per_100g))
@@ -81,7 +95,7 @@ def show_stats(stats):
 def source_line(n_recipes):
     """Say where the numbers come from."""
     st.caption(t("Source: [USDA FoodData Central SR Legacy](https://fdc.nal.usda.gov/) (CC0, April 2018 release) · "
-                 "{n} public recipes, linked line by line below · all values calculated, not measured.").format(n=n_recipes))
+                 "public recipes: {n}, linked line by line below · all values calculated, not measured.").format(n=n_recipes))
 
 
 def still_bars(table, name, value, title, group=None, colours=None):

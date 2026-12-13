@@ -74,7 +74,7 @@ def whole_grams(grams):
 
 
 def child_version(lines):
-    """The same recipe cooked separately without meat, egg, pulses; broth counted as water."""
+    """The same recipe cooked separately without meat, egg, cheese, pulses; broth counted as water."""
     lines = lines.copy()  # копия: таблицу семейного рецепта менять нельзя
     lines = lines[lines["kind"] != "high_protein"]
     lines.loc[lines["kind"] == "broth", ["phe_mg", "protein_g"]] = 0.0

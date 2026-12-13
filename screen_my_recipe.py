@@ -10,17 +10,17 @@ from phe import exchange_grams, whole_grams
 from texts import FOODS_RU, choose, is_russian, t
 
 
-def ask_settings():
-    """Optional inputs under the answer."""
+def ask_settings(recipe_name):
+    """Optional inputs under the answer. The weighed pot belongs to one recipe: another recipe starts without it."""
     st.markdown(t("**Make it yours**"))
     left, right = st.columns(2)
     flour = left.number_input(t("Protein in your flour, g/100 g"), 0.0, 20.0, None, 0.1, "%g", key="flour",
                               placeholder=t("ordinary flour"))
-    pot = right.number_input(t("Cooked weight, g, no pot, no bones"), 100.0, 50000.0, None, 50.0, "%g", key="pot",
+    pot = right.number_input(t("Cooked weight, g, no pot, no bones"), 100.0, 50000.0, None, 50.0, "%g", key="pot " + recipe_name,
                              placeholder=t("our estimate"))
     portion = left.number_input(t("Portion, g"), 1.0, 2000.0, 100.0, 10.0, "%g", key="portion")
     limit = right.number_input(t("Daily Phe limit, mg"), 1.0, 5000.0, None, 10.0, "%g", key="limit",
-                               placeholder=t("from your dietitian"))
+                               placeholder=t("not set"))
     st.caption(t("50 mg is a counting unit, not a recommended amount. Your dietitian sets the limit."))
     return flour, pot, portion, limit
 
@@ -49,7 +49,7 @@ def ask_recipe(recipes, ingredients, dish_names):
                    format_func=readable, placeholder=t("Choose options"))
     grams = {name: st.number_input(t("{food}, g").format(food=readable(name)), 0.0, 5000.0, 100.0, 10.0, "%g", key=f"grams {name}")
              for name in extra}
-    return add_ingredients(recipe, grams, recipes)
+    return add_ingredients(recipe, grams, recipes), chosen
 
 
 def show_result(totals, portion, limit, without_meat):
@@ -61,7 +61,7 @@ def show_result(totals, portion, limit, without_meat):
         notes.append(rule_note(totals["high"]["protein_per_100g"]))
     notes.append(t("cooked separately — not a portion picked out of the shared pot" if without_meat else "the family pot"))
     exchange = answer_card(t("1 exchange (50 mg Phe)"), t("≈ {n} g").format(n=whole_grams(grams)) if grams else t("no Phe"),
-                           t("holds 50 mg of Phe:<br>one <b>exchange</b>") if grams else "",
+                           t("holds 50 mg of&nbsp;Phe:<br>one <b>exchange</b>") if grams else "",
                            notes, "child" if without_meat else "", grams)
     notes = [t("range {low:.0f}–{high:.0f} mg · calculated, not measured").format(low=low, high=high)]
     if limit:
@@ -83,12 +83,12 @@ def show_my_recipe(recipes, ingredients, factors, dish_names):
     """The whole tab."""
     left, right = st.columns([5, 6], gap="large")
     with left:
-        recipe = ask_recipe(recipes, ingredients, dish_names)
+        recipe, chosen = ask_recipe(recipes, ingredients, dish_names)
     with right:
-        without_meat = st.toggle(t("**Cook without meat, egg and pulses**"), key="without meat")
+        without_meat = st.toggle(t("**Cook without meat, egg, cheese and pulses**"), key="without meat")
         st.caption(t("Without meat is not without phenylalanine: rice, flour and vegetables still count."))
         answer = st.container()  # место для ответа: он стоит выше полей, от которых зависит
-        flour, pot, portion, limit = ask_settings()
+        flour, pot, portion, limit = ask_settings(chosen)
         save = st.container()  # кнопка стоит после полей, а считается в самом конце
     if recipe["grams"].sum() == 0:
         answer.info(t("Enter at least one ingredient."))
@@ -105,5 +105,6 @@ def show_my_recipe(recipes, ingredients, factors, dish_names):
     with save:
         show_my_card(lines, totals, (flour, pot, portion, limit), without_meat)
     pot = lines.groupby(lines["ingredient"].map(readable))["phe_mg"].sum().sort_values(ascending=False).reset_index()
+    pot = pot[pot["phe_mg"] >= 1]  # вода и масло на графике только мешают
     st.markdown(t("**Where the phenylalanine comes from**"))
     still_bars(pot, "ingredient", "phe_mg", t("mg Phe in the whole pot"))

@@ -6,10 +6,10 @@ import pandas as pd
 import streamlit as st
 
 from kitchen_card import card_html
-from look import PLATE_G, answer_card, readable, rule_note, show_cards, show_chart_wide, source_line
+from look import PLATE_G, answer_card, range_note, readable, rule_note, show_cards, show_chart_wide, source_line, span
 from phe import CLINIC_RULE, whole_grams
 from share_chart import show_shares
-from texts import SEPARATOR, choose, is_russian, keep_together, t, tenths
+from texts import SEPARATOR, choose, is_russian, t, tenths
 
 USDA_PAGE = "https://fdc.nal.usda.gov/fdc-app.html#/food-details/{}/nutrients"
 
@@ -26,37 +26,34 @@ def dish_label(row):
 
 def show_title(dish):
     """The dish in three languages and what the numbers are made of."""
-    others = " · ".join(name for name in dict.fromkeys(dish_label(dish).split(" · ")) if name != dish_name(dish))
+    others = SEPARATOR.join(name for name in dict.fromkeys(dish_label(dish).split(" · ")) if name != dish_name(dish))
     facts = [t("1 recipe" if dish["n_recipes"] == 1 else "{n} recipes").format(n=dish["n_recipes"]),
-             t("{low:.0f}–{high:.0f} mg Phe per 100 g · calculated, not measured").format(
-                 low=dish["phe_low"], high=dish["phe_high"])]
+             t("{span} mg Phe per 100 g · calculated, not measured").format(span=span(dish["phe_low"], dish["phe_high"]))]
     if dish["n_recipes"] == 1:
         facts.append(t("one recipe only — the range does not cover other recipes"))
     if dish["share_estimated"] > 0:
         facts.append(t("≈ {share:.0%} of its Phe is estimated from protein").format(share=dish["share_estimated"]))
-    st.markdown(f"<h2 class='dish-name'>{dish_name(dish)}<i>{others}</i></h2>{SEPARATOR.join(facts)}",
+    st.markdown(f"<h2 class='dish-name'>{dish_name(dish)} <i>{others}</i></h2>{SEPARATOR.join(facts)}",
                 unsafe_allow_html=True)
 
 
 def show_answers(dish, removed_food):
     """Two cards: the family dish and the child's version."""
-    under = t("holds 50 mg of Phe:<br>one <b>exchange</b>")
+    under = t("holds 50 mg of&nbsp;Phe:<br>one <b>exchange</b>")
     family, child = dish["exchange_g_cautious"], dish["child_exchange_g_cautious"]
     left = answer_card(t("From the family pot"), t("≈ {n} g").format(n=whole_grams(family)), under,
-                       [t("cautious end of our range: {low}–{high} g").format(
-                           low=whole_grams(family), high=whole_grams(dish["exchange_g_max"])),
-                        rule_note(dish["protein_high"])], grams=family)
-    heading = t("Cooked separately without meat, egg, pulses")
+                       [range_note(family, dish["exchange_g_max"]), rule_note(dish["protein_high"])], grams=family)
+    heading = t("Cooked separately without meat, egg, cheese, pulses")
     if "mostly_meat" in str(dish["flags"]):
         right = answer_card(heading, t("mostly {food}").format(food=t(removed_food)),
                             t("no child's version: over 40% of the raw weight would be removed"), [], "word")
     else:
-        notes = [t("cautious end of our range: {low}–{high} g").format(
-                     low=whole_grams(child), high=whole_grams(dish["child_exchange_g_max"])),
-                 rule_note(dish["child_protein_high"]),
-                 t("a separate pot — not a portion picked out of the shared one")]
-        if child / family >= 1.1:  # у боорсока мяса нет: сравнивать нечего
-            notes.insert(0, t("<b>{n} times more food</b> for the same 50 mg").format(n=tenths(child / family)))
+        if child == family:  # у боорсока убирать нечего
+            notes = [t("no meat, egg, cheese or pulses in these recipes: the number is the same")]
+        else:
+            notes = [t("<b>{n} times more food</b> for the same 50 mg").format(n=tenths(child / family)),
+                     range_note(child, dish["child_exchange_g_max"]), rule_note(dish["child_protein_high"]),
+                     t("a separate pot — not a portion picked out of the shared one")]
         right = answer_card(heading, t("≈ {n} g").format(n=whole_grams(child)), under, notes, "child", child)
     show_cards(left, right)
     st.caption(t("The coloured slice is that many grams of a {plate} g portion. 50 mg is a counting unit, "
@@ -124,7 +121,7 @@ def show_all_dishes(dishes, removed_food):
         for _, dish in dishes.iterrows():
             child = dish["child_exchange_g_cautious"]
             rows.append({"dish": dish_name(dish), "Phe/100 g": f"({dish['phe_mid']:.0f})",
-                         "range": keep_together(f"{dish['phe_low']:.0f}–{dish['phe_high']:.0f}"),
+                         "range": span(dish["phe_low"], dish["phe_high"]),
                          "g / exch.": f"{whole_grams(dish['exchange_g_cautious'])}",
                          "no meat, g": "—" if pd.isna(child) else f"{whole_grams(child)}"})
         st.table(pd.DataFrame(rows).rename(columns=t).set_index(t("dish")))  # st.table переносит строки: видны все колонки

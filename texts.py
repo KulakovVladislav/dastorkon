@@ -25,20 +25,23 @@ RU = {
     "by the <a href='{link}'>protein × 50 rule</a>: ≈ <b>{n} g</b>":
         "по правилу <a href='{link}'>«белок × 50»</a>: ≈ <b>{n} г</b>",
     "Source: [USDA FoodData Central SR Legacy](https://fdc.nal.usda.gov/) (CC0, April 2018 release) · "
-    "{n} public recipes, linked line by line below · all values calculated, not measured.":
+    "public recipes: {n}, linked line by line below · all values calculated, not measured.":
         "Источник: [USDA FoodData Central SR Legacy](https://fdc.nal.usda.gov/) (CC0, выпуск апреля 2018) · "
         "открытых рецептов: {n}, ссылки построчно ниже · все значения расчётные, не измеренные.",
     # screen_dishes.py
     "Dish": "Блюдо",
     "≈ {n} g": "≈ {n} г",
+    "one recipe: no range": "один рецепт, диапазона нет",
+    "no meat, egg, cheese or pulses in these recipes: the number is the same":
+        "в этих рецептах нет мяса, яиц, сыра и бобовых: число то же",
     "cautious end of our range: {low}–{high} g": "осторожный край диапазона: {low}–{high} г",
-    "{low:.0f}–{high:.0f} mg Phe per 100 g · calculated, not measured":
-        "{low:.0f}–{high:.0f} мг ФА в 100 г · расчёт, не измерение",
+    "{span} mg Phe per 100 g · calculated, not measured":
+        "{span} мг ФА в 100 г · расчёт, не измерение",
     "1 recipe": "Рецептов: 1", "{n} recipes": "Рецептов: {n}",
     "one recipe only — the range does not cover other recipes":
         "только один рецепт: диапазон не охватывает другие",
     "≈ {share:.0%} of its Phe is estimated from protein": "≈ {share:.0%} ФА оценено по белку",
-    "Cooked separately without meat, egg, pulses": "Отдельно, без мяса, яиц и бобовых",
+    "Cooked separately without meat, egg, cheese, pulses": "Отдельно, без мяса, яиц, сыра и бобовых",
     "mostly {food}": "в основном {food}", "meat": "мясо", "pulses": "бобовые",
     "no child's version: over 40% of the raw weight would be removed":
         "детской версии нет: пришлось бы убрать больше 40% сырого веса",
@@ -176,10 +179,10 @@ RU = {
     "mg": "мг", "{n} g": "{n} г", "{n} mg": "{n} мг", "{a} of {b}": "{a} из {b}",
     "Daily limit, classic PKU": "Лимит в день, классическая ФКУ",
     "One {n} g plate of plov": "Одна тарелка плова, {n} г",
-    "Usual limit: <a href={link}>European guidelines, 2017</a>. Plov: our calculation.":
-        "Обычный лимит: <a href={link}>европейское руководство, 2017</a>. Плов: наш расчёт.",
+    "Usual limit: <a href={link}>European guidelines, 2017</a>. <span class=together>Plov: our calculation.</span>":
+        "Обычный лимит: <a href={link}>европейское руководство, 2017</a>. <span class=together>Плов: наш расчёт.</span>",
     "{n} g of a {plate} g portion": "{n} г из порции {plate} г",
-    "holds 50 mg of Phe:<br>one <b>exchange</b>": "содержат 50 мг ФА:<br>один <b>обмен</b>",
+    "holds 50 mg of&nbsp;Phe:<br>one <b>exchange</b>": "содержат 50 мг ФА:<br>один <b>обмен</b>",
     "From the family pot": "Из семейного казана",
     "<b>{n} times more food</b> for the same 50 mg": "<b>в {n} раза больше еды</b> на те же 50 мг",
     "The coloured slice is that many grams of a {plate} g portion. 50 mg is a counting unit, "
@@ -194,10 +197,10 @@ RU = {
     "Bar: lowest to highest value over the recipes; dot: the middle. Number: grams in one 50 mg exchange, cautious end.":
         "Полоса — от низа до верха по рецептам, точка — середина. Число — граммы в одном обмене 50 мг, осторожный край.",
     # новые надписи в «Моём рецепте»
-    "**Cook without meat, egg and pulses**": "**Готовить без мяса, яиц и бобовых**",
+    "**Cook without meat, egg, cheese and pulses**": "**Готовить без мяса, яиц, сыра и бобовых**",
     "Protein in your flour, g/100 g": "Белок в вашей муке, г/100 г", "ordinary flour": "обычная мука",
     "Cooked weight, g, no pot, no bones": "Вес готового, г, без посуды и костей", "our estimate": "наша оценка",
-    "Daily Phe limit, mg": "Дневной лимит ФА, мг", "from your dietitian": "от диетолога",
+    "Daily Phe limit, mg": "Дневной лимит ФА, мг", "not set": "не задан",
     # новые надписи в «Проверить число»
     "Can you trust a number from the internet?": "Можно ли верить числу из интернета?",
     "Protein is made of amino acids, and phenylalanine (Phe) is one of them. So the two figures must fit "

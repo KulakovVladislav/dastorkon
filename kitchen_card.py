@@ -23,16 +23,17 @@ def child_line(dish):
     if pd.isna(dish["child_exchange_g_cautious"]):
         return "Это в основном мясо: варианта без мяса для этого блюда нет."
     if dish["child_exchange_g_cautious"] == dish["exchange_g_cautious"]:
-        return "В этих рецептах нет мяса, яиц и бобовых: число то же."
-    return (f"Приготовленный ОТДЕЛЬНО без мяса, яиц и бобовых: 1 обмен ≈ "
+        return "В этих рецептах нет мяса, яиц, сыра и бобовых: число то же."
+    return (f"Приготовленный ОТДЕЛЬНО без мяса, яиц, сыра и бобовых: 1 обмен ≈ "
             f"<b>{whole_grams(dish['child_exchange_g_cautious'])} г</b>, "
             f"вторым способом ≈ <b>{whole_grams(rule_grams(dish['child_protein_high']))} г</b>.")
 
 
 def card_html(dish, date):
     """Build the page for one dish."""
+    name = dish["ru"] if dish["ru"] == dish["ky"] else f"{dish['ru']} ({dish['ky']})"
     lines = [
-        f"<h2>{dish['ru']} ({dish['ky']})</h2>",
+        f"<h2>{name}</h2>",
         f"<p>1 обмен (50 мг фенилаланина) ≈ <b>{whole_grams(dish['exchange_g_cautious'])} г</b> семейного блюда.</p>",
         "<p>Это осторожный край расчёта. Порции задаёт диетолог.</p>",
         f"<p>Второй способ: 1 г белка считают как 50 мг фенилаланина. Так 1 обмен ≈ "
@@ -57,7 +58,7 @@ def my_card_html(foods, totals, settings, without_meat, date):
     exchange = exchange_grams(phe["high"])
     protein = totals["high"]["protein_per_100g"]
     lines = [
-        "<h2>Наш рецепт" + (" (без мяса, яиц и бобовых)" if without_meat else "") + "</h2>",
+        "<h2>Наш рецепт" + (" (без мяса, яиц, сыра и бобовых)" if without_meat else "") + "</h2>",
         "<p style='border-left: 4px solid #E0A526; padding-left: 1rem'>" + "<br>".join(f"{name}: {grams:.0f} г" for name, grams in foods) + "</p>",
         f"<p>Порция {portion:.0f} г: <b>{low:.0f}–{high:.0f} мг</b> фенилаланина.</p>"]
     if flour is not None:

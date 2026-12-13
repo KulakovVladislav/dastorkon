@@ -66,7 +66,7 @@ def show_top(dishes):
         limit = t("Daily limit, classic PKU")
         plate_name = t("One {n} g plate of plov").format(n=PLATE_G)
         st.markdown("<div class='day'>" + day_bar(limit, 200, 500, "#FBF3E4", high) + day_bar(plate_name, low, high, "#E0A526", high)
-                    + f"<div class='small'>{t('Usual limit: <a href={link}>European guidelines, 2017</a>. Plov: our calculation.').format(link=LIMIT_PAGE)}</div></div>",
+                    + f"<div class='small'>{t('Usual limit: <a href={link}>European guidelines, 2017</a>. <span class=together>Plov: our calculation.</span>').format(link=LIMIT_PAGE)}</div></div>",
                     unsafe_allow_html=True)
 
 

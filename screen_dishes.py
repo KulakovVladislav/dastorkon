@@ -115,8 +115,10 @@ def show_dishes(dishes, lines, table_file, central_asia):
     show_shares(lines[lines["dish"] == chosen], dish["en"])
     source_line(dish["n_recipes"])
     if central_asia:  # памятка на русском есть только для блюд Центральной Азии
-        st.download_button("Kitchen card (in Russian)", card_html(dish, datetime.date.today().isoformat()),
-                           f"dastorkon_{chosen}.html", "text/html")
+        card = card_html(dish, datetime.date.today().isoformat())
+        with st.expander("Kitchen card for the family, in Russian · Памятка на кухню"):
+            st.html(card)
+            st.download_button("Save or print the card", card, f"dastorkon_{chosen}.html", "text/html")
     with st.expander("How this number is calculated"):
         dish_lines = lines[lines["dish"] == chosen].copy()
         dish_lines["fdc_id_link"] = dish_lines["fdc_mid"].map(USDA_PAGE.format)

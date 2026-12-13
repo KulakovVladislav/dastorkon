@@ -39,7 +39,7 @@ We fixed 30 dishes and a search rule in advance, then searched in Russian, Kazak
 1. **Dishes** — 11 dishes, 39 recipe versions from 36 public pages: grams per exchange, a range, the share of each ingredient, every USDA row linked.
 2. **My recipe** — your grams, your own ingredients, your flour, your weighed food, with or without meat.
 3. **Check a number** — flags a Phe figure outside 20–65 mg per gram of protein, the range of over 97% of foods ([Kim & Boutin 2015](https://agris.fao.org/search/en/records/65df573db766d82b180145b5)).
-4. **Evaluation, Data & method, kitchen card in Russian.**
+4. **Evaluation, Data & method, kitchen card in Russian** — the card opens on the page and can be printed.
 
 How it works: `recipes.csv` (grams) × USDA SR Legacy (Phe per 100 g) ÷ cooked weight = Phe per 100 g of the dish. A missing value is estimated from protein and marked, never counted as zero. Small Python files, no database, no keys, no AI in the product.
 

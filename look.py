@@ -2,6 +2,10 @@
 import altair as alt
 import streamlit as st
 
+from phe import rule_grams, whole_grams
+
+RULE_PAGE = "https://pmc.ncbi.nlm.nih.gov/articles/PMC7329487/"  # 1 г белка считают за 50 мг Phe
+
 CSS = """
 <style>
 .block-container { padding-top: 2.5rem; }
@@ -38,6 +42,12 @@ def answer_card(heading, value, notes, colour_class=""):
         st.markdown(f"**{heading}**")
         st.markdown(f"<div class='big-number {colour_class}'>{value}</div>", unsafe_allow_html=True)
         st.markdown(f"<div class='muted'>{'<br>'.join(notes)}</div>", unsafe_allow_html=True)
+
+
+def rule_note(protein_per_100g):
+    """The second number: grams per exchange if 1 g of protein is counted as 50 mg of Phe."""
+    grams = whole_grams(rule_grams(protein_per_100g))
+    return f"by the <a href='{RULE_PAGE}'>protein × 50 rule</a>: ≈ <b>{grams} g</b>"
 
 
 def source_line(n_recipes):

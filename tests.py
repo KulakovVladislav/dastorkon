@@ -125,6 +125,23 @@ def test_clinic_rule():
     assert rule_grams(10) == 10
 
 
+def test_pot_weight_changes_both_numbers():
+    """A weighed pot replaces our weight in the Phe figure and in the protein rule."""
+    recipes, ingredients, factors, _ = load_data()
+    plov = recipes[(recipes["dish"] == "plov") & (recipes["variant"] == "P3")]
+    totals, _, _ = my_pot(plov, ingredients, factors, False, None, 2000)
+    assert totals["high"]["phe_per_100g"] == totals["high"]["phe_mg"] / 2000 * 100
+    assert totals["high"]["protein_per_100g"] == totals["high"]["protein_g"] / 2000 * 100
+
+
+def test_child_version_has_the_protein_rule_too():
+    """Every dish with a child's version also has its protein, never above the family dish."""
+    table = dish_table(*load_data())
+    with_child = table[table["child_phe_high"].notna()]
+    assert with_child["child_protein_high"].notna().all()
+    assert (with_child["child_protein_high"] <= with_child["protein_high"]).all()
+
+
 def test_low_protein_flour_lowers_phe():
     """Flour with 0.5 g protein has far less Phe than ordinary flour."""
     recipes, ingredients, factors, _ = load_data()

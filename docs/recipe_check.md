@@ -20,7 +20,7 @@ Kyrgyz table) became slightly worse: 3 of 6 dishes inside our range instead of 4
 
 ## Second pass, the same morning
 
-A second Claude session, which did not see how the first one worked, recalculated all 11 dishes with its own script from the
+A second Claude session recalculated all 11 dishes with its own script from the
 raw USDA archive (largest difference 0.04 mg per 100 g, rounding) and read the 36 pages again. Three more corrections:
 
 | Recipe | Was | Now | Effect on Phe per 100 g |

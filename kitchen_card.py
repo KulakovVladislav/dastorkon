@@ -13,7 +13,8 @@ def child_line(dish):
     if dish["child_exchange_g_cautious"] == dish["exchange_g_cautious"]:
         return "В этих рецептах нет мяса, яиц и бобовых: число то же."
     return (f"Приготовленный ОТДЕЛЬНО без мяса, яиц и бобовых: 1 обмен ≈ "
-            f"<b>{whole_grams(dish['child_exchange_g_cautious'])} г</b>.")
+            f"<b>{whole_grams(dish['child_exchange_g_cautious'])} г</b>, "
+            f"вторым способом ≈ <b>{whole_grams(rule_grams(dish['child_protein_high']))} г</b>.")
 
 
 def card_html(dish, date):

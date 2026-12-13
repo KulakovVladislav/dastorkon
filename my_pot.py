@@ -47,6 +47,7 @@ def my_pot(recipe, ingredients, factors, without_meat, flour_protein, pot_weight
         total = recipe_total(lines)
         if pot_weight:  # семья взвесила казан — оценка выхода не нужна
             total["phe_per_100g"] = total["phe_mg"] / pot_weight * 100
+            total["protein_per_100g"] = total["protein_g"] / pot_weight * 100
         totals[level] = total
         lines_by_level[level] = lines
     return totals, lines_by_level["mid"], removed

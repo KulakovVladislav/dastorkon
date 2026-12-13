@@ -102,7 +102,9 @@ def variant_table(recipes, ingredients, factors):
             total = recipe_total(lines)
             row["phe_" + level] = total["phe_per_100g"]
             row["protein_" + level] = total["protein_per_100g"]
-            row["child_phe_" + level] = recipe_total(child_version(lines))["phe_per_100g"]
+            child = recipe_total(child_version(lines))
+            row["child_phe_" + level] = child["phe_per_100g"]
+            row["child_protein_" + level] = child["protein_per_100g"]
         rows.append(row)
     return pd.DataFrame(rows)
 
@@ -119,7 +121,7 @@ def summarise(variants, column):
 def dish_row(dish, variants):
     """All published values of one dish."""
     row = {"dish": dish}
-    for column in ["phe", "child_phe", "protein"]:
+    for column in ["phe", "child_phe", "protein", "child_protein"]:
         row.update(summarise(variants, column))
     row["n_recipes"] = variants["source_url"].nunique()
     row["share_estimated"] = variants["share_estimated"].median()
@@ -132,6 +134,7 @@ def dish_row(dish, variants):
         flags.append("mostly_meat")
         for level in LEVELS:
             row["child_phe_" + level] = None
+            row["child_protein_" + level] = None
     row["flags"] = ";".join(flags)
     # осторожный край: чем больше Phe, тем меньше граммов на обмен
     for prefix in ["", "child_"]:
@@ -150,7 +153,9 @@ def dish_table(recipes, ingredients, factors, dish_names):
                "exchange_g_cautious", "exchange_g_mid", "exchange_g_max",
                "child_phe_low", "child_phe_mid", "child_phe_high",
                "child_exchange_g_cautious", "child_exchange_g_mid", "child_exchange_g_max",
-               "protein_low", "protein_mid", "protein_high", "n_recipes", "share_estimated", "flags"]
+               "protein_low", "protein_mid", "protein_high",
+               "child_protein_low", "child_protein_mid", "child_protein_high",
+               "n_recipes", "share_estimated", "flags"]
     return table[columns]
 
 

@@ -1,7 +1,7 @@
 """Tab "My recipe": start from a recipe, change grams, see Phe per portion."""
 import streamlit as st
 
-from look import answer_card, readable, still_bars
+from look import answer_card, readable, rule_note, still_bars
 from my_pot import PART_WORDS, add_ingredients, my_pot
 from phe import exchange_grams, whole_grams
 
@@ -10,7 +10,7 @@ def ask_settings():
     """Optional inputs under the answer."""
     st.markdown("**Make it yours**")
     flour = st.number_input("Protein in your flour, g/100 g (empty = ordinary flour)", 0.0, 20.0, None, 0.1)
-    pot = st.number_input("Weight of your cooked pot, g (empty = our estimate)", 100.0, 50000.0, None, 50.0)
+    pot = st.number_input("Weight of the cooked food, g, without the pot and without bones (empty = our estimate)", 100.0, 50000.0, None, 50.0)
     portion = st.number_input("Portion, g", 1.0, 2000.0, 100.0, 10.0)
     limit = st.number_input("Daily Phe limit from your dietitian, mg (optional)", 1.0, 5000.0, None, 10.0)
     st.caption("50 mg is a counting unit, not a recommended amount. Your dietitian sets the limit.")
@@ -46,11 +46,16 @@ def show_result(totals, portion, limit, without_meat):
     grams = exchange_grams(totals["high"]["phe_per_100g"])
     left, right = st.columns(2)
     with left:
-        note = "cooked separately — not a portion picked out of the shared pot" if without_meat else "the family pot"
+        notes = ["cautious end of the range"]
+        if totals["high"]["protein_per_100g"] > 0:
+            notes.append(rule_note(totals["high"]["protein_per_100g"]))
+        notes.append("cooked separately — not a portion picked out of the shared pot" if without_meat
+                     else "the family pot")
         answer_card("1 exchange (50 mg Phe)", f"≈ {whole_grams(grams)} g" if grams else "no Phe",
-                    ["cautious end of the range", note], "child" if without_meat else "")
+                    notes, "child" if without_meat else "")
     with right:
-        notes = [f"range {low:.0f}–{high:.0f} mg · calculated, not measured"]
+        notes = [f"middle value; up to <b>{high:.0f} mg</b> at the cautious end",
+                 f"range {low:.0f}–{high:.0f} mg · calculated, not measured"]
         if limit:
             notes.append(f"<b>{high / limit:.0%}</b> of the daily limit, counted at the upper end")
         answer_card(f"Phe in {portion:.0f} g", f"{mid:.0f} mg", notes)

@@ -1,4 +1,4 @@
-﻿dish,en,ru,ky,phe_low,phe_mid,phe_high,exchange_g_cautious,exchange_g_mid,exchange_g_max,child_phe_low,child_phe_mid,child_phe_high,child_exchange_g_cautious,child_exchange_g_mid,child_exchange_g_max,protein_low,protein_mid,protein_high,n_recipes,share_estimated,flags
-arepa,Arepa,,,114.557,262.109,409.661,12.205,19.076,43.646,114.557,131.048,147.538,33.889,38.154,43.646,2.358,5.602,8.845,2,0.0,
-gallo_pinto,Gallo pinto,,,199.165,231.842,271.587,18.41,21.566,25.105,,,,,,,3.799,4.377,5.122,2,0.007,mostly_meat
-tamales,Tamales,,,387.316,387.316,387.316,12.909,12.909,12.909,256.875,256.875,256.875,19.465,19.465,19.465,8.762,8.762,8.762,1,0.0,single_source
+﻿dish,en,ru,ky,phe_low,phe_mid,phe_high,exchange_g_cautious,exchange_g_mid,exchange_g_max,child_phe_low,child_phe_mid,child_phe_high,child_exchange_g_cautious,child_exchange_g_mid,child_exchange_g_max,protein_low,protein_mid,protein_high,child_protein_low,child_protein_mid,child_protein_high,n_recipes,share_estimated,flags
+arepa,Arepa,,,114.557,262.109,409.661,12.205,19.076,43.646,114.557,131.048,147.538,33.889,38.154,43.646,2.358,5.602,8.845,2.358,2.697,3.037,2,0.0,
+gallo_pinto,Gallo pinto,,,199.165,231.842,271.587,18.41,21.566,25.105,,,,,,,3.799,4.377,5.122,,,,2,0.007,mostly_meat
+tamales,Tamales,,,387.316,387.316,387.316,12.909,12.909,12.909,256.875,256.875,256.875,19.465,19.465,19.465,8.762,8.762,8.762,5.288,5.288,5.288,1,0.0,single_source

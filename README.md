@@ -30,8 +30,8 @@ We made 125 searches in ten languages ([log](prep/аналоги_ФКУ.md)) and
 | Nearest miss | What it does | What is missing |
 |---|---|---|
 | [Kyrgyzstan's Food Composition Table](https://figshare.com/articles/book/Kyrgyzstan_s_Food_Composition_Table/20237163) (2022) | protein for 11 traditional dishes | Phe for any dish |
-| [PheLena](https://apps.apple.com/app/id6769055425), [PKU Diet](https://apps.apple.com/app/id1534022932) | Phe diaries, your own recipes | ready entries for these dishes |
-| [TürKomp](http://www.turkomp.gov.tr), Turkey's food database | Phe measured in a lab | plov, lagman, beshbarmak |
+| [PheLena](https://apps.apple.com/app/id6769055425), [PKU Diet](https://apps.apple.com/app/id1534022932) | Phe diaries, your own recipes | we found no ready entries for these dishes |
+| [TürKomp](https://web.archive.org/web/20190719063910/http://www.turkomp.gov.tr:80/component_result-fenilalanin-101) (archived copy), Turkey's food database | Phe measured in a lab | plov, lagman, beshbarmak |
 
 **Isn't this just protein × 50?** For the family pot, nearly. But that rule cannot show what happens without meat, which ingredient carries the Phe, or how far recipes differ.
 
@@ -55,7 +55,7 @@ Recipe grams × USDA food data ÷ cooked weight = Phe per 100 g. No accounts, no
 | Cooked protein predicted from raw, 8 USDA pairs chosen in advance | median error 12%; **only 3 of 8 inside our range** |
 | 20 more pairs, after we added vegetable weight loss | median error 10%; 16 of 20 inside |
 | Protein against the Kyrgyz table, 6 dishes | median difference 32%; 3 of 6 inside |
-| School recipe card for plov | a teammate first calculates the card on paper; the comparison will be added here |
+| School recipe card for plov | tests recipe arithmetic, not Phe; the result is in the app, *Evaluation*, check B |
 | **Raw Kayseri mantı against a laboratory** | **measured 691 mg of Phe, above our 544–639 mg** |
 
 The last line matters most: our cautious end is not a guarantee. The common rule of 50 mg of Phe per gram of protein does cover that lab value, so the app shows it next to our number. [What each check tests and what we changed](docs/details.md#4-does-it-work).

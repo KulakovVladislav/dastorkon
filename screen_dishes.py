@@ -68,7 +68,8 @@ def show_caveat():
     lab = pd.read_csv("data/measured.csv").set_index("item").loc["manti_kayseri_raw", "phe_mg_100g"]
     with st.container(key="caveat"):
         st.markdown(t("**“Cautious” is not a guarantee.** In our only laboratory check (raw manti) the real value was higher than "
-                      "ours: {lab:.0f} mg against {ours:.0f}. The protein × 50 rule gave {rule:.0f}, so we show both numbers."
+                      "ours: {lab:.0f} mg against {ours:.0f}. The protein × 50 rule gave {rule:.0f}, so we show both numbers. "
+                      "Take both to your dietitian; the smaller one is the more careful."
                       ).format(lab=lab, ours=ours, rule=rule))
 
 

@@ -5,7 +5,7 @@ import streamlit as st
 
 from kitchen_card import my_card_html
 from look import answer_card, panel, readable, rule_note, show_cards, still_bars
-from my_pot import PART_WORDS, add_ingredients, my_pot
+from my_pot import PART_WORDS, add_ingredients, my_pot, odd_weight
 from phe import exchange_grams, whole_grams
 from texts import FOODS_RU, choose, is_russian, t
 
@@ -106,6 +106,10 @@ def show_my_recipe(recipes, ingredients, factors, dish_names):
     with answer:
         show_result(totals, portion, limit, without_meat)
     with save:
+        estimate = totals["mid"]["cooked_g"]  # наша оценка веса, до подстановки веса семьи
+        if pot and odd_weight(pot, estimate):
+            st.warning(t("This is far from our estimate, about {n} g. Weigh only the food, without the pot.").format(
+                n=f"{round(estimate, -2):.0f}"))  # до сотни: точнее мы не знаем
         show_my_card(lines, totals, (flour, pot, portion, limit), without_meat)
     pot = lines.groupby(lines["ingredient"].map(readable))["phe_mg"].sum().sort_values(ascending=False).reset_index()
     pot = pot[pot["phe_mg"] >= 1]  # вода и масло на графике только мешают

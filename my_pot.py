@@ -22,6 +22,11 @@ def add_ingredients(recipe, grams, recipes):
     return pd.concat([recipe, pd.DataFrame(rows)], ignore_index=True)
 
 
+def odd_weight(pot_weight, estimate):
+    """Does the weighed food differ from our estimate more than 1.5 times? Often the pot was weighed too."""
+    return pot_weight > estimate * 1.5 or pot_weight < estimate / 1.5
+
+
 def with_flour(lines, protein_per_100g, mg_per_g_protein):
     """Replace ordinary flour by the family's low-protein flour (protein from the package)."""
     lines = lines.copy()

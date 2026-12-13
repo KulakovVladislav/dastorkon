@@ -3,6 +3,7 @@ import pandas as pd
 import streamlit as st
 
 from look import panel, show_stats
+from share_chart import whole_percents
 from texts import is_russian, keep_together, t
 
 
@@ -32,7 +33,7 @@ def show_data(lines, ingredients, factors):
     show_downloads()
     with panel("origin"):
         st.subheader(t("Where the Phe values come from"))
-        show_stats([(f"{share:.0%}", t(origin)) for origin, share in phe_by_origin(lines, ingredients).items()])
+        show_stats([(f"{share}%", t(origin)) for origin, share in whole_percents(phe_by_origin(lines, ingredients)).items()])
         st.caption(t("Share of all the Phe in our recipes."))
     with st.expander(t("Kitchen factors")):
         st.dataframe(factors.reset_index(), hide_index=True)

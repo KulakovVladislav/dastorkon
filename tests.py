@@ -6,7 +6,7 @@ from check_number import judge_number
 from checks import DataError, check_data, read_text_csv
 from kitchen_card import my_card_html
 from look import readable
-from my_pot import add_ingredients, my_pot
+from my_pot import add_ingredients, my_pot, odd_weight
 from share_chart import phe_shares
 from texts import FOODS_RU, RU, keep_together
 from phe import (child_version, dish_table, exchange_grams, line_table, load_data, recipe_lines, recipe_total,
@@ -208,6 +208,13 @@ def test_own_card_shows_the_family_numbers():
     card = card.replace("\u00a0", " ").replace("\u2060", "")  # неразрывные знаки поиску не мешают
     for words in ["рис, сухой: 600 г", "Порция 150 г: <b>300–300 мг", "≈ <b>25 г", "≈ <b>20 г", "до 100% лимита", "без мяса"]:
         assert words in card, words
+
+
+def test_pot_weighed_with_the_food_is_noticed():
+    """A heavy pot on the scale makes the food look safer than it is, so the app must say something."""
+    assert odd_weight(6000, 3200)
+    assert odd_weight(100, 3200)
+    assert not odd_weight(3500, 3200)
 
 
 def test_lines_do_not_break_inside_a_number():

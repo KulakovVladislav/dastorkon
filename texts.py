@@ -48,10 +48,10 @@ RU = {
     "a separate pot — not a portion picked out of the shared one":
         "готовится в отдельной кастрюле, а не выбирается из общего казана",
     "**“Cautious” is not a guarantee.** In our only laboratory check (raw manti) the real value was higher than "
-    "ours: {lab:.0f} mg against {ours:.0f}. The protein × 50 rule gave {rule:.0f}, so we show both numbers.":
+    "ours: {lab:.0f} mg against {ours:.0f}. The protein × 50 rule gave {rule:.0f}, so we show both numbers. Take both to your dietitian; the smaller one is the more careful.":
         "**«Осторожный» — не гарантия.** В единственной лабораторной проверке (сырые манты) измеренное значение "
         "оказалось выше нашего: {lab:.0f} мг против {ours:.0f}. Правило «белок × 50» дало {rule:.0f}, поэтому "
-        "показываем оба числа.",
+        "показываем оба числа. Покажите диетологу оба; меньшее — осторожнее.",
     "Phe per 100 g = (sum of Phe from all ingredients) ÷ (cooked weight) × 100. "
     "Below: the middle values. The dish figure is the median of its recipes.":
         "ФА в 100 г = (сумма ФА всех продуктов) ÷ (вес готового блюда) × 100. "
@@ -79,6 +79,8 @@ RU = {
     "Share in each recipe, averaged over the recipes of this dish.":
         "Доля в каждом рецепте, в среднем по рецептам блюда.",
     # screen_my_recipe.py
+    "This is far from our estimate, about {n} g. Weigh only the food, without the pot.":
+        "Это далеко от нашей оценки, около {n} г. Взвешивайте только еду, без посуды.",
     "#### Make it yours": "#### Под вашу кухню",
     "Portion, g": "Порция, г",
     "Weigh the food without the pot. 50 mg is a counting unit, not a recommended amount. Your dietitian sets the limit.":
@@ -220,7 +222,7 @@ RU = {
     "dishes of the Kyrgyz food table fall inside our protein range":
         "блюд из кыргызской таблицы попали в наш диапазон белка",
     "cooked foods whose protein we predicted from the raw food within our range, first set":
-        "готовых продуктов, чей белок мы посчитали по сырому и попали в диапазон, первый набор",
+        "готовых продуктов первого набора: белок, посчитанный по сырым, попал в наш диапазон",
     "the same for the second set, after we added vegetable weight loss":
         "то же для второго набора, когда мы учли потерю веса овощей",
     "inside our range": "внутри нашего диапазона", "outside": "вне диапазона",

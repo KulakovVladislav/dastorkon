@@ -2,9 +2,10 @@
 from check_number import judge_number
 from checks import DataError, check_data, read_text_csv
 from look import readable
-from my_pot import my_pot
+from my_pot import add_ingredients, my_pot
 from share_chart import phe_shares
-from phe import child_version, dish_table, exchange_grams, line_table, load_data, recipe_lines, recipe_total, whole_grams
+from phe import (child_version, dish_table, exchange_grams, line_table, load_data, recipe_lines, recipe_total,
+                 rule_grams, whole_grams)
 
 
 def load_inputs():
@@ -106,6 +107,22 @@ def test_my_recipe_matches_dishes_and_drops_meat():
     child, lines, _ = my_pot(plov, ingredients, factors, True, None, None)
     assert "high_protein" not in set(lines["kind"])
     assert child["mid"]["phe_per_100g"] < totals["mid"]["phe_per_100g"]
+
+
+def test_added_ingredient_counts():
+    """An ingredient added by the family raises Phe and gets its usual cooking group."""
+    recipes, ingredients, factors, _ = load_data()
+    plov = recipes[(recipes["dish"] == "plov") & (recipes["variant"] == "P3")]
+    more = add_ingredients(plov, {"beef": 300.0, "chickpea_dry": 100.0}, recipes)
+    assert list(more["group"].tail(2)) == ["meat", "pulses_dry"]
+    before, _, _ = my_pot(plov, ingredients, factors, False, None, None)
+    after, _, _ = my_pot(more, ingredients, factors, False, None, None)
+    assert after["mid"]["phe_mg"] > before["mid"]["phe_mg"]
+
+
+def test_clinic_rule():
+    """10 g of protein per 100 g is 500 mg of Phe, so one exchange is 10 g."""
+    assert rule_grams(10) == 10
 
 
 def test_low_protein_flour_lowers_phe():

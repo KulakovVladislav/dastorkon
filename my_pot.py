@@ -1,5 +1,25 @@
 """The family's own pot: their grams, their flour, their weighed weight. Same formulas as phe.py."""
+import pandas as pd
+
 from phe import LEVELS, child_version, recipe_lines, recipe_total, removed_share
+
+
+PART_WORDS = {"": "", "bone": " (with bone)", "soupset": " (soup set, with bones)"}
+
+
+def add_ingredients(recipe, grams, recipes):
+    """Add the family's own ingredients {name: grams}; the cooking group is taken from our recipes."""
+    if not grams:
+        return recipe
+    if "soup" in set(recipe["group"]):  # в супе всё варится в одной воде
+        groups = {}
+        usual = "soup"
+    else:
+        groups = recipes[recipes["group"] != "soup"].groupby("ingredient")["group"].agg(lambda g: g.mode().iloc[0])
+        usual = "other"
+    rows = [{"ingredient": name, "grams": weight, "part": "", "group": groups.get(name, usual)}
+            for name, weight in grams.items()]
+    return pd.concat([recipe, pd.DataFrame(rows)], ignore_index=True)
 
 
 def with_flour(lines, protein_per_100g, mg_per_g_protein):

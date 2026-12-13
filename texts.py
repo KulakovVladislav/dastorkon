@@ -1,7 +1,11 @@
 """Interface language: every English phrase of the app and its Russian translation."""
+import re
+
 import streamlit as st
 
 LANGUAGES = ["English", "Русский"]
+NBSP, JOINER = "\u00a0", "\u2060"  # неразрывный пробел и знак «здесь не переносить»
+SEPARATOR = NBSP + "· "  # точка остаётся в конце строки, а не прыгает в начало следующей
 
 # ключ — английская фраза из кода, значение — русская; {скобки} заполняет .format()
 RU = {
@@ -30,7 +34,7 @@ RU = {
     "cautious end of our range: {low}–{high} g": "осторожный край диапазона: {low}–{high} г",
     "{low:.0f}–{high:.0f} mg Phe per 100 g · calculated, not measured":
         "{low:.0f}–{high:.0f} мг ФА в 100 г · расчёт, не измерение",
-    "1 recipe": "рецептов: 1", "{n} recipes": "рецептов: {n}",
+    "1 recipe": "Рецептов: 1", "{n} recipes": "Рецептов: {n}",
     "one recipe only — the range does not cover other recipes":
         "только один рецепт: диапазон не охватывает другие",
     "≈ {share:.0%} of its Phe is estimated from protein": "≈ {share:.0%} ФА оценено по белку",
@@ -57,16 +61,18 @@ RU = {
     "mg phenylalanine per 100 g": "мг фенилаланина в 100 г",
     "All dishes": "Все блюда", "View": "Вид", "Table": "Таблица", "Chart": "График",
     "dish": "блюдо", "Phe/100 g": "ФА/100 г", "range": "диапазон", "g / exch.": "г / обмен",
-    "no meat, g": "без мяса, г", "recipes": "рецепты",
-    "Brackets mark calculated values. Grams per exchange use the upper Phe value.":
-        "В скобках расчётные значения. Граммы на обмен посчитаны по верхнему значению ФА.",
+    "no meat, g": "без мяса, г",
+    "Brackets mark calculated values. Grams per exchange use the upper Phe value. "
+    "A dash: mostly {food}, so there is no child's version.":
+        "В скобках расчётные значения. Граммы на обмен посчитаны по верхнему значению ФА. "
+        "Прочерк: в основном {food}, детской версии нет.",
     "Save or print the card": "Сохранить или распечатать памятку",
     "How this number is calculated": "Как получено это число",
     # share_chart.py
-    "rice or flour": "рис или мука", "other food": "другие продукты", "all the rest": "остальное", "other": "остальное",
+    "rice or flour": "рис или мука", "other food": "другие продукты", "other": "остальное",
     "**Where the phenylalanine comes from**": "**Откуда фенилаланин**",
-    "In {dish}, {percent}% of the phenylalanine comes from {food}.":
-        "В блюде «{dish}» {percent}% фенилаланина даёт продукт «{food}».",
+    "The biggest source is {food}: {percent}% of the phenylalanine.":
+        "Больше всего фенилаланина даёт {food}: {percent}%.",
     "Share in each recipe, averaged over the recipes of this dish.":
         "Доля в каждом рецепте, в среднем по рецептам блюда.",
     # screen_my_recipe.py
@@ -119,7 +125,7 @@ RU = {
     "No Central Asian dish has been measured in a laboratory for this project.":
         "Что мы смогли проверить и что получилось. "
         "Ни одно блюдо Центральной Азии для этого проекта в лаборатории не измеряли.",
-    "Against the Kyrgyz table 2022, protein per 100 g": "Сравнение с кыргызской таблицей 2022 года, белок в 100 г",
+    "Protein: our range and the Kyrgyz table": "Белок: наш диапазон и кыргызская таблица",
     "protein_100g is their value ([source](https://ndownloader.figshare.com/files/36169554), "
     "CC BY 4.0, pages 67–68). The last column is one multiplication, protein × 50, in grams per "
     "exchange. It cannot show the share of each ingredient, a child's version or a range.":
@@ -155,6 +161,11 @@ RU = {
         "Код: MIT. Наши таблицы: CC BY 4.0. Данные USDA: CC0. Кыргызская таблица состава 2022: CC BY 4.0. "
         "Шрифт Inter: SIL Open Font License. Рецепты: только количества продуктов, у каждого ссылка на страницу.",
     # тарелка, карточки и шапка
+    "<b>After the headlines.</b> In 2023 <a href='{link}'>the news reported</a> that Kyrgyzstan had begun "
+    "testing newborns for PKU. A test does not tell a family what to cook.":
+        "<b>После заголовков.</b> В 2023 году <a href='{link}'>новости сообщили</a>: Кыргызстан начал проверять "
+        "новорождённых на ФКУ. Но анализ не скажет семье, что готовить.",
+    "Save this recipe for your dietitian": "Сохранить рецепт для диетолога",
     "the cloth a family eats around": "скатерть, за которой ест вся семья",
     "A child with PKU has to count phenylalanine (Phe), which is in almost all protein. Pick a home dish "
     "and see how many grams hold 50 mg, and what changes when you cook it without meat.":
@@ -163,10 +174,10 @@ RU = {
     "Not medical advice. Portions are agreed with your dietitian.":
         "Это не медицинская рекомендация. Порции согласуйте с диетологом.",
     "mg": "мг", "{n} g": "{n} г", "{n} mg": "{n} мг", "{a} of {b}": "{a} из {b}",
-    "The whole day, classic PKU: usual limit": "Весь день, классическая ФКУ: обычный лимит",
+    "Daily limit, classic PKU": "Лимит в день, классическая ФКУ",
     "One {n} g plate of plov": "Одна тарелка плова, {n} г",
-    "Phe. Limit: <a href={link}>European guidelines, 2017</a>. Plov: our calculation.":
-        "ФА. Лимит: <a href={link}>европейское руководство, 2017</a>. Плов: наш расчёт.",
+    "Usual limit: <a href={link}>European guidelines, 2017</a>. Plov: our calculation.":
+        "Обычный лимит: <a href={link}>европейское руководство, 2017</a>. Плов: наш расчёт.",
     "{n} g of a {plate} g portion": "{n} г из порции {plate} г",
     "holds 50 mg of Phe:<br>one <b>exchange</b>": "содержат 50 мг ФА:<br>один <b>обмен</b>",
     "From the family pot": "Из семейного казана",
@@ -201,17 +212,19 @@ RU = {
     # новые надписи в «Проверках» и «Данных»
     "is the only laboratory value for a whole dish (raw manti). Ours is lower: "
     "{low:.0f}–{high:.0f} mg. So our cautious end is not a guarantee.":
-        "— единственное лабораторное значение целого блюда (сырые манты). Наше ниже: "
+        "Единственное лабораторное значение целого блюда (сырые манты). Наше ниже: "
         "{low:.0f}–{high:.0f} мг. Значит, осторожный край — не гарантия.",
     "dishes of the Kyrgyz food table fall inside our protein range":
         "блюд из кыргызской таблицы попали в наш диапазон белка",
-    "foods inside our range: cooking arithmetic, first set": "продуктов в диапазоне: вес при готовке, первый набор",
-    "foods inside our range: cooking arithmetic, second set": "продуктов в диапазоне: вес при готовке, второй набор",
+    "cooked foods whose protein we predicted from the raw food within our range, first set":
+        "готовых продуктов, чей белок мы посчитали по сырому и попали в диапазон, первый набор",
+    "the same for the second set, after we added vegetable weight loss":
+        "то же для второго набора, когда мы учли потерю веса овощей",
     "inside our range": "внутри нашего диапазона", "outside": "вне диапазона",
     "g of protein per 100 g": "г белка в 100 г",
     "ours, low": "наш низ", "ours, high": "наш верх", "Kyrgyz table": "кыргызская таблица",
-    "Bar: our range. Mark: the figure in the Kyrgyz table, which is calculated too, not measured.":
-        "Полоса — наш диапазон. Метка — число из кыргызской таблицы; оно тоже расчётное, не измеренное.",
+    "Bar: our range. Mark: the figure in the Kyrgyz table of 2022, which is calculated too, not measured.":
+        "Полоса — наш диапазон. Метка — число из кыргызской таблицы 2022 года; оно тоже расчётное, не измеренное.",
     "Every check, with its weak side": "Все проверки и их слабые места",
     "Numbers behind these checks": "Числа этих проверок",
     "**The Kyrgyz table in numbers**": "**Кыргызская таблица в числах**",
@@ -273,9 +286,20 @@ def is_russian():
     return st.session_state.get("language") == "Русский"
 
 
+def keep_together(text):
+    """Forbid ugly line breaks: "200 | g", "11– | 23", a lonely dash, a Russian preposition at the end of a line."""
+    text = re.sub(r"(?<=[\d}])–(?=[\d{])", JOINER + "–" + JOINER, text)
+    text = re.sub(r"(?<=[\d}]) (?=(мг|г|мл|mg|g|ml)\b)", NBSP, text)
+    text = re.sub(r" (?=[—·] )|(?<=≈) |(?<=:) (?=[\d{])", NBSP, text)
+    text = text.replace(" = ", NBSP + "=" + NBSP).replace(" × ", NBSP + "×" + NBSP)
+    if is_russian():
+        text = re.sub(r"\b(в|и|с|к|о|у|а|на|из|по|до|не|но|от|за|что) (?=\S)", r"\1" + NBSP, text, flags=re.IGNORECASE)
+    return text
+
+
 def t(text):
     """Return the phrase in the chosen language; a phrase without a translation stays English."""
-    return RU.get(text, text) if is_russian() else text
+    return keep_together(RU.get(text, text) if is_russian() else text)
 
 
 def tenths(number):

@@ -33,9 +33,15 @@ def add_style():
     st.html(Path("style.css"))
 
 
+def show_keys(colours):
+    """What each colour of a chart means: {words: colour}."""
+    keys = "".join(f"<span><i style='background:{colour}'></i>{words}</span>" for words, colour in colours.items())
+    st.markdown(f"<div class='keys'>{keys}</div>", unsafe_allow_html=True)
+
+
 def show_chart_wide(chart):
     """Show a chart with labels large enough for a phone and a video."""
-    st.altair_chart(chart.configure_axis(labelFontSize=14, titleFontSize=13, labelLimit=200, labelColor="#22201C")
+    st.altair_chart(chart.configure_axis(tickCount=6, labelFontSize=14, titleFontSize=13, labelLimit=200, labelColor="#22201C")
                     .configure_legend(labelFontSize=13, labelLimit=300))
 
 
@@ -78,11 +84,13 @@ def source_line(n_recipes):
                  "{n} public recipes, linked line by line below · all values calculated, not measured.").format(n=n_recipes))
 
 
-def still_bars(table, name, value, title, colour=None):
+def still_bars(table, name, value, title, group=None, colours=None):
     """Horizontal bars that do not move when the page is scrolled (st.bar_chart zooms with the wheel)."""
     chart = alt.Chart(table, height=alt.Step(26)).mark_bar(color="#A8481F", cornerRadiusEnd=4).encode(
-        y=alt.Y(f"{name}:N", title=None, sort=None), x=alt.X(f"{value}:Q", title=title))
-    if colour:
-        chart = chart.encode(yOffset=f"{colour}:N", color=alt.Color(f"{colour}:N", title=None,
-                                                                    legend=alt.Legend(orient="bottom")))
+        y=alt.Y(f"{name}:N", title=None, sort=list(table[name].unique())), x=alt.X(f"{value}:Q", title=title, axis=alt.Axis(format="d")))
+    if group:  # несколько полос на строку: у каждой группы свой цвет
+        show_keys(colours)
+        scale = alt.Scale(domain=list(colours), range=list(colours.values()))
+        chart = chart.encode(yOffset=alt.YOffset(f"{group}:N", sort=list(colours)),
+                             color=alt.Color(f"{group}:N", legend=None, scale=scale))
     show_chart_wide(chart)

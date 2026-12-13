@@ -4,10 +4,11 @@ import re
 
 from check_number import judge_number
 from checks import DataError, check_data, read_text_csv
+from kitchen_card import my_card_html
 from look import readable
 from my_pot import add_ingredients, my_pot
 from share_chart import phe_shares
-from texts import FOODS_RU, RU
+from texts import FOODS_RU, RU, keep_together
 from phe import (child_version, dish_table, exchange_grams, line_table, load_data, recipe_lines, recipe_total,
                  rule_grams, whole_grams)
 
@@ -198,6 +199,20 @@ def test_second_cuisine_uses_the_same_calculation():
     table = dish_table(recipes, ingredients, factors, dish_names)
     assert len(table) == 3
     assert (table["phe_low"] <= table["phe_mid"]).all() and (table["phe_mid"] <= table["phe_high"]).all()
+
+
+def test_own_card_shows_the_family_numbers():
+    """The page for the dietitian carries the grams, the portion and both ways to count."""
+    level = {"phe_per_100g": 200, "protein_per_100g": 5}
+    card = my_card_html([("рис, сухой", 600)], {"low": level, "mid": level, "high": level}, (None, None, 150, 300), True, "2026-12-13")
+    card = card.replace("\u00a0", " ").replace("\u2060", "")  # неразрывные знаки поиску не мешают
+    for words in ["рис, сухой: 600 г", "Порция 150 г: <b>300–300 мг", "≈ <b>25 г", "≈ <b>20 г", "до 100% лимита", "без мяса"]:
+        assert words in card, words
+
+
+def test_lines_do_not_break_inside_a_number():
+    """A number stays on one line with its unit and its range."""
+    assert keep_together("11–23 g of plov") == "11\u2060–\u206023\u00a0g of plov"
 
 
 if __name__ == "__main__":

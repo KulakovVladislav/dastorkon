@@ -3,7 +3,7 @@ import pandas as pd
 import streamlit as st
 
 from look import show_stats
-from texts import is_russian, t
+from texts import is_russian, keep_together, t
 
 
 def phe_by_origin(lines, ingredients):
@@ -37,7 +37,7 @@ def show_data(lines, ingredients, factors):
         st.dataframe(factors.reset_index(), hide_index=True)
     with st.expander(t("Our assumptions and limits")):
         for row in pd.read_csv("data/assumptions.csv").itertuples():
-            st.write(f"- **{row.id}.** {row.assumption_ru if is_russian() else row.assumption}")
+            st.write(f"- **{row.id}.** {keep_together(row.assumption_ru if is_russian() else row.assumption)}")
         st.write(t("- The range covers only the recipes we used; home recipes differ.\n"
                    "- Kyrgyz dish names are a draft, not checked by a language expert."))
     st.caption(t("Code: MIT. Our tables: CC BY 4.0. USDA data: CC0. Kyrgyz food composition table 2022: CC BY 4.0. "

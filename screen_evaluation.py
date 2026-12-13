@@ -3,8 +3,8 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from look import show_chart_wide, show_stats, still_bars
-from texts import is_russian, t, tenths
+from look import show_chart_wide, show_keys, show_stats, still_bars
+from texts import is_russian, keep_together, t, tenths
 
 
 def read(name):
@@ -22,26 +22,26 @@ def show_summary():
                                           "{low:.0f}–{high:.0f} mg. So our cautious end is not a guarantee.").format(
                                               low=manti["phe_mg_100g"].min(), high=manti["phe_mg_100g"].max())),
         (of.format(a=kg["inside_range"].sum(), b=len(kg)), t("dishes of the Kyrgyz food table fall inside our protein range")),
-        (of.format(a=first["inside_range"].sum(), b=len(first)), t("foods inside our range: cooking arithmetic, first set")),
-        (of.format(a=second["inside_range"].sum(), b=len(second)), t("foods inside our range: cooking arithmetic, second set"))])
+        (of.format(a=first["inside_range"].sum(), b=len(first)), t("cooked foods whose protein we predicted from the raw food within our range, first set")),
+        (of.format(a=second["inside_range"].sum(), b=len(second)), t("the same for the second set, after we added vegetable weight loss"))])
 
 
 def show_kg_chart(kg):
     """Our protein range for six dishes against the figure of the Kyrgyz table."""
+    colours = {t("inside our range"): "#4C7420", t("outside"): "#A8481F"}
     kg = kg.assign(answer=kg["inside_range"].map({True: t("inside our range"), False: t("outside")}))
-    base = alt.Chart(kg, height=alt.Step(36)).encode(y=alt.Y("Dish:N", sort=None, title=None), tooltip=[
+    base = alt.Chart(kg, height=alt.Step(36)).encode(y=alt.Y("Dish:N", sort=list(kg["Dish"]), title=None), tooltip=[
         alt.Tooltip("Dish", title=t("dish")), alt.Tooltip("protein_low", title=t("ours, low")),
         alt.Tooltip("protein_high", title=t("ours, high")), alt.Tooltip("protein_100g", title=t("Kyrgyz table"))])
     bars = base.mark_bar(height=12, cornerRadius=4, color="#E0A526").encode(
         x=alt.X("protein_low:Q", title=t("g of protein per 100 g")), x2="protein_high:Q")
     points = base.mark_point(filled=True, size=130, opacity=1, stroke="#FAF7F0", strokeWidth=2).encode(
         x="protein_100g:Q",
-        shape=alt.Shape("answer:N", title=None, legend=alt.Legend(orient="bottom"),
-                        scale=alt.Scale(domain=[t("inside our range"), t("outside")], range=["circle", "diamond"])),
-        color=alt.Color("answer:N", title=None, scale=alt.Scale(
-            domain=[t("inside our range"), t("outside")], range=["#4C7420", "#A8481F"])))
+        shape=alt.Shape("answer:N", legend=None, scale=alt.Scale(domain=list(colours), range=["circle", "diamond"])),
+        color=alt.Color("answer:N", legend=None, scale=alt.Scale(domain=list(colours), range=list(colours.values()))))
+    show_keys(colours)
     show_chart_wide(bars + points)
-    st.caption(t("Bar: our range. Mark: the figure in the Kyrgyz table, which is calculated too, not measured."))
+    st.caption(t("Bar: our range. Mark: the figure in the Kyrgyz table of 2022, which is calculated too, not measured."))
 
 
 def show_doubt(names):
@@ -50,8 +50,9 @@ def show_doubt(names):
     table["dish"] = table["dish"].map(names)
     st.caption(t("Width of the range, mg Phe per 100 g, when only one thing changes."))
     words = {"recipes": t("which recipe"), "usda_rows": t("which USDA row"), "kitchen": t("kitchen weight loss")}
+    colours = dict(zip(words.values(), ["#A8481F", "#E0A526", "#4C7420"]))
     long = table.rename(columns=words).melt("dish", list(words.values()), "source", "width")
-    still_bars(long, "dish", "width", t("mg Phe per 100 g"), "source")
+    still_bars(long, "dish", "width", t("mg Phe per 100 g"), "source", colours)
     first = ", ".join(t("{dish} ({ratio} times)").format(dish=row.dish, ratio=tenths(row.high_to_low))
                       for row in table.head(3).itertuples())
     st.write(t("A laboratory should measure these first, their upper value is furthest from the lower one: {first}.").format(first=first))
@@ -63,14 +64,16 @@ def show_evaluation(dish_names):
     st.write(t("What we could check, what each check really tests, and what came out. "
                "No Central Asian dish has been measured in a laboratory for this project."))
     show_summary()
-    st.subheader(t("Against the Kyrgyz table 2022, protein per 100 g"))
+    st.subheader(t("Protein: our range and the Kyrgyz table"))
     kg = read("kg")
     kg.insert(0, "Dish", kg.pop("dish").map(names))
     show_kg_chart(kg)
     with st.expander(t("Every check, with its weak side")):
         if is_russian():  # подробные таблицы пишет evaluate.py, они на английском
-            st.caption("Подробные таблицы — на английском.")
-        st.table(read("checks").set_index("check"))
+            st.caption("Подробности — на английском.")
+        for name, tests, result in read("checks").itertuples(index=False):
+            st.markdown(f"**{name}**  \n{keep_together(result)}")
+            st.caption(f"What it tests: {tests}")
     with st.expander(t("Numbers behind these checks")):
         st.markdown(t("**The Kyrgyz table in numbers**"))
         st.dataframe(kg.drop(columns="kg_name"), hide_index=True)

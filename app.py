@@ -16,6 +16,7 @@ from texts import ask_language, choose, t
 
 REPO = "https://github.com/KulakovVladislav/dastorkon"
 DETAILS = REPO + "/blob/main/docs/details.md"
+NEWS_PAGE = "https://24.kg/english/281449_Kyrgyzstan_starts_conducting_neonatal_screening_for_phenylketonuria_/"
 LIMIT_PAGE = "https://pmc.ncbi.nlm.nih.gov/articles/PMC5639803/"  # 200–500 мг в день: van Wegberg 2017
 
 
@@ -57,13 +58,15 @@ def show_top(dishes):
         lead = t("A child with PKU has to count phenylalanine (Phe), which is in almost all protein. Pick a home dish "
                  "and see how many grams hold 50 mg, and what changes when you cook it without meat.")
         warning = t("Not medical advice. Portions are agreed with your dietitian.")
-        st.markdown(f"<h1 class='question'>{question}</h1><p class='lead about'>{lead}</p><p class='lead'><b>{warning}</b></p>",
-                    unsafe_allow_html=True)
+        news = t("<b>After the headlines.</b> In 2023 <a href='{link}'>the news reported</a> that Kyrgyzstan had begun "
+                 "testing newborns for PKU. A test does not tell a family what to cook.").format(link=NEWS_PAGE)
+        st.markdown(f"<h1 class='question'>{question}</h1><p class='lead'>{news}</p><p class='lead about'>{lead}</p>"
+                    f"<p class='lead'><b>{warning}</b></p>", unsafe_allow_html=True)
     with bars:
-        limit = t("The whole day, classic PKU: usual limit")
+        limit = t("Daily limit, classic PKU")
         plate_name = t("One {n} g plate of plov").format(n=PLATE_G)
         st.markdown("<div class='day'>" + day_bar(limit, 200, 500, "#FBF3E4", high) + day_bar(plate_name, low, high, "#E0A526", high)
-                    + f"<div class='small'>{t('Phe. Limit: <a href={link}>European guidelines, 2017</a>. Plov: our calculation.').format(link=LIMIT_PAGE)}</div></div>",
+                    + f"<div class='small'>{t('Usual limit: <a href={link}>European guidelines, 2017</a>. Plov: our calculation.').format(link=LIMIT_PAGE)}</div></div>",
                     unsafe_allow_html=True)
 
 

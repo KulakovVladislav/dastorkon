@@ -2,9 +2,11 @@
 
 **After a PKU diagnosis: what's for dinner?** Phenylalanine figures for Central Asian home dishes, with every source shown.
 
-<!-- Vlad: write here by hand: the hackathon phrase and the link to the 24.kg news -->
+> **After the headlines.** *"Build for a problem that left the news but never got solved."*
+>
+> In December 2023 Kyrgyzstan's news warned that phenylketonuria (PKU) can damage the brain and reported that newborn screening had begun ([24.kg](https://24.kg/english/281449_Kyrgyzstan_starts_conducting_neonatal_screening_for_phenylketonuria_/)). A test only finds the child; what protects the brain is the diet, every day, at dinner.
 
-A child with phenylketonuria (PKU) has to count phenylalanine (Phe), which is in almost all protein. With classic PKU the limit is usually 200–500 mg a day ([van Wegberg 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5639803/)). By our calculation, one 200 g plate of plov holds 417–869 mg. Dastorkon shows how many grams of a dish hold 50 mg (one *exchange*), and what changes without meat:
+A child with PKU has to count phenylalanine (Phe), which is in almost all protein. With classic PKU the limit is usually 200–500 mg a day ([van Wegberg 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5639803/)). By our calculation, one 200 g plate of plov holds 417–869 mg. Dastorkon shows how many grams of a dish hold 50 mg (one *exchange*), and what changes without meat:
 
 | Plov | One exchange (50 mg Phe) |
 |---|---|
@@ -18,7 +20,7 @@ A child with phenylketonuria (PKU) has to count phenylalanine (Phe), which is in
 **Not medical advice. Calculated, not measured. Portions are agreed with the child's dietitian.**
 
 ## Importance
-**After the headlines.** In December 2023 Kyrgyzstan's news warned that PKU can damage the brain and reported that newborn screening had begun ([24.kg](https://24.kg/english/281449_Kyrgyzstan_starts_conducting_neonatal_screening_for_phenylketonuria_/)). A test only finds the child; the diet protects the brain, every day, at dinner.
+**The harm.** In treated children, each extra 100 µmol/L of Phe in the blood over childhood predicted 1.3–3.1 fewer IQ points, at levels of 423–750 µmol/L ([van Wegberg 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5639803/)). To keep it low, a family has to know how much Phe is in what it cooks.
 
 **Here's the maths.** 1.86 million births a year in five Central Asian countries × 1 in 22,500 to 1 in 6,980 × 18 years = **about 1,500–4,800 children, if all were diagnosed**. Kazakhstan registers 227, which points to the low end; Kyrgyzstan knows of four. [Every step and source](docs/details.md#the-maths).
 
@@ -37,7 +39,7 @@ We made 125 searches in ten languages ([log](prep/аналоги_ФКУ.md)) and
 
 ## Build
 - **Dishes:** 11 dishes from 36 public recipes. Grams per exchange, the range, the share of each ingredient, a kitchen card in Russian to print.
-- **My recipe:** your grams, your ingredients, with or without meat.
+- **My recipe:** your grams, your ingredients, with or without meat, and a page with the result to take to the dietitian.
 - **Check a number:** does a figure from the internet fit its own protein?
 - **Evaluation, Data & method:** our checks, the good and the bad, and open tables.
 

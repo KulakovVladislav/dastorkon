@@ -9,7 +9,7 @@ from kitchen_card import card_html
 from look import PLATE_G, answer_card, readable, rule_note, show_cards, show_chart_wide, source_line
 from phe import CLINIC_RULE, whole_grams
 from share_chart import show_shares
-from texts import choose, is_russian, t, tenths
+from texts import SEPARATOR, choose, is_russian, keep_together, t, tenths
 
 USDA_PAGE = "https://fdc.nal.usda.gov/fdc-app.html#/food-details/{}/nutrients"
 
@@ -34,7 +34,7 @@ def show_title(dish):
         facts.append(t("one recipe only — the range does not cover other recipes"))
     if dish["share_estimated"] > 0:
         facts.append(t("≈ {share:.0%} of its Phe is estimated from protein").format(share=dish["share_estimated"]))
-    st.markdown(f"<h2 class='dish-name'>{dish_name(dish)}<i>{others}</i></h2>{' · '.join(facts)}",
+    st.markdown(f"<h2 class='dish-name'>{dish_name(dish)}<i>{others}</i></h2>{SEPARATOR.join(facts)}",
                 unsafe_allow_html=True)
 
 
@@ -103,7 +103,7 @@ def show_chart(dishes):
     base = alt.Chart(dishes, height=alt.Step(34)).encode(
         y=alt.Y("name:N", sort=alt.SortField("phe_mid"), title=None), tooltip=tooltip)
     bars = base.mark_bar(height=12, cornerRadius=4, color="#E0A526").encode(
-        x=alt.X("phe_low:Q", title=t("mg phenylalanine per 100 g")), x2="phe_high:Q")
+        x=alt.X("phe_low:Q", title=t("mg phenylalanine per 100 g"), axis=alt.Axis(format="d")), x2="phe_high:Q")
     points = base.mark_point(filled=True, size=110, color="#A8481F", opacity=1, stroke="#FAF7F0", strokeWidth=2).encode(
         x="phe_mid:Q")
     grams = base.mark_text(align="left", dx=8, fontSize=14, fontWeight=700, color="#22201C").encode(
@@ -123,13 +123,13 @@ def show_all_dishes(dishes, removed_food):
         rows = []
         for _, dish in dishes.iterrows():
             child = dish["child_exchange_g_cautious"]
-            rows.append({"dish": dish_label(dish), "Phe/100 g": f"({dish['phe_mid']:.0f})",
-                         "range": f"{dish['phe_low']:.0f}–{dish['phe_high']:.0f}",
+            rows.append({"dish": dish_name(dish), "Phe/100 g": f"({dish['phe_mid']:.0f})",
+                         "range": keep_together(f"{dish['phe_low']:.0f}–{dish['phe_high']:.0f}"),
                          "g / exch.": f"{whole_grams(dish['exchange_g_cautious'])}",
-                         "no meat, g": t("mostly {food}").format(food=t(removed_food)) if pd.isna(child) else f"{whole_grams(child)}",
-                         "recipes": dish["n_recipes"]})
+                         "no meat, g": "—" if pd.isna(child) else f"{whole_grams(child)}"})
         st.table(pd.DataFrame(rows).rename(columns=t).set_index(t("dish")))  # st.table переносит строки: видны все колонки
-        st.caption(t("Brackets mark calculated values. Grams per exchange use the upper Phe value."))
+        st.caption(t("Brackets mark calculated values. Grams per exchange use the upper Phe value. "
+                     "A dash: mostly {food}, so there is no child's version.").format(food=t(removed_food)))
 
 
 def show_kitchen_card(dish):
@@ -155,7 +155,7 @@ def show_dishes(dishes, lines, table_file, central_asia):
     show_caveat()
     chart, card_place = st.columns([3, 2], gap="large")
     with chart:
-        show_shares(lines[lines["dish"] == chosen], dish_name(dish))
+        show_shares(lines[lines["dish"] == chosen])
     if central_asia:  # памятка на русском есть только для блюд Центральной Азии
         with card_place:
             show_kitchen_card(dish)

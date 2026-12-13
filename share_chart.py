@@ -3,13 +3,14 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from look import readable, show_chart_wide
+from look import readable, show_chart_wide, show_keys
 from texts import t
 
 MEAT = ["lamb", "lamb_ground", "lamb_heart", "lamb_liver", "lamb_kidney", "beef", "beef_ground",
         "salted_beef", "horse", "chicken_cooked"]
 GRAIN_WORDS = ["rice", "flour", "noodles"]
-COLOURS = {"meat": "#A8481F", "rice or flour": "#E0A526", "other food": "#4C7420", "all the rest": "#8A857C"}
+COLOURS = {"meat": "#A8481F", "rice or flour": "#E0A526", "other food": "#4C7420"}
+REST_COLOUR = "#8A857C"  # «остальное» подписано на самом графике, в ключ его не выносим
 
 
 def food_group(ingredient):
@@ -42,22 +43,25 @@ def phe_shares(lines):
     return whole_percents(top[top > 0.0005])
 
 
-def show_shares(lines, dish_name):
+def show_shares(lines):
     """One sentence from the data and the bars under it."""
     percents = phe_shares(lines)
     st.markdown(t("**Where the phenylalanine comes from**"))
-    st.write(t("In {dish}, {percent}% of the phenylalanine comes from {food}.").format(
-        dish=dish_name.lower(), percent=percents.iloc[0], food=readable(percents.index[0])))
+    st.write(t("The biggest source is {food}: {percent}% of the phenylalanine.").format(
+        food=readable(percents.index[0]), percent=percents.iloc[0]))
     table = pd.DataFrame({
         "ingredient": [readable(name) for name in percents.index],
         "percent": percents.values,
         "label": [f"{value}%" for value in percents.values],
-        "group": [t("all the rest" if name == "other" else food_group(name)) for name in percents.index]})
+        "group": ["rest" if name == "other" else t(food_group(name)) for name in percents.index]})
     base = alt.Chart(table, height=alt.Step(30)).encode(
-        y=alt.Y("ingredient:N", sort=None, title=None),
+        # порядок задаём списком: иначе при смене блюда график держит порядок прошлого
+        y=alt.Y("ingredient:N", sort=list(table["ingredient"]), title=None),
         x=alt.X("percent:Q", axis=None, scale=alt.Scale(domain=[0, 112])))
-    colour = alt.Color("group:N", title=None, legend=alt.Legend(orient="bottom", columns=2),
-                       scale=alt.Scale(domain=[t(name) for name in COLOURS], range=list(COLOURS.values())))
+    keys = {t(name): colour for name, colour in COLOURS.items()}
+    show_keys(keys)
+    colour = alt.Color("group:N", legend=None, scale=alt.Scale(domain=list(keys) + ["rest"],
+                                                               range=list(keys.values()) + [REST_COLOUR]))
     bars = base.mark_bar(height=18, cornerRadiusEnd=4).encode(color=colour)
     labels = base.mark_text(align="left", dx=6, fontSize=14, color="#22201C").encode(text="label:N")
     show_chart_wide(bars + labels)

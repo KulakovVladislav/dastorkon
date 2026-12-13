@@ -1,22 +1,25 @@
 """Tab "My recipe": start from a recipe, change grams, see Phe per portion."""
+import datetime
+
 import streamlit as st
 
+from kitchen_card import my_card_html
 from look import answer_card, readable, rule_note, show_cards, still_bars
 from my_pot import PART_WORDS, add_ingredients, my_pot
 from phe import exchange_grams, whole_grams
-from texts import choose, is_russian, t
+from texts import FOODS_RU, choose, is_russian, t
 
 
 def ask_settings():
     """Optional inputs under the answer."""
     st.markdown(t("**Make it yours**"))
     left, right = st.columns(2)
-    flour = left.number_input(t("Protein in your flour, g/100 g"), 0.0, 20.0, None, 0.1, key="flour",
+    flour = left.number_input(t("Protein in your flour, g/100 g"), 0.0, 20.0, None, 0.1, "%g", key="flour",
                               placeholder=t("ordinary flour"))
-    pot = right.number_input(t("Cooked weight, g, no pot, no bones"), 100.0, 50000.0, None, 50.0, key="pot",
+    pot = right.number_input(t("Cooked weight, g, no pot, no bones"), 100.0, 50000.0, None, 50.0, "%g", key="pot",
                              placeholder=t("our estimate"))
-    portion = left.number_input(t("Portion, g"), 1.0, 2000.0, 100.0, 10.0, key="portion")
-    limit = right.number_input(t("Daily Phe limit, mg"), 1.0, 5000.0, None, 10.0, key="limit",
+    portion = left.number_input(t("Portion, g"), 1.0, 2000.0, 100.0, 10.0, "%g", key="portion")
+    limit = right.number_input(t("Daily Phe limit, mg"), 1.0, 5000.0, None, 10.0, "%g", key="limit",
                                placeholder=t("from your dietitian"))
     st.caption(t("50 mg is a counting unit, not a recommended amount. Your dietitian sets the limit."))
     return flour, pot, portion, limit
@@ -44,7 +47,7 @@ def ask_recipe(recipes, ingredients, dish_names):
     others = sorted(set(ingredients["ingredient"]) - set(recipe["ingredient"]), key=readable)
     extra = choose(st.multiselect, t("Add an ingredient that is missing here"), others, "extra " + chosen, [],
                    format_func=readable, placeholder=t("Choose options"))
-    grams = {name: st.number_input(t("{food}, g").format(food=readable(name)), 0.0, 5000.0, 100.0, 10.0, key=f"grams {name}")
+    grams = {name: st.number_input(t("{food}, g").format(food=readable(name)), 0.0, 5000.0, 100.0, 10.0, "%g", key=f"grams {name}")
              for name in extra}
     return add_ingredients(recipe, grams, recipes)
 
@@ -69,6 +72,13 @@ def show_result(totals, portion, limit, without_meat):
     st.caption(t("Not medical advice. A number here does not make a dish allowed — ask your dietitian."))
 
 
+def show_my_card(lines, totals, settings, without_meat):
+    """The same result as a page in Russian that the family can take to the dietitian."""
+    foods = [(FOODS_RU.get(line.ingredient, line.ingredient), line.grams) for line in lines.itertuples() if line.grams > 0]
+    card = my_card_html(foods, totals, settings, without_meat, datetime.date.today().isoformat())
+    st.download_button(t("Save this recipe for your dietitian"), card, "dastorkon_my_recipe.html", "text/html", type="primary")
+
+
 def show_my_recipe(recipes, ingredients, factors, dish_names):
     """The whole tab."""
     left, right = st.columns([5, 6], gap="large")
@@ -79,6 +89,7 @@ def show_my_recipe(recipes, ingredients, factors, dish_names):
         st.caption(t("Without meat is not without phenylalanine: rice, flour and vegetables still count."))
         answer = st.container()  # место для ответа: он стоит выше полей, от которых зависит
         flour, pot, portion, limit = ask_settings()
+        save = st.container()  # кнопка стоит после полей, а считается в самом конце
     if recipe["grams"].sum() == 0:
         answer.info(t("Enter at least one ingredient."))
         return
@@ -91,6 +102,8 @@ def show_my_recipe(recipes, ingredients, factors, dish_names):
         return
     with answer:
         show_result(totals, portion, limit, without_meat)
+    with save:
+        show_my_card(lines, totals, (flour, pot, portion, limit), without_meat)
     pot = lines.groupby(lines["ingredient"].map(readable))["phe_mg"].sum().sort_values(ascending=False).reset_index()
     st.markdown(t("**Where the phenylalanine comes from**"))
     still_bars(pot, "ingredient", "phe_mg", t("mg Phe in the whole pot"))

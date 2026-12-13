@@ -26,8 +26,8 @@ def show_check_number(factors):
         st.subheader(t("Can you trust a number from the internet?"))
         st.markdown(t("Protein is made of amino acids, and phenylalanine (Phe) is one of them. So the two figures must fit "
                       "each other. Type both from the same page."))
-        phe = st.number_input(t("Phe, mg per 100 g"), 0.0, 5000.0, 4.0, 1.0, key="phe")
-        protein = st.number_input(t("Protein, g per 100 g"), 0.0, 100.0, 9.0, 0.1, key="protein")
+        phe = st.number_input(t("Phe, mg per 100 g"), 0.0, 5000.0, 4.0, 1.0, "%g", key="phe")
+        protein = st.number_input(t("Protein, g per 100 g"), 0.0, 100.0, 9.0, 0.1, "%g", key="protein")
         st.caption(t("4 and 9 come from a real [baursak page]({link}). We opened 8 calculator pages with Central Asian "
                      "dishes, and 3 of them fail this check.").format(link=EXAMPLE_PAGE))
     with right:

@@ -1,7 +1,7 @@
 """Checks A-F and the sources of uncertainty. Writes output/evaluation_*.csv."""
 import pandas as pd
 
-from phe import load_data, recipe_lines, recipe_total
+from phe import CLINIC_RULE, load_data, recipe_lines, recipe_total
 
 
 def median_error(table):
@@ -100,7 +100,9 @@ def ratio_note(table, lab):
     ours = table["phe_mg_100g"] / table["protein_g_100g"]
     return (f". Protein is inside, but the lab sample has {lab['phe_mg_100g'] / protein:.1f} mg Phe per g of "
             f"protein, our variants {ours.min():.0f}-{ours.max():.0f}: a limit of the food tables, and our range "
-            f"does not cover it")
+            f"does not cover it. The clinic rule, protein x {CLINIC_RULE}, gives "
+            f"{table['protein_g_100g'].min() * CLINIC_RULE:.0f}-{table['protein_g_100g'].max() * CLINIC_RULE:.0f} mg and covers it; "
+            f"after this check we show that rule next to every dish")
 
 
 def dish_medians(recipes, ingredients, factors, level, kitchen_level):

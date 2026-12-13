@@ -1,7 +1,7 @@
 """Kitchen card: a one-page sheet in Russian that a family can print or keep on the phone."""
 import pandas as pd
 
-from phe import whole_grams
+from phe import rule_grams, whole_grams
 
 REPO = "https://github.com/KulakovVladislav/dastorkon"
 
@@ -22,6 +22,8 @@ def card_html(dish, date):
         f"<h2>{dish['ru']} ({dish['ky']})</h2>",
         f"<p>1 обмен (50 мг фенилаланина) ≈ <b>{whole_grams(dish['exchange_g_cautious'])} г</b> семейного блюда.</p>",
         "<p>Это осторожный край расчёта. Порции задаёт диетолог.</p>",
+        f"<p>Второй способ: 1 г белка считают как 50 мг фенилаланина. Так 1 обмен ≈ "
+        f"<b>{whole_grams(rule_grams(dish['protein_high']))} г</b>. Если числа разные, покажите диетологу оба.</p>",
         "<p>«Осторожный» — это верх наших рецептов, а не гарантия: в единственной лабораторной проверке "
         "(сырые манты) фенилаланина оказалось больше нашего верхнего значения.</p>",
         f"<p>{child_line(dish)}</p>",

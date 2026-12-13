@@ -7,9 +7,10 @@ import streamlit as st
 
 from kitchen_card import card_html
 from look import answer_card, readable, source_line
-from phe import whole_grams
+from phe import CLINIC_RULE, rule_grams, whole_grams
 from share_chart import show_shares
 
+RULE_PAGE = "https://pmc.ncbi.nlm.nih.gov/articles/PMC7329487/"  # 1 г белка считают за 50 мг Phe
 USDA_PAGE = "https://fdc.nal.usda.gov/fdc-app.html#/food-details/{}/nutrients"
 
 
@@ -23,7 +24,8 @@ def show_answers(dish, removed_food):
     left, right = st.columns(2)
     notes = [f"cautious end of our range: {whole_grams(dish['exchange_g_cautious'])}–{whole_grams(dish['exchange_g_max'])} g",
              f"{dish['phe_low']:.0f}–{dish['phe_high']:.0f} mg Phe per 100 g · calculated, not measured",
-             "1 recipe" if dish["n_recipes"] == 1 else f"{dish['n_recipes']} recipes"]
+             "1 recipe" if dish["n_recipes"] == 1 else f"{dish['n_recipes']} recipes",
+             f"by the <a href='{RULE_PAGE}'>protein × 50 rule</a>: ≈ <b>{whole_grams(rule_grams(dish['protein_high']))} g</b>"]
     if dish["n_recipes"] == 1:
         notes.append("one recipe only — the range does not cover other recipes")
     if dish["share_estimated"] > 0:
@@ -39,17 +41,18 @@ def show_answers(dish, removed_food):
                         [f"range: {whole_grams(dish['child_exchange_g_cautious'])}–"
                          f"{whole_grams(dish['child_exchange_g_max'])} g "
                          "per 1 exchange",
-                         "a separate pot — not a portion picked out of the shared one"])
+                         "a separate pot — not a portion picked out of the shared one"], "child")
 
 
 def show_caveat():
     """Right next to the answer: "cautious" is not a guarantee. Numbers come from the check files."""
-    ours = pd.read_csv("output/evaluation_manti.csv")["phe_mg_100g"].max()
+    check = pd.read_csv("output/evaluation_manti.csv")
+    ours = check["phe_mg_100g"].max()
+    rule = check["protein_g_100g"].max() * CLINIC_RULE
     lab = pd.read_csv("data/measured.csv").set_index("item").loc["manti_kayseri_raw", "phe_mg_100g"]
-    side = "above" if lab > ours else "not above"
-    st.markdown(f"**“Cautious” means the upper end of our recipes, not a guarantee.** In our only laboratory "
-                f"check of a whole dish (raw Kayseri manti) the measured Phe was {side} our upper value "
-                f"({lab:.0f} vs {ours:.0f} mg per 100 g).")
+    st.markdown(f"**“Cautious” means the upper end of our recipes, not a guarantee.** In our only laboratory check "
+                f"of a whole dish (raw Kayseri manti) the measured Phe was {lab:.0f} mg per 100 g; our upper value "
+                f"was {ours:.0f}, the protein × 50 rule gave {rule:.0f}. So we show both: take them to your dietitian.")
 
 
 def show_lines(lines):

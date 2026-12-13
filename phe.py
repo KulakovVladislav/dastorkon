@@ -9,6 +9,7 @@ from checks import check_data, read_text_csv
 LEVELS = ["low", "mid", "high"]
 # «низ» Phe в 100 г получается при БОЛЬШОМ выходе (больше воды), поэтому выход берём наоборот
 YIELD_LEVEL = {"low": "high", "mid": "mid", "high": "low"}
+CLINIC_RULE = 50  # мг Phe на 1 г белка: PKU dietary handbook, PMC7329487
 NUMBER_COLUMNS = ["phe_low", "phe_mid", "phe_high", "protein_low", "protein_mid", "protein_high"]
 
 
@@ -60,6 +61,11 @@ def exchange_grams(phe_per_100g):
     if phe_per_100g == 0:
         return None
     return 50 / phe_per_100g * 100
+
+
+def rule_grams(protein_per_100g):
+    """Grams per exchange by the rule of clinics: 1 g of protein counts as 50 mg of Phe."""
+    return exchange_grams(protein_per_100g * CLINIC_RULE)
 
 
 def whole_grams(grams):

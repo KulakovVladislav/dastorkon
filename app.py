@@ -37,7 +37,8 @@ def show_sidebar():
 
 def show_cuisine(dishes, lines, latam):
     """The Cuisine switch above the Dishes tab."""
-    cuisine = st.radio("Cuisine", ["Central Asia", "Latin America"], horizontal=True)
+    cuisine = st.radio("Cuisine", ["Central Asia", "Latin America"], horizontal=True,
+                       label_visibility="collapsed")
     if cuisine == "Central Asia":
         show_dishes(dishes, lines, "dastorkon_phe_table.csv", True)
     else:

@@ -7,7 +7,8 @@ CSS = """
 @media (max-width: 600px) { [data-testid="stTable"] table { font-size: 0.68rem; }
   [data-testid="stTable"] th, [data-testid="stTable"] td { padding: 0.2rem 0.25rem; } }
 .big-number { font-size: 2.8rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.muted { color: #5E5A52; font-size: 0.85rem; }
+.muted { color: #5E5A52; font-size: 0.85rem; padding-bottom: 1rem; }
+.child { color: #4F6B2E; }
 </style>
 """
 
@@ -30,13 +31,12 @@ def add_style():
     st.markdown(CSS, unsafe_allow_html=True)
 
 
-def answer_card(heading, value, notes):
+def answer_card(heading, value, notes, colour_class=""):
     """A bordered card: heading, one big answer, small notes under it."""
     with st.container(border=True, height="stretch"):
         st.markdown(f"**{heading}**")
-        st.markdown(f"<div class='big-number'>{value}</div>", unsafe_allow_html=True)
-        for note in notes:
-            st.markdown(f"<div class='muted'>{note}</div>", unsafe_allow_html=True)
+        st.markdown(f"<div class='big-number {colour_class}'>{value}</div>", unsafe_allow_html=True)
+        st.markdown(f"<div class='muted'>{'<br>'.join(notes)}</div>", unsafe_allow_html=True)
 
 
 def source_line(n_recipes):

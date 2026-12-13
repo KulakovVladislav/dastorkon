@@ -8,7 +8,7 @@ Seven recipes needed a correction:
 | Recipe | Was | Now | Effect on Phe per 100 g |
 |---|---|---|---|
 | Ashlyan-fu A1 | starch noodles **and** home-made starch jelly | noodles only: on the page the jelly replaces them | up (the old value was too low) |
-| Mastava Ma2 | 1,800 g of water, assumed | 1,000 g, stated in step 4 of the page | up (the old value was too low) |
+| Mastava Ma2 | 1,800 g of water, assumed | 1,000 g, about 1 l is stated in the method text | up (the old value was too low) |
 | Samsa S1 | no topping | sesame 18 g, one yolk 17 g | up slightly |
 | Kuurdak K1 | 1 kg of lamb without bone | the same 1 kg as ribs, on the bone | down |
 | Beshbarmak B3 | one onion | two onions and 9 g of garlic | down slightly |

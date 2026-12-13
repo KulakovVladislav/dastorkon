@@ -13,3 +13,6 @@ Research and planning notes written before kickoff, in Russian. No code. Kept fo
 - `названия_KY.md` — Kyrgyz dish names (draft, not checked by a language expert)
 - `ТЗ.md` — specification written before kickoff
 - `ПРОМПТЫ_ДНЯ.md` — step-by-step requests to Claude Code prepared before kickoff
+
+Marks such as [проверить] ("to check") and [X], and plans that changed later, are left as they were before kickoff.
+The final numbers are in `README.md`, `docs/` and `output/`.

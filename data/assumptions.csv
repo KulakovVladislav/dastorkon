@@ -1,5 +1,5 @@
 id,assumption
-N1,"Millilitres to grams: water 1.0 g/ml, milk 1.03, oil 0.92, soy sauce 1.08; a glass is 200 ml."
+N1,"Millilitres to grams: water 1.0 g/ml, milk 1.03, oil 0.92, soy sauce 1.08; a glass is 200 ml, a US cup 237 ml."
 N2,"Spoons: sugar 1 tbsp = 12.6 g, dry yeast 1 tsp = 4 g, tomato paste 1 tbsp = 16 g, sesame 1 tsp = 3 g."
 N3,"Salt, cumin, ground pepper, barberry and other spices added to taste are not entered."
 N4,A span such as 3-4 pieces or 450-500 g is entered as its middle.
@@ -10,6 +10,6 @@ N7,Meat without a named animal is beef; 'beef or lamb' is the first one named.
 N8,Frying oil for boorsok is not counted.
 N9,"Meat broth is not water: USDA beef stock, Phe estimated from its protein."
 N10,Cooked weight comes from one factor per group of ingredients (factors.csv).
-N11,A soup whose source gives no water gets water as in a similar recipe.
+N11,"A soup or dough whose source gives no amount of water gets water as in a similar recipe (shorpo Sh2 and Sh3, chuchvara Chu1; dough of beshbarmak B-kg: 200 g, as in B1 and B4)."
 N12,Lagman sauce is treated like a soup; glass noodles (funchoza) like dry pasta.
 N13,"In plov and kuurdak, where onion, carrot and potato are fried or stewed openly, they lose weight (Bognar 2002; factors.csv). Fillings and soups are left unchanged."

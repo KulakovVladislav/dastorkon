@@ -15,7 +15,20 @@ Seven recipes needed a correction:
 | Lagman L4 | no tomato paste, no garlic | 16 g and 15 g | almost none |
 | Shorpo Sh1 | no garlic | 9 g | almost none |
 
-Ashlyan-fu changed most: one exchange went from 32 g to 20 g. After the corrections check E (protein against the
+Ashlyan-fu changed most: one exchange went from 32 g to 20 g (21 g after the second pass below). After the corrections check E (protein against the
 Kyrgyz table) became slightly worse: 3 of 6 dishes inside our range instead of 4. We kept the corrections.
+
+## Second pass, the same morning
+
+A second Claude session, which did not see how the first one worked, recalculated all 11 dishes with its own script from the
+raw USDA archive (largest difference 0.04 mg per 100 g, rounding) and read the 36 pages again. Three more corrections:
+
+| Recipe | Was | Now | Effect on Phe per 100 g |
+|---|---|---|---|
+| Beshbarmak B-kg | dough of 500 g flour and one egg, no water | 200 g of water, as in B1 and B4: the page says water is added but gives no amount | down: the upper value of the dish is 1,011 mg, it was 1,160 |
+| Ashlyan-fu A1 | "4 cups" as 800 g, two tomatoes of medium size | 946 g (a US site, US cups), two large tomatoes as the page says | down: one exchange 21 g, it was 20 |
+| Mastava Ma1 | no garlic | 12 g (4 cloves) | almost none |
+
+The result of every check stayed the same.
 
 Not entered, as before: salt, spices, herbs "to taste", water whose amount the page does not give (see `data/assumptions.csv`).

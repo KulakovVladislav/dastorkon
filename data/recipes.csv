@@ -192,6 +192,7 @@ beshbarmak,B6,https://lady.mail.ru/recipe/26900-besparmak-po-kazahski/,egg,176,,
 beshbarmak,B-kg,https://economist.kg/exclusive/2025/03/20/bieshbarmak-plov-boorsoki-vo-skolko-oboidutsia-kyrghyzstantsam-ghlavnyie-bliuda-na-nooruz.md,beef,1500,,meat,6,meat_species_assumed;range_midpoint;yield_estimated
 beshbarmak,B-kg,https://economist.kg/exclusive/2025/03/20/bieshbarmak-plov-boorsoki-vo-skolko-oboidutsia-kyrghyzstantsam-ghlavnyie-bliuda-na-nooruz.md,wheat_flour,500,,other,6,
 beshbarmak,B-kg,https://economist.kg/exclusive/2025/03/20/bieshbarmak-plov-boorsoki-vo-skolko-oboidutsia-kyrghyzstantsam-ghlavnyie-bliuda-na-nooruz.md,egg,44,,other,6,unit_converted
+beshbarmak,B-kg,https://economist.kg/exclusive/2025/03/20/bieshbarmak-plov-boorsoki-vo-skolko-oboidutsia-kyrghyzstantsam-ghlavnyie-bliuda-na-nooruz.md,water,200,,other,6,water_assumed
 shorpo,Sh1,https://lifehacker.ru/recipe/shurpa-iz-baraniny/,lamb,1500,bone,soup,6,bone_assumed;yield_estimated
 shorpo,Sh1,https://lifehacker.ru/recipe/shurpa-iz-baraniny/,water,3250,,soup,6,range_midpoint;unit_converted;yield_estimated
 shorpo,Sh1,https://lifehacker.ru/recipe/shurpa-iz-baraniny/,potato,1172,,soup,6,range_midpoint;unit_converted;yield_estimated
@@ -218,9 +219,9 @@ ashlyan_fu,A1-fresh,https://petersfoodadventures.com/ashlyamfu/,mung_starch_nood
 ashlyan_fu,A1-fresh,https://petersfoodadventures.com/ashlyamfu/,beef,500,,meat,,yield_estimated
 ashlyan_fu,A1-fresh,https://petersfoodadventures.com/ashlyamfu/,carrot,122,,other,,unit_converted
 ashlyan_fu,A1-fresh,https://petersfoodadventures.com/ashlyamfu/,bell_pepper_red,119,,other,,unit_converted
-ashlyan_fu,A1-fresh,https://petersfoodadventures.com/ashlyamfu/,tomato,246,,other,,unit_converted
+ashlyan_fu,A1-fresh,https://petersfoodadventures.com/ashlyamfu/,tomato,364,,other,,unit_converted
 ashlyan_fu,A1-fresh,https://petersfoodadventures.com/ashlyamfu/,garlic,9,,other,,unit_converted
-ashlyan_fu,A1-fresh,https://petersfoodadventures.com/ashlyamfu/,water,800,,other,,unit_converted
+ashlyan_fu,A1-fresh,https://petersfoodadventures.com/ashlyamfu/,water,946,,other,,unit_converted
 ashlyan_fu,A1-fresh,https://petersfoodadventures.com/ashlyamfu/,vinegar,60,,other,,unit_converted
 ashlyan_fu,A1-fresh,https://petersfoodadventures.com/ashlyamfu/,soy_sauce,32,,other,,unit_converted
 ashlyan_fu,A1-fresh,https://petersfoodadventures.com/ashlyamfu/,egg,88,,other,,unit_converted
@@ -231,9 +232,9 @@ ashlyan_fu,A1-dry,https://petersfoodadventures.com/ashlyamfu/,mung_starch_noodle
 ashlyan_fu,A1-dry,https://petersfoodadventures.com/ashlyamfu/,beef,500,,meat,,yield_estimated
 ashlyan_fu,A1-dry,https://petersfoodadventures.com/ashlyamfu/,carrot,122,,other,,unit_converted
 ashlyan_fu,A1-dry,https://petersfoodadventures.com/ashlyamfu/,bell_pepper_red,119,,other,,unit_converted
-ashlyan_fu,A1-dry,https://petersfoodadventures.com/ashlyamfu/,tomato,246,,other,,unit_converted
+ashlyan_fu,A1-dry,https://petersfoodadventures.com/ashlyamfu/,tomato,364,,other,,unit_converted
 ashlyan_fu,A1-dry,https://petersfoodadventures.com/ashlyamfu/,garlic,9,,other,,unit_converted
-ashlyan_fu,A1-dry,https://petersfoodadventures.com/ashlyamfu/,water,800,,other,,unit_converted
+ashlyan_fu,A1-dry,https://petersfoodadventures.com/ashlyamfu/,water,946,,other,,unit_converted
 ashlyan_fu,A1-dry,https://petersfoodadventures.com/ashlyamfu/,vinegar,60,,other,,unit_converted
 ashlyan_fu,A1-dry,https://petersfoodadventures.com/ashlyamfu/,soy_sauce,32,,other,,unit_converted
 ashlyan_fu,A1-dry,https://petersfoodadventures.com/ashlyamfu/,egg,88,,other,,unit_converted
@@ -269,6 +270,7 @@ mastava,Ma1,https://www.nur.kz/food/recipes/1932197-mastava-po-uzbekski-poshagov
 mastava,Ma1,https://www.nur.kz/food/recipes/1932197-mastava-po-uzbekski-poshagovyj-recept-s-foto/,carrot,300,,soup,20,yield_estimated
 mastava,Ma1,https://www.nur.kz/food/recipes/1932197-mastava-po-uzbekski-poshagovyj-recept-s-foto/,onion,250,,soup,20,yield_estimated
 mastava,Ma1,https://www.nur.kz/food/recipes/1932197-mastava-po-uzbekski-poshagovyj-recept-s-foto/,tomato,300,,soup,20,yield_estimated
+mastava,Ma1,https://www.nur.kz/food/recipes/1932197-mastava-po-uzbekski-poshagovyj-recept-s-foto/,garlic,12,,soup,20,unit_converted;yield_estimated
 mastava,Ma1,https://www.nur.kz/food/recipes/1932197-mastava-po-uzbekski-poshagovyj-recept-s-foto/,bell_pepper_red,300,,soup,20,yield_estimated
 mastava,Ma1,https://www.nur.kz/food/recipes/1932197-mastava-po-uzbekski-poshagovyj-recept-s-foto/,yogurt_whole,200,,soup,20,yield_estimated
 mastava,Ma1,https://www.nur.kz/food/recipes/1932197-mastava-po-uzbekski-poshagovyj-recept-s-foto/,water,3000,,soup,20,unit_converted;yield_estimated

@@ -93,7 +93,8 @@ Tested on Python 3.12. `python tests.py` runs the tests, `python phe.py` and `py
 | Published values: Kim & Boutin 2015 (Phe per protein), Pimentel 2014 (rice), Saukenova 2022 (kymyz) | the estimate rule; checks C and D | facts cited with a link; no text copied |
 | health-diet.ru pages, app listings | cited as findings, not used as data; short screenshots in the video for comment | no licence granted |
 | Python · pandas · Streamlit · Altair · requests (USDA download only) | code, app, charts | PSF-2.0 · BSD-3-Clause · Apache-2.0 · BSD-3-Clause · Apache-2.0; versions pinned in `requirements.txt` |
-| Inter font | app | SIL OFL 1.1 |
+| [Photo of plov](https://commons.wikimedia.org/wiki/File:%D0%9F%D0%BB%D0%BE%D0%B2_%D0%BD%D0%B0_%D1%80%D1%8B%D0%BD%D0%BA%D0%B5_%D0%9A%D1%83%D0%B9%D0%BB%D1%8E%D0%BA_%D0%B2_%D0%A2%D0%B0%D1%88%D0%BA%D0%B5%D0%BD%D1%82%D0%B5,_2026-05-03.jpg) (Bestalex, Wikimedia Commons) | demo video and its cover | CC0 1.0 |
+| Inter font | app, demo video | SIL OFL 1.1 |
 | Streamlit Community Cloud | hosting the app | [terms of use](https://streamlit.io/terms-of-use) |
 | ffmpeg · Pillow | cutting the demo video, title cards (not part of the app) | GPL-3.0-or-later (our build) · MIT-CMU |
 | Claude Code (Anthropic) | AI assistant, see below | Anthropic terms |

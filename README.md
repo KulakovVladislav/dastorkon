@@ -65,7 +65,7 @@ How it works: `recipes.csv` (grams) × USDA SR Legacy (Phe per 100 g) ÷ cooked 
 - "Without meat" still contains Phe: rice, flour and vegetables count. It means a separate pot, not a portion picked out of the shared one.
 - Of 49 ingredients, 11 have a lab-analysed Phe value in USDA. Some kitchen factors are our own assumptions; the app lists every one.
 - The figure is the average of the whole pot; a bowl with more meat holds more.
-- The interface is in English. Kyrgyz dish names have not been checked by a language expert.
+- The interface is in English and Russian; the detailed check tables and USDA names stay in English. Kyrgyz, Kazakh and Uzbek are not done yet. Kyrgyz dish names have not been checked by a language expert.
 - Recipes were transcribed and re-checked against their pages by an AI assistant; a person has not repeated the whole check.
 
 **Next:** ask a metabolic dietitian at the national centre in Bishkek to review ten dishes; have the five widest ranges measured in a lab (about €1,800, [Measurlabs](https://measurlabs.com/products/total-amino-acid-profile-food-feed-supplement/)). [More limits](docs/details.md#5-honesty--what-it-cant-do-yet).

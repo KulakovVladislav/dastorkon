@@ -3,6 +3,7 @@ import altair as alt
 import streamlit as st
 
 from phe import rule_grams, whole_grams
+from texts import FOODS_RU, is_russian, t
 
 RULE_PAGE = "https://pmc.ncbi.nlm.nih.gov/articles/PMC7329487/"  # 1 г белка считают за 50 мг Phe
 
@@ -26,6 +27,8 @@ STATES = ["dry", "cooked", "ground", "red", "green", "whole", "lowfat", "lean"]
 
 def readable(ingredient):
     """Show an ingredient id from data/ as words."""
+    if is_russian() and ingredient in FOODS_RU:
+        return FOODS_RU[ingredient]
     words = ingredient.split("_")
     states = []
     while len(words) > 1 and words[-1] in STATES:
@@ -49,13 +52,13 @@ def answer_card(heading, value, notes, colour_class=""):
 def rule_note(protein_per_100g):
     """The second number: grams per exchange if 1 g of protein is counted as 50 mg of Phe."""
     grams = whole_grams(rule_grams(protein_per_100g))
-    return f"by the <a href='{RULE_PAGE}'>protein × 50 rule</a>: ≈ <b>{grams} g</b>"
+    return t("by the <a href='{link}'>protein × 50 rule</a>: ≈ <b>{n} g</b>").format(link=RULE_PAGE, n=grams)
 
 
 def source_line(n_recipes):
     """Say where the numbers come from."""
-    st.caption(f"Source: [USDA FoodData Central SR Legacy](https://fdc.nal.usda.gov/) (CC0, April 2018 release) · "
-               f"{n_recipes} public recipes, linked line by line below · all values calculated, not measured.")
+    st.caption(t("Source: [USDA FoodData Central SR Legacy](https://fdc.nal.usda.gov/) (CC0, April 2018 release) · "
+                 "{n} public recipes, linked line by line below · all values calculated, not measured.").format(n=n_recipes))
 
 
 def still_bars(table, name, value, title, colour=None):

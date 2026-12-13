@@ -1,9 +1,13 @@
 """Tests for the data checks and the calculation: python tests.py"""
+import logging
+import re
+
 from check_number import judge_number
 from checks import DataError, check_data, read_text_csv
 from look import readable
 from my_pot import add_ingredients, my_pot
 from share_chart import phe_shares
+from texts import FOODS_RU, RU
 from phe import (child_version, dish_table, exchange_grams, line_table, load_data, recipe_lines, recipe_total,
                  rule_grams, whole_grams)
 
@@ -172,6 +176,14 @@ def test_readable_names():
     assert readable("beef_ground_lean") == "beef, ground, lean"
 
 
+def test_russian_is_complete():
+    """Every ingredient has a Russian name; every translation keeps the {places} for numbers."""
+    for name in read_text_csv("data/ingredients.csv")["ingredient"]:
+        assert name in FOODS_RU, name
+    for english, russian in RU.items():
+        assert sorted(re.findall(r"{\w+", english)) == sorted(re.findall(r"{\w+", russian)), english
+
+
 def test_phe_shares_add_to_100():
     """The bars on the Dishes tab add up to 100 % for every dish."""
     recipes, ingredients, factors, _ = load_data()
@@ -189,6 +201,7 @@ def test_second_cuisine_uses_the_same_calculation():
 
 
 if __name__ == "__main__":
+    logging.disable(logging.WARNING)  # без сайта Streamlit предупреждает, что нет выбранного языка
     tests = [value for name, value in list(globals().items()) if name.startswith("test_")]
     for test in tests:
         test()

@@ -4,6 +4,7 @@ import pandas as pd
 import streamlit as st
 
 from look import readable
+from texts import t
 
 MEAT = ["lamb", "lamb_ground", "lamb_heart", "lamb_liver", "lamb_kidney", "beef", "beef_ground",
         "salted_beef", "horse", "chicken_cooked"]
@@ -44,20 +45,20 @@ def phe_shares(lines):
 def show_shares(lines, dish_name):
     """One sentence from the data and the bars under it."""
     percents = phe_shares(lines)
-    st.markdown("**Where the phenylalanine comes from**")
-    st.write(f"In {dish_name.lower()}, {percents.iloc[0]}% of the phenylalanine comes from "
-             f"{readable(percents.index[0])}.")
+    st.markdown(t("**Where the phenylalanine comes from**"))
+    st.write(t("In {dish}, {percent}% of the phenylalanine comes from {food}.").format(
+        dish=dish_name.lower(), percent=percents.iloc[0], food=readable(percents.index[0])))
     table = pd.DataFrame({
         "ingredient": [readable(name) for name in percents.index],
         "percent": percents.values,
         "label": [f"{value}%" for value in percents.values],
-        "group": ["all the rest" if name == "other" else food_group(name) for name in percents.index]})
+        "group": [t("all the rest" if name == "other" else food_group(name)) for name in percents.index]})
     base = alt.Chart(table).encode(
         y=alt.Y("ingredient:N", sort=None, title=None),
         x=alt.X("percent:Q", axis=None, scale=alt.Scale(domain=[0, 112])))
     colour = alt.Color("group:N", title=None, legend=alt.Legend(orient="bottom", columns=2),
-                       scale=alt.Scale(domain=list(COLOURS), range=list(COLOURS.values())))
+                       scale=alt.Scale(domain=[t(name) for name in COLOURS], range=list(COLOURS.values())))
     bars = base.mark_bar().encode(color=colour)
     labels = base.mark_text(align="left", dx=4).encode(text="label:N")
     st.altair_chart(bars + labels)
-    st.caption("Share in each recipe, averaged over the recipes of this dish.")
+    st.caption(t("Share in each recipe, averaged over the recipes of this dish."))

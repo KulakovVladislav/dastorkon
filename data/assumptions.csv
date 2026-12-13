@@ -1,15 +1,15 @@
-id,assumption
-N1,"Millilitres to grams: water 1.0 g/ml, milk 1.03, oil 0.92, soy sauce 1.08; a glass is 200 ml, a US cup 237 ml."
-N2,"Spoons: sugar 1 tbsp = 12.6 g, dry yeast 1 tsp = 4 g, tomato paste 1 tbsp = 16 g, sesame 1 tsp = 3 g."
-N3,"Salt, cumin, ground pepper, barberry and other spices added to taste are not entered."
-N4,A span such as 3-4 pieces or 450-500 g is entered as its middle.
-N4b,Meat on the bone and soup sets: only the edible share counts (factors.csv).
-N5,Lagman noodles not stated as fresh or dry: both versions are calculated.
-N6,"Water for rice, or for broth served separately, is not entered."
-N7,Meat without a named animal is beef; 'beef or lamb' is the first one named.
-N8,Frying oil for boorsok is not counted.
-N9,"Meat broth is not water: USDA beef stock, Phe estimated from its protein."
-N10,Cooked weight comes from one factor per group of ingredients (factors.csv).
-N11,"A soup or dough whose source gives no amount of water gets water as in a similar recipe (shorpo Sh2 and Sh3, chuchvara Chu1; dough of beshbarmak B-kg: 200 g, as in B1 and B4)."
-N12,Lagman sauce is treated like a soup; glass noodles (funchoza) like dry pasta.
-N13,"In plov and kuurdak, where onion, carrot and potato are fried or stewed openly, they lose weight (Bognar 2002; factors.csv). Fillings and soups are left unchanged."
+id,assumption,assumption_ru
+N1,"Millilitres to grams: water 1.0 g/ml, milk 1.03, oil 0.92, soy sauce 1.08; a glass is 200 ml, a US cup 237 ml.","Миллилитры в граммы: вода 1,0 г/мл, молоко 1,03, масло 0,92, соевый соус 1,08; стакан 200 мл, американская чашка 237 мл."
+N2,"Spoons: sugar 1 tbsp = 12.6 g, dry yeast 1 tsp = 4 g, tomato paste 1 tbsp = 16 g, sesame 1 tsp = 3 g.","Ложки: сахар 1 ст. л. = 12,6 г, сухие дрожжи 1 ч. л. = 4 г, томатная паста 1 ст. л. = 16 г, кунжут 1 ч. л. = 3 г."
+N3,"Salt, cumin, ground pepper, barberry and other spices added to taste are not entered.","Соль, зира, молотый перец, барбарис и другие специи по вкусу не вносятся."
+N4,A span such as 3-4 pieces or 450-500 g is entered as its middle.,Промежуток вроде «3–4 штуки» или «450–500 г» вносится серединой.
+N4b,Meat on the bone and soup sets: only the edible share counts (factors.csv).,Мясо на кости и суповые наборы: считается только съедобная часть (factors.csv).
+N5,Lagman noodles not stated as fresh or dry: both versions are calculated.,"Если не сказано, свежая лапша для лагмана или сухая, посчитаны оба варианта."
+N6,"Water for rice, or for broth served separately, is not entered.","Вода для риса и для бульона, который подают отдельно, не вносится."
+N7,Meat without a named animal is beef; 'beef or lamb' is the first one named.,"Мясо без названия животного — говядина; «говядина или баранина» — то, что названо первым."
+N8,Frying oil for boorsok is not counted.,Масло для жарки боорсоков не считается.
+N9,"Meat broth is not water: USDA beef stock, Phe estimated from its protein.","Мясной бульон — не вода: взят говяжий бульон USDA, ФА оценён по белку."
+N10,Cooked weight comes from one factor per group of ingredients (factors.csv).,Вес готового блюда считается по одному коэффициенту на группу продуктов (factors.csv).
+N11,"A soup or dough whose source gives no amount of water gets water as in a similar recipe (shorpo Sh2 and Sh3, chuchvara Chu1; dough of beshbarmak B-kg: 200 g, as in B1 and B4).","Если в источнике не указано количество воды для супа или теста, она взята как в похожем рецепте (шорпо Sh2 и Sh3, чучвара Chu1; тесто бешбармака B-kg: 200 г, как в B1 и B4)."
+N12,Lagman sauce is treated like a soup; glass noodles (funchoza) like dry pasta.,"Подлива лагмана считается как суп, фунчоза — как сухая лапша."
+N13,"In plov and kuurdak, where onion, carrot and potato are fried or stewed openly, they lose weight (Bognar 2002; factors.csv). Fillings and soups are left unchanged.","В плове и куурдаке лук, морковь и картофель жарятся или тушатся открыто и теряют вес (Bognar 2002; factors.csv). В начинках и супах вес не меняется."

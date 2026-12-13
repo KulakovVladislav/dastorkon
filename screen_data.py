@@ -2,6 +2,8 @@
 import pandas as pd
 import streamlit as st
 
+from texts import is_russian, t
+
 REPO = "https://github.com/KulakovVladislav/dastorkon"
 
 
@@ -20,30 +22,30 @@ def show_downloads():
     for name, label in [("dastorkon_phe_table.csv", "Dish table (CSV)"),
                         ("dastorkon_lines.csv", "Every recipe line (CSV)")]:
         with open("output/" + name, "rb") as f:
-            st.download_button(label, f.read(), name, "text/csv")
+            st.download_button(t(label), f.read(), name, "text/csv")
 
 
 def show_data(lines, ingredients, factors):
     """The whole tab."""
-    st.write("Units: mg of phenylalanine (Phe) per 100 g of the cooked dish; 1 exchange = 50 mg. "
-             "Food values: USDA FoodData Central SR Legacy, April 2018 release.")
+    st.write(t("Units: mg of phenylalanine (Phe) per 100 g of the cooked dish; 1 exchange = 50 mg. "
+             "Food values: USDA FoodData Central SR Legacy, April 2018 release."))
     show_downloads()
-    st.subheader("Where the Phe values come from")
+    st.subheader(t("Where the Phe values come from"))
     for origin, share in phe_by_origin(lines, ingredients).items():
-        st.write(f"- {share:.0%} of the Phe in our recipes: {origin}")
-    st.subheader("Kitchen factors")
+        st.write(t("- {share:.0%} of the Phe in our recipes: {origin}").format(share=share, origin=t(origin)))
+    st.subheader(t("Kitchen factors"))
     st.dataframe(factors.reset_index(), hide_index=True)
-    st.subheader("Our assumptions")
+    st.subheader(t("Our assumptions"))
     for row in pd.read_csv("data/assumptions.csv").itertuples():
-        st.write(f"- **{row.id}.** {row.assumption}")
-    st.subheader("Limitations")
-    st.write("- No dish here was measured in a laboratory by us.\n"
+        st.write(f"- **{row.id}.** {row.assumption_ru if is_russian() else row.assumption}")
+    st.subheader(t("Limitations"))
+    st.write(t("- No dish here was measured in a laboratory by us.\n"
              "- Home recipes differ; the range covers only the recipes we used.\n"
              "- In the one laboratory check of a whole dish (raw manti) our range is below the measured value.\n"
              "- Kyrgyz dish names are a draft, not checked by a language expert.\n"
-             "- Not medical advice. Portions are agreed with your dietitian.")
-    st.subheader("Licences")
-    st.write("Code: MIT. Our tables: CC BY 4.0. USDA data: CC0. Kyrgyz food composition table 2022: CC BY 4.0. "
-             "Inter font: SIL Open Font License. Recipes: ingredient amounts only, each with a link to its page.")
-    st.subheader("How to cite")
+             "- Not medical advice. Portions are agreed with your dietitian."))
+    st.subheader(t("Licences"))
+    st.write(t("Code: MIT. Our tables: CC BY 4.0. USDA data: CC0. Kyrgyz food composition table 2022: CC BY 4.0. "
+             "Inter font: SIL Open Font License. Recipes: ingredient amounts only, each with a link to its page."))
+    st.subheader(t("How to cite"))
     st.code(f"IndiBros (2026). Dastorkon: phenylalanine in Central Asian home dishes. {REPO}", language=None)

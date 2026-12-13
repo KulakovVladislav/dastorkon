@@ -17,10 +17,10 @@ RU = {
     "Dishes": "Блюда", "My recipe": "Мой рецепт", "Check a number": "Проверить число",
     "Evaluation": "Проверки", "Data & method": "Данные и метод",
     "Central Asia": "Центральная Азия", "Latin America": "Латинская Америка",
-    "Method test, {n} dishes: the same formulas on other recipes. Recipes not reviewed. "
-    "Our checks cover Central Asian dishes only.":
-        "Проба метода: {n} блюда. Те же формулы на других рецептах. Рецепты никто не проверял. "
-        "Наши проверки относятся только к блюдам Центральной Азии.",
+    "Trial section, {n} dishes. The formulas are the same, but these recipes have not been reviewed, "
+    "and our checks cover Central Asian dishes only.":
+        "Пробный раздел, блюд: {n}. Формулы те же, но эти рецепты никто не проверял, "
+        "а наши проверки относятся только к блюдам Центральной Азии.",
     # look.py
     "by the <a href='{link}'>protein × 50 rule</a>: ≈ <b>{n} g</b>":
         "по правилу <a href='{link}'>«белок × 50»</a>: ≈ <b>{n} г</b>",
@@ -127,9 +127,9 @@ RU = {
         "Диапазон: [Kim & Boutin 2015](https://doi.org/10.1016/j.jfca.2015.03.001).",
     # screen_evaluation.py
     "What we could check, what each check really tests, and what came out. "
-    "No Central Asian dish has been measured in a laboratory for this project.":
+    "No Central Asian dish here has been measured in a laboratory.":
         "Что мы смогли проверить и что получилось. "
-        "Ни одно блюдо Центральной Азии для этого проекта в лаборатории не измеряли.",
+        "Ни одно из этих блюд Центральной Азии в лаборатории не измеряли.",
     "Protein: our range and the Kyrgyz table": "Белок: наш диапазон и кыргызская таблица",
     "Protein in g per 100 g. “Kyrgyz table” is their value ([source](https://ndownloader.figshare.com/files/36169554), "
     "CC BY 4.0, pages 67–68). The last column is one multiplication, protein × 50, in grams per "
@@ -173,16 +173,12 @@ RU = {
         "Код: MIT. Наши таблицы: CC BY 4.0. Данные USDA: CC0. Кыргызская таблица состава 2022: CC BY 4.0. "
         "Шрифт Inter: SIL Open Font License. Рецепты: только количества продуктов, у каждого ссылка на страницу.",
     # тарелка, карточки и шапка
-    "<b>After the headlines.</b> In 2023 <a href='{link}'>the news reported</a> that Kyrgyzstan had begun "
-    "testing newborns for PKU. A test does not tell a family what to cook.":
-        "<b>После заголовков.</b> В 2023 году <a href='{link}'>новости сообщили</a>: Кыргызстан начал проверять "
-        "новорождённых на ФКУ. Но анализ не скажет семье, что готовить.",
     "Save this recipe for your dietitian": "Сохранить рецепт для диетолога",
     "the cloth a family eats around": "скатерть, за которой ест вся семья",
-    "A child with PKU has to count phenylalanine (Phe), which is in almost all protein. Pick a home dish "
-    "and see how many grams hold 50 mg, and what changes when you cook it without meat.":
-        "Ребёнку с ФКУ нужно считать фенилаланин (ФА), он есть почти в любом белке. Выберите домашнее блюдо "
-        "и посмотрите, сколько граммов содержат 50 мг и что меняется, если готовить без мяса.",
+    "Children with PKU count phenylalanine (Phe). Pick a home dish and see how many grams hold 50 mg, "
+    "and what changes when you cook it without meat.":
+        "При ФКУ считают фенилаланин (ФА). Выберите домашнее блюдо и посмотрите, сколько граммов содержат 50 мг "
+        "и что меняется, если готовить без мяса.",
     "Not medical advice. Portions are agreed with your dietitian.":
         "Это не медицинская рекомендация. Порции согласуйте с диетологом.",
     "mg": "мг", "{n} g": "{n} г", "{n} mg": "{n} мг", "{a} of {b}": "{a} из {b}",
@@ -246,29 +242,29 @@ RU = {
     "exchange, cautious, g": "обмен, осторожно, г", "exchange, middle, g": "обмен, середина, г",
     "exchange, protein × 50, g": "обмен, белок × 50, г",
     "Share of all the Phe in our recipes.": "Доля всего ФА в наших рецептах.",
-    # четыре ответа внизу страницы
-    "Why it matters": "Почему это важно", "Who else works on it": "Кто ещё этим занимается",
-    "How it works": "Как это работает", "What it can't do yet": "Чего пока не умеет",
-    "Too much Phe in childhood costs IQ points. We estimate 1,500–4,800 children with PKU in Central Asia, if all "
-    "were diagnosed. Kazakhstan registers 227.":
-        "Избыток ФА в детстве снижает IQ. По нашей оценке, в Центральной Азии 1 500–4 800 детей с ФКУ, "
-        "если бы нашли всех. В реестре Казахстана 227.",
-    "The maths and sources": "Расчёт и источники",
-    "PKU diaries and calculators exist, some in Russian. After 125 logged searches we found no figure for plov, "
-    "lagman or manty that a dietitian can check.":
-        "Дневники и калькуляторы для ФКУ есть, в том числе на русском. Мы записали 125 поисковых запросов и не нашли "
-        "для плова, лагмана и мантов числа, которое диетолог может проверить.",
-    "Tools and search log": "Аналоги и журнал поиска",
-    "{recipes} public recipes of {dishes} dishes, multiplied line by line by open USDA data. The same formulas "
-    "also ran on three Latin American dishes.":
-        "Открытых рецептов: {recipes}, блюд: {dishes}. Каждая строка умножена на открытые данные USDA. Те же формулы "
-        "сработали и на трёх блюдах Латинской Америки.",
-    "How we checked it": "Как мы проверяли",
-    "The figures are calculated, not measured. No dietitian and no family has used it yet. The one laboratory value "
-    "we have for a whole dish is above our range.":
-        "Числа расчётные, не измеренные. Ни диетолог, ни семья сайтом ещё не пользовались. Единственное лабораторное "
-        "значение целого блюда выше нашего диапазона.",
+    # четыре подсказки и подвал
+    "How to use it": "Как пользоваться",
+    "Pick a dish and read how many grams make one exchange. If you cook it differently, type your own grams in "
+    "“My recipe”.":
+        "Выберите блюдо и посмотрите, сколько граммов составляют один обмен. Готовите иначе — введите свои граммы "
+        "во вкладке «Мой рецепт».",
+    "The numbers": "Числа",
+    "{recipes} public recipes of {dishes} dishes, multiplied line by line by open USDA food data. Open “How this "
+    "number is calculated” to see every line.":
+        "Открытых рецептов: {recipes}, блюд: {dishes}. Каждая строка умножена на открытые данные USDA. Все строки "
+        "видны в разделе «Как получено это число».",
+    "How far to trust them": "Насколько им верить",
+    "They are calculated, not measured, and no dietitian has reviewed them yet. The one laboratory value we have "
+    "for a whole dish is above our range.":
+        "Числа расчётные, не измеренные, и диетолог их ещё не проверял. Единственное лабораторное значение целого "
+        "блюда выше нашего диапазона.",
     "All limits": "Все ограничения",
+    "With your dietitian": "Вместе с диетологом",
+    "The dietitian sets the daily limit and the portions. Take the kitchen card or your saved recipe to the visit, "
+    "so that the numbers can be checked.":
+        "Дневной лимит и порции задаёт диетолог. Возьмите на приём памятку или сохранённый рецепт, "
+        "чтобы числа можно было проверить.",
+    "Report a mistake": "Сообщить об ошибке",
 }
 
 # результаты пишет evaluate.py по-английски; # — место для числа, порядок чисел в обеих строках один и тот же

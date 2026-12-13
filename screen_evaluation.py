@@ -75,7 +75,7 @@ def show_evaluation(dish_names):
     """The whole tab."""
     names = dict(zip(dish_names["dish"], dish_names["ru" if is_russian() else "en"]))
     st.write(t("What we could check, what each check really tests, and what came out. "
-               "No Central Asian dish has been measured in a laboratory for this project."))
+               "No Central Asian dish here has been measured in a laboratory."))
     show_summary()
     kg = read("kg")
     kg.insert(0, "Dish", kg.pop("dish").map(names))

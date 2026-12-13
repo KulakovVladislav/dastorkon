@@ -45,7 +45,7 @@ We made 125 searches in ten languages ([log](prep/аналоги_ФКУ.md)) and
 
 Recipe grams × USDA food data ÷ cooked weight = Phe per 100 g. No accounts, no keys, no AI inside: one formula, small enough for 24 hours.
 
-**Plain on purpose.** We pictured a tired parent holding a phone in the kitchen. So the answer for plov is there before any click, the details stay folded, and we added no animations. US guidance for health websites points the same way: animated graphics distract, and reading the web is harder when people are sick, stressed or tired ([Health Literacy Online](https://odphp.health.gov/healthliteracyonline/full/), sections 1 and 3). Families have not tested it yet.
+**Plain on purpose.** We pictured a tired parent holding a phone in the kitchen. So the answer for plov is there before any click, the details stay folded, and we added no animations. US guidance for health websites points the same way: animated graphics distract, and reading the web is harder when people are sick, stressed or tired ([Health Literacy Online](https://odphp.health.gov/healthliteracyonline/full/), sections 1 and 3). The app also leaves out the hackathon and this pitch: a family needs the tool, the case for it is here. Families have not tested it yet.
 
 **Could it help somewhere else?** Yes, where a cuisine is missing from Phe tables: it needs its own recipe file. Arepa, gallo pinto and tamales already run through the same formulas, as a method test.
 

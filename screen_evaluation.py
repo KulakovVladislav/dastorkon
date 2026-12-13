@@ -4,7 +4,20 @@ import pandas as pd
 import streamlit as st
 
 from look import panel, show_chart_wide, show_keys, show_stats, still_bars
-from texts import is_russian, keep_together, t, tenths
+from texts import is_russian, t, tenths, translate_check
+
+
+KG_HEADINGS = {"Dish": "dish", "protein_mid": "ours, middle", "protein_low": "ours, low", "protein_high": "ours, high",
+               "protein_100g": "Kyrgyz table", "difference_%": "difference, %", "inside_range": "inside our range",
+               "exchange_g_cautious": "exchange, cautious, g", "exchange_g_mid": "exchange, middle, g",
+               "exchange_g_protein_x50": "exchange, protein × 50, g"}
+MANTI_HEADINGS = {"variant": "variant", "our_water_%": "water, %", "phe_mg_100g": "Phe, mg per 100 g",
+                  "protein_g_100g": "Protein, g per 100 g"}
+
+
+def show_table(table, headings):
+    """A table with headings people can read instead of the column names of the file."""
+    st.dataframe(table[list(headings)].rename(columns={name: t(words) for name, words in headings.items()}), hide_index=True)
 
 
 def read(name):
@@ -70,18 +83,16 @@ def show_evaluation(dish_names):
         st.subheader(t("Protein: our range and the Kyrgyz table"))
         show_kg_chart(kg)
     with st.expander(t("Every check, with its weak side")):
-        if is_russian():  # подробные таблицы пишет evaluate.py, они на английском
-            st.caption("Подробности — на английском.")
         for name, tests, result in read("checks").itertuples(index=False):
-            st.markdown(f"**{name}**  \n{keep_together(result)}")
-            st.caption(f"What it tests: {tests}")
+            st.markdown(f"**{translate_check(name)}**  \n{translate_check(result)}")
+            st.caption(t("What it tests: {tests}").format(tests=translate_check(tests)))
     with st.expander(t("Numbers behind these checks")):
         st.markdown(t("**The Kyrgyz table in numbers**"))
-        st.dataframe(kg.drop(columns="kg_name"), hide_index=True)
-        st.caption(t("protein_100g is their value ([source](https://ndownloader.figshare.com/files/36169554), "
+        show_table(kg, KG_HEADINGS)
+        st.caption(t("Protein in g per 100 g. “Kyrgyz table” is their value ([source](https://ndownloader.figshare.com/files/36169554), "
                    "CC BY 4.0, pages 67–68). The last column is one multiplication, protein × 50, in grams per "
                    "exchange. It cannot show the share of each ingredient, a child's version or a range."))
         st.markdown(t("**Raw Kayseri manti**"))
-        st.dataframe(read("manti"), hide_index=True)
+        show_table(read("manti"), MANTI_HEADINGS)
     with st.expander(t("Where the doubt comes from")):
         show_doubt(names)

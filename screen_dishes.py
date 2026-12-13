@@ -15,7 +15,7 @@ USDA_PAGE = "https://fdc.nal.usda.gov/fdc-app.html#/food-details/{}/nutrients"
 
 
 def dish_name(row):
-    """One name in the language of the page; Latin American dishes have only the English one."""
+    """One name in the language of the page."""
     return row["ru"] if is_russian() and pd.notna(row["ru"]) and row["ru"] else row["en"]
 
 

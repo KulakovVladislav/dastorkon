@@ -7,6 +7,13 @@ from share_chart import whole_percents
 from texts import is_russian, keep_together, t
 
 
+FACTOR_HEADINGS = {"factor": "factor", "low": "low", "mid": "middle", "high": "high", "source": "source"}
+FACTOR_NAMES = {"phe_per_protein": "mg Phe per g of protein", "meat": "meat", "rice": "rice", "pasta_dry": "dry pasta",
+                "pulses_dry": "dry pulses", "soup": "soup", "fried_dough": "fried dough", "baked_dough": "baked dough",
+                "other": "everything else", "bone": "meat on the bone", "soupset": "soup set",
+                "onion_fried": "fried onion", "carrot_stewed": "stewed carrot", "potato_fried": "fried potato"}
+
+
 def phe_by_origin(lines, ingredients):
     """Share of all Phe in the recipes by the kind of USDA value behind it."""
     table = pd.merge(lines, ingredients[["ingredient", "phe_derivation"]], on="ingredient", how="left")
@@ -36,7 +43,10 @@ def show_data(lines, ingredients, factors):
         show_stats([(f"{share}%", t(origin)) for origin, share in whole_percents(phe_by_origin(lines, ingredients)).items()])
         st.caption(t("Share of all the Phe in our recipes."))
     with st.expander(t("Kitchen factors")):
-        st.dataframe(factors.reset_index(), hide_index=True)
+        st.caption(t("Cooked weight ÷ raw weight; for bones, the edible share. Where we only assume, the source says so."))
+        table = factors.reset_index()
+        table["factor"] = table["factor"].map(FACTOR_NAMES).map(t)
+        st.dataframe(table.rename(columns=lambda name: t(FACTOR_HEADINGS[name])), hide_index=True)
     with st.expander(t("Our assumptions and limits")):
         for row in pd.read_csv("data/assumptions.csv").itertuples():
             st.write(f"- **{row.id}.** {keep_together(row.assumption_ru if is_russian() else row.assumption)}")

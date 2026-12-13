@@ -107,7 +107,7 @@ def main():
         with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center"):
             brand = st.empty()  # надпись зависит от языка, поэтому заполняем её после переключателя
             ask_language()
-        brand.markdown(f"<div class='brand'>Dastorkon<span>{t('the cloth a family eats around')}</span></div>",
+        brand.markdown(f"<div class='brand'>Dastorkon <span>{t('the cloth a family eats around')}</span></div>",
                        unsafe_allow_html=True)
     if not os.path.exists("output/dastorkon_phe_table.csv"):
         st.error("Data files not found. Run python phe.py first.")

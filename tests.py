@@ -8,7 +8,7 @@ from kitchen_card import my_card_html
 from look import readable
 from my_pot import add_ingredients, my_pot, odd_weight
 from share_chart import phe_shares
-from texts import FOODS_RU, RU, keep_together
+from texts import FOODS_RU, RU, keep_together, russian_check
 from phe import (child_version, dish_table, exchange_grams, line_table, load_data, recipe_lines, recipe_total,
                  rule_grams, whole_grams)
 
@@ -183,6 +183,14 @@ def test_russian_is_complete():
         assert name in FOODS_RU, name
     for english, russian in RU.items():
         assert sorted(re.findall(r"{\w+", english)) == sorted(re.findall(r"{\w+", russian)), english
+
+
+def test_checks_are_translated():
+    """Every line of the Evaluation list has a Russian phrase and keeps all its numbers."""
+    for row in read_text_csv("output/evaluation_checks.csv").itertuples(index=False):
+        for text in row:
+            text = text.lstrip("﻿")
+            assert russian_check(text) != text and "#" not in russian_check(text), text
 
 
 def test_phe_shares_add_to_100():

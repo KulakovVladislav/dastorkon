@@ -19,7 +19,7 @@ RU = {
     "Central Asia": "Центральная Азия", "Latin America": "Латинская Америка",
     "Method test, {n} dishes: the same formulas on other recipes. Recipes not reviewed. "
     "Our checks cover Central Asian dishes only.":
-        "Проба метода, блюд: {n}. Те же формулы на других рецептах. Рецепты никто не проверял. "
+        "Проба метода: {n} блюда. Те же формулы на других рецептах. Рецепты никто не проверял. "
         "Наши проверки относятся только к блюдам Центральной Азии.",
     # look.py
     "by the <a href='{link}'>protein × 50 rule</a>: ≈ <b>{n} g</b>":
@@ -131,10 +131,10 @@ RU = {
         "Что мы смогли проверить и что получилось. "
         "Ни одно блюдо Центральной Азии для этого проекта в лаборатории не измеряли.",
     "Protein: our range and the Kyrgyz table": "Белок: наш диапазон и кыргызская таблица",
-    "protein_100g is their value ([source](https://ndownloader.figshare.com/files/36169554), "
+    "Protein in g per 100 g. “Kyrgyz table” is their value ([source](https://ndownloader.figshare.com/files/36169554), "
     "CC BY 4.0, pages 67–68). The last column is one multiplication, protein × 50, in grams per "
     "exchange. It cannot show the share of each ingredient, a child's version or a range.":
-        "protein_100g — их значение ([источник](https://ndownloader.figshare.com/files/36169554), "
+        "Белок в г на 100 г. «Кыргызская таблица» — их значение ([источник](https://ndownloader.figshare.com/files/36169554), "
         "CC BY 4.0, стр. 67–68). Последний столбец — одно умножение, белок × 50, в граммах на обмен. "
         "Оно не показывает долю каждого продукта, детскую версию и диапазон.",
     "Where the doubt comes from": "Откуда берётся неточность",
@@ -156,6 +156,13 @@ RU = {
     "analysed in a laboratory (USDA code A)": "измерено в лаборатории (код A в USDA)",
     "estimated from protein": "оценено по белку",
     "Kitchen factors": "Кухонные коэффициенты",
+    "Cooked weight ÷ raw weight; for bones, the edible share. Where we only assume, the source says so.":
+        "Вес готового ÷ вес сырого; для костей — съедобная доля. Источники на английском; «our assumption» — наше допущение.",
+    "factor": "коэффициент", "source": "источник", "mg Phe per g of protein": "мг ФА на 1 г белка", "rice": "рис",
+    "dry pasta": "сухая лапша", "dry pulses": "сухие бобовые", "soup": "суп", "fried dough": "тесто жареное",
+    "baked dough": "тесто печёное", "everything else": "всё остальное", "meat on the bone": "мясо на кости",
+    "soup set": "суповой набор", "fried onion": "лук жареный", "stewed carrot": "морковь тушёная",
+    "fried potato": "картофель жареный",
     "Our assumptions and limits": "Наши допущения и ограничения",
     "- The range covers only the recipes we used; home recipes differ.\n"
     "- Kyrgyz dish names are a draft, not checked by a language expert.":
@@ -234,6 +241,10 @@ RU = {
     "Numbers behind these checks": "Числа этих проверок",
     "**The Kyrgyz table in numbers**": "**Кыргызская таблица в числах**",
     "**Raw Kayseri manti**": "**Сырые манты Кайсери**",
+    "What it tests: {tests}": "Что проверяет: {tests}",
+    "ours, middle": "наша середина", "difference, %": "разница, %", "variant": "вариант", "water, %": "вода, %",
+    "exchange, cautious, g": "обмен, осторожно, г", "exchange, middle, g": "обмен, середина, г",
+    "exchange, protein × 50, g": "обмен, белок × 50, г",
     "Share of all the Phe in our recipes.": "Доля всего ФА в наших рецептах.",
     # четыре ответа внизу страницы
     "Why it matters": "Почему это важно", "Who else works on it": "Кто ещё этим занимается",
@@ -258,6 +269,44 @@ RU = {
         "Числа расчётные, не измеренные. Ни диетолог, ни семья сайтом ещё не пользовались. Единственное лабораторное "
         "значение целого блюда выше нашего диапазона.",
     "All limits": "Все ограничения",
+}
+
+# результаты пишет evaluate.py по-английски; # — место для числа, порядок чисел в обеих строках один и тот же
+CHECKS_RU = {
+    "A. Raw vs cooked USDA pairs": "A. Сырое и готовое, пары USDA",
+    "our cooking yields, by protein (pairs fixed beforehand); first run":
+        "наши коэффициенты потери веса, по белку; пары выбраны заранее, первый запуск",
+    "# pairs: median difference #%, worst #%, # of # inside our range; # of the # misses had a factor with no range":
+        "# пар: медианная разница #%, худшая #%, в нашем диапазоне # из #; промахов, где у коэффициента нет диапазона: # из #",
+    "A2. Second set": "A2. Второй набор",
+    "added after A: vegetable yields from Bognar 2002; 20 other pairs, chosen by rule beforehand (mostly New Zealand "
+    "beef); a factor with no range counts as a hit within 1%":
+        "добавлено после A: потеря веса овощей по Bognar 2002; ещё 20 пар, выбраны заранее по правилу (в основном "
+        "новозеландская говядина); если у коэффициента нет диапазона, попаданием считается отличие до 1%",
+    "B. School card 370": "B. Школьная карта 370",
+    "weight and protein of a norm, not a lab; rice low was calibrated on this card, so the yield match is not "
+    "independent; only the protein per portion is independent (it does not use the kitchen factors)":
+        "вес и белок по норме, а не из лаборатории; нижний коэффициент риса взят из этой же карты, поэтому совпадение "
+        "веса не независимо; независим только белок порции, в нём нет кухонных коэффициентов",
+    "cooked weight # g vs card # g; protein # g vs card # g": "вес готового # г, в карте # г; белок # г, в карте # г",
+    "C. Cooked rice": "C. Варёный рис", "only the choice of the USDA row": "только выбор строки USDA",
+    "USDA row # mg vs measured # mg per # g (-#%)": "строка USDA # мг, измерено # мг в # г (-#%)",
+    "D. Kymyz": "D. Кымыз",
+    "sanity check, not evidence: the 20-65 range is wide": "проверка здравого смысла, а не доказательство: диапазон 20–65 широкий",
+    "estimate #-# mg, measured # mg per # g: inside": "оценка #–# мг, измерено # мг в # г: внутри диапазона",
+    "E. Kyrgyz table 2022": "E. Кыргызская таблица 2022",
+    "protein only; their values are calculated too, plov there has barberry":
+        "только белок; значения в таблице тоже расчётные, плов там с барбарисом",
+    "# dishes: median difference #%, # of # inside our range": "# блюд: медианная разница #%, в нашем диапазоне # из #",
+    "F. Raw Kayseri manti": "F. Сырые манты Кайсери",
+    "a whole dish against one laboratory value (sample recipe not published)":
+        "целое блюдо против одного лабораторного значения; рецепт образца не опубликован",
+    "Phe #-# mg vs laboratory # mg; protein #-# g vs # g per # g. Protein is inside, but the lab sample has # mg Phe per "
+    "g of protein, our variants #-#: a limit of the food tables, and our range does not cover it. The clinic rule, "
+    "protein x #, gives #-# mg and covers it; after this check we show that rule next to every dish":
+        "ФА #–# мг, в лаборатории # мг; белок #–# г, в лаборатории # г в # г. Белок внутри диапазона, но в лабораторном "
+        "образце # мг ФА на грамм белка, а у наших вариантов #–#: это предел таблиц состава, и наш диапазон его не "
+        "покрывает. Правило клиник «белок × #» даёт #–# мг и покрывает; после этой проверки мы показываем его у каждого блюда",
 }
 
 FOODS_RU = {
@@ -305,6 +354,22 @@ def keep_together(text):
 def t(text):
     """Return the phrase in the chosen language; a phrase without a translation stays English."""
     return keep_together(RU.get(text, text) if is_russian() else text)
+
+
+def russian_check(text):
+    """Take the numbers out, find the Russian phrase, put the numbers back. No phrase: the English text stays."""
+    if text in CHECKS_RU:
+        return CHECKS_RU[text]
+    number = r"\d+(?:\.\d+)?"
+    russian = CHECKS_RU.get(re.sub(number, "#", text), text)
+    for found in re.findall(number, text):
+        russian = russian.replace("#", found.replace(".", ","), 1)
+    return russian
+
+
+def translate_check(text):
+    """A line written by evaluate.py in the chosen language."""
+    return keep_together(russian_check(text) if is_russian() else text)
 
 
 def tenths(number):

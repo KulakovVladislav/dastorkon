@@ -15,7 +15,7 @@ A child with PKU has to count phenylalanine (Phe), which is in almost all protei
 
 <img src="docs/dishes.jpg" width="70%" alt="Dishes tab: the coloured slice of a plate shows 11 g of plov per exchange, 37 g when cooked without meat"> <img src="docs/phone.jpg" width="26%" alt="The same tab on a phone">
 
-**App and 2-minute video:** links will be added here before submission · [Run it yourself](#how-to-run) · [All the evidence](docs/details.md)
+**[Open the app](https://dastorkon-pku.streamlit.app)** (if it is asleep, press the button to wake it) · 2-minute video: the link will be added here before submission · [Run it yourself](#how-to-run) · [All the evidence](docs/details.md)
 
 **Not medical advice. Calculated, not measured. Portions are agreed with the child's dietitian.**
 
@@ -92,6 +92,7 @@ Tested on Python 3.12. `python tests.py` runs the tests, `python phe.py` and `py
 | health-diet.ru pages, app listings | cited as findings, not used as data; short screenshots in the video for comment | no licence granted |
 | Python · pandas · Streamlit · Altair · requests (USDA download only) | code, app, charts | PSF-2.0 · BSD-3-Clause · Apache-2.0 · BSD-3-Clause · Apache-2.0; versions pinned in `requirements.txt` |
 | Inter font | app | SIL OFL 1.1 |
+| Streamlit Community Cloud | hosting the app | [terms of use](https://streamlit.io/terms-of-use) |
 | Claude Code (Anthropic) | AI assistant, see below | Anthropic terms |
 
 Our code is MIT ([LICENSE](LICENSE)); our tables in `output/` and `data/` are CC BY 4.0.

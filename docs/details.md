@@ -52,7 +52,7 @@ There is a reason to insist on checking. A search turns up calculator pages buil
 | Lab study of [Xinjiang naan](http://lyspkj.ijournal.cn/html/2022/6/20220611.html) (2022, in Chinese) | measured Phe for one home-style and five shop breads: 0.51–0.65 g per 100 g | one kind of bread; the paper does not say whether the figure is per 100 g of fresh or dried bread, so we do not use it as a check |
 | [TürKomp](http://www.turkomp.gov.tr), Turkey's national food composition database — **closest official source** | lab-analysed Phe for 208 foods ([archived list, 2019](https://web.archive.org/web/20190719063910/http://www.turkomp.gov.tr:80/component_result-fenilalanin-101)), among them one filled dumpling: [raw Kayseri mantı](https://web.archive.org/web/20200120064446/http://www.turkomp.gov.tr/food-manti-cig-kayseri-472), 691 mg of Phe and 12.63 g of protein per 100 g | Turkish foods; the mantı is raw and a different recipe from Central Asian manty; no plov, lagman or beshbarmak in the list; the live site timed out for us on 10–12 December, so we read the archived copy |
 
-**Search log** (summary; queries word for word and notes, in Russian: [prep/аналоги_ФКУ.md](../prep/аналоги_ФКУ.md), [prep/замер_ФКУ.md](../prep/замер_ФКУ.md)):
+**Search log** (summary of 125 queries: 29 and 26 on 9 December, 43 on 10 December, 27 on 12 December; queries word for word and notes, in Russian: [prep/аналоги_ФКУ.md](../prep/аналоги_ФКУ.md), [prep/замер_ФКУ.md](../prep/замер_ФКУ.md)):
 
 | Date | Language | Query / place | Found |
 |---|---|---|---|

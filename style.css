@@ -53,6 +53,8 @@ h1, h2, h3 { text-wrap: balance; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 1.5rem; margin: 1rem 0 1.5rem;
   border-top: 2px solid #22201C; padding-top: 1rem; }
 .stats b { display: block; font-size: 2.2rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.reasons { margin-top: 3rem; line-height: 1.5; }
+.reasons h3 { font-size: 1.15rem; font-weight: 700; margin: 0; padding: 0 0 0.4rem; }
 .scale { position: relative; height: 20px; background: #EBE4D6; border-radius: 4px; margin: 2.6rem 0 2.2rem; font-variant-numeric: tabular-nums; }
 .scale i { position: absolute; top: 0; bottom: 0; background: #4C7420; border-radius: 4px; }
 .scale span { position: absolute; top: 26px; font-size: 0.85rem; color: #5E5A52; transform: translateX(-50%); }

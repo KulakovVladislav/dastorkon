@@ -226,6 +226,29 @@ RU = {
     "**The Kyrgyz table in numbers**": "**Кыргызская таблица в числах**",
     "**Raw Kayseri manti**": "**Сырые манты Кайсери**",
     "Share of all the Phe in our recipes.": "Доля всего ФА в наших рецептах.",
+    # четыре ответа внизу страницы
+    "Why it matters": "Почему это важно", "Who else works on it": "Кто ещё этим занимается",
+    "How it works": "Как это работает", "What it can't do yet": "Чего пока не умеет",
+    "Too much Phe in childhood costs IQ points. We estimate 1,500–4,800 children with PKU in Central Asia, if all "
+    "were diagnosed. Kazakhstan registers 227.":
+        "Избыток ФА в детстве снижает IQ. По нашей оценке, в Центральной Азии 1 500–4 800 детей с ФКУ, "
+        "если бы нашли всех. В реестре Казахстана 227.",
+    "The maths and sources": "Расчёт и источники",
+    "PKU diaries and calculators exist, some in Russian. After 125 logged searches we found no figure for plov, "
+    "lagman or manty that a dietitian can check.":
+        "Дневники и калькуляторы для ФКУ есть, в том числе на русском. Мы записали 125 поисковых запросов и не нашли "
+        "для плова, лагмана и мантов числа, которое диетолог может проверить.",
+    "Tools and search log": "Аналоги и журнал поиска",
+    "{recipes} public recipes of {dishes} dishes, multiplied line by line by open USDA data. The same formulas "
+    "also ran on three Latin American dishes.":
+        "Открытых рецептов: {recipes}, блюд: {dishes}. Каждая строка умножена на открытые данные USDA. Те же формулы "
+        "сработали и на трёх блюдах Латинской Америки.",
+    "How we checked it": "Как мы проверяли",
+    "The figures are calculated, not measured. No dietitian and no family has used it yet. The one laboratory value "
+    "we have for a whole dish is above our range.":
+        "Числа расчётные, не измеренные. Ни диетолог, ни семья сайтом ещё не пользовались. Единственное лабораторное "
+        "значение целого блюда выше нашего диапазона.",
+    "All limits": "Все ограничения",
 }
 
 FOODS_RU = {

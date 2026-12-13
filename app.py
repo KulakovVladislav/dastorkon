@@ -15,6 +15,7 @@ from screen_my_recipe import show_my_recipe
 from texts import ask_language, choose, t
 
 REPO = "https://github.com/KulakovVladislav/dastorkon"
+DETAILS = REPO + "/blob/main/docs/details.md"
 LIMIT_PAGE = "https://pmc.ncbi.nlm.nih.gov/articles/PMC5639803/"  # 200–500 мг в день: van Wegberg 2017
 
 
@@ -66,6 +67,28 @@ def show_top(dishes):
                     unsafe_allow_html=True)
 
 
+def show_reasons(dishes):
+    """Four short answers for a reader who wants to know why this page exists and how far to trust it."""
+    answers = [
+        (t("Why it matters"),
+         t("Too much Phe in childhood costs IQ points. We estimate 1,500–4,800 children with PKU in Central Asia, if all "
+           "were diagnosed. Kazakhstan registers 227."), "#the-maths", t("The maths and sources")),
+        (t("Who else works on it"),
+         t("PKU diaries and calculators exist, some in Russian. After 125 logged searches we found no figure for plov, "
+           "lagman or manty that a dietitian can check."), "#2-neglectedness--what-exists-and-what-is-missing",
+         t("Tools and search log")),
+        (t("How it works"),
+         t("{recipes} public recipes of {dishes} dishes, multiplied line by line by open USDA data. The same formulas "
+           "also ran on three Latin American dishes.").format(recipes=dishes["n_recipes"].sum(), dishes=len(dishes)),
+         "#4-does-it-work", t("How we checked it")),
+        (t("What it can't do yet"),
+         t("The figures are calculated, not measured. No dietitian and no family has used it yet. The one laboratory value "
+           "we have for a whole dish is above our range."), "#5-honesty--what-it-cant-do-yet", t("All limits"))]
+    tiles = "".join(f"<div><h3>{question}</h3>{answer} <a href='{DETAILS}{place}'>{link}</a></div>"
+                    for question, answer, place, link in answers)
+    st.markdown(f"<div class='stats reasons'>{tiles}</div>", unsafe_allow_html=True)
+
+
 def show_foot():
     """Short facts about the project."""
     st.markdown(f"<div class='foot'>{t('Phenylalanine in Central Asian home dishes, from public recipes and USDA data.')} "
@@ -105,6 +128,7 @@ def main():
         show_evaluation(inputs[3])
     with data_tab:
         show_data(lines, inputs[1], inputs[2])
+    show_reasons(dishes)
     show_foot()
 
 

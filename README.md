@@ -2,6 +2,8 @@
 
 **After a PKU diagnosis: what's for dinner?** Sourced phenylalanine figures for Central Asian home dishes.
 
+**Area:** rare disease tooling · **Your four questions:** [Importance](#importance) · [Neglectedness](#neglectedness) · [Build](#build) · [Honesty](#honesty-what-it-cant-do-yet)
+
 <!-- Vlad: write here by hand: the hackathon phrase and the link to the 24.kg news -->
 
 A child with phenylketonuria (PKU) counts phenylalanine (Phe), found in almost all protein, every day. With classic PKU the limit is usually 200–500 mg ([van Wegberg 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5639803/)). By our calculation one 200 g portion of plov holds 417–869 mg. Dastorkon shows how many grams of a home dish hold 50 mg of Phe (one *exchange*), which ingredient it comes from, and what changes when the child's portion is cooked without meat:
@@ -25,7 +27,7 @@ A child with phenylketonuria (PKU) counts phenylalanine (Phe), found in almost a
 We do not claim that a table lowers blood Phe. A correct number is a precondition for counting a dish. That families here need it is our hypothesis: we did not interview any.
 
 ## Neglectedness
-We fixed 30 dishes and a search rule in advance, then searched in Russian, Kazakh, Kyrgyz, Uzbek and English. Values do exist on pages built from users' recipes, so our finding is narrower: **we found no figure for plov, lagman or manty that a dietitian can check.** Of the 8 web-calculator pages we opened, 3 contradict their own protein figure; [one](https://health-diet.ru/table_calorie_users/603669/) gives 4 mg of Phe next to 9 g of protein (normally about 450 mg).
+We fixed 30 dishes and a search rule in advance, then searched in Russian, Kazakh, Kyrgyz, Uzbek and English, and later in Turkish, Chinese, Persian, Arabic and Azerbaijani: 125 queries, [logged word for word](prep/аналоги_ФКУ.md). Values do exist on pages built from users' recipes, so our finding is narrower: **we found no figure for plov, lagman or manty that a dietitian can check.** Of the 8 web-calculator pages we opened, 3 contradict their own protein figure; [one](https://health-diet.ru/table_calorie_users/603669/) gives 4 mg of Phe next to 9 g of protein (normally about 450 mg).
 
 | Nearest miss | What it already does | What is missing |
 |---|---|---|
@@ -33,7 +35,9 @@ We fixed 30 dishes and a search rule in advance, then searched in Russian, Kazak
 | [PheLena](https://apps.apple.com/app/id6769055425), [PKU Diet](https://apps.apple.com/app/id1534022932) | Phe diary, your own recipes | no ready entries for these dishes (PKU Diet searched by us; PheLena by its store page) |
 | [TürKomp](http://www.turkomp.gov.tr), Turkey's national database | lab-measured Phe, including raw Kayseri mantı | no plov, lagman or beshbarmak |
 
-**Isn't this just protein × 50?** For the family pot, nearly: it gives about 12 g of plov per exchange. It cannot show what happens without meat, which ingredient carries the Phe, or how far recipes differ. [All tools and the search log](docs/details.md#2-neglectedness--what-exists-and-what-is-missing).
+**Isn't this just protein × 50?** For the family pot, nearly: it gives about 12 g of plov per exchange. It cannot show what happens without meat, which ingredient carries the Phe, or how far recipes differ. [All the tools we looked at](docs/details.md#2-neglectedness--what-exists-and-what-is-missing).
+
+**Would this exist if we hadn't built it?** We found no project building it. The data and recipes are public; the work is joining them for these dishes and showing where each number comes from. We eat these dishes, read the recipes in their own language, and live in the city of the national centre that follows these children.
 
 ## Build
 1. **Dishes** — 11 dishes, 39 recipe versions from 36 public pages: grams per exchange drawn as a slice of a 200 g portion, a range, the share of each ingredient, every USDA row linked.
@@ -43,7 +47,9 @@ We fixed 30 dishes and a search rule in advance, then searched in Russian, Kazak
 
 How it works: `recipes.csv` (grams) × USDA SR Legacy (Phe per 100 g) ÷ cooked weight = Phe per 100 g of the dish. A missing value is estimated from protein and marked, never counted as zero. Small Python files, no database, no keys, no AI in the product.
 
-**Another cuisine:** arepa, gallo pinto and tamales run through the same formulas from a second recipe file. It is a method test; those recipes are not reviewed.
+**Small enough for 24 hours:** one formula, 11 dishes, open data. No accounts, no food diary, no photo recognition.
+
+**Could it help somewhere else?** Any cuisine missing from Phe tables needs only its own recipe file. We tried it: arepa, gallo pinto and tamales run through the same formulas. It is a method test; those recipes are not reviewed.
 
 ## Does it work?
 | Check | Result |
@@ -60,7 +66,7 @@ How it works: `recipes.csv` (grams) × USDA SR Legacy (Phe per 100 g) ÷ cooked 
 
 **What re-reading every recipe taught us.** On Sunday morning Claude Code compared all 41 recipe pages with our rows again, then a second session repeated it for the 36 Central Asian pages: ten corrections in all. Two errors had made Phe too low: one exchange of ashlyan-fu went from 32 g to 21 g. The corrections made check E slightly worse (it was 4 of 6), and we kept them. [The list](docs/recipe_check.md).
 
-## What it can't do yet
+## Honesty: what it can't do yet
 - No lab has measured these dishes for us, and no dietitian or family has used the tool.
 - "Without meat" still contains Phe: rice, flour and vegetables count. It means a separate pot, not a portion picked out of the shared one.
 - Of 49 ingredients, 11 have a lab-analysed Phe value in USDA. Some kitchen factors are our own assumptions; the app lists every one.

@@ -36,7 +36,7 @@ We fixed 30 dishes and a search rule in advance, then searched in Russian, Kazak
 **Isn't this just protein × 50?** For the family pot, nearly: it gives about 12 g of plov per exchange. It cannot show what happens without meat, which ingredient carries the Phe, or how far recipes differ. [All tools and the search log](docs/details.md#2-neglectedness--what-exists-and-what-is-missing).
 
 ## Build
-1. **Dishes** — 11 dishes, 39 recipe versions from 36 public pages: grams per exchange, a range, the share of each ingredient, every USDA row linked.
+1. **Dishes** — 11 dishes, 39 recipe versions from 36 public pages: grams per exchange drawn as a slice of a 200 g portion, a range, the share of each ingredient, every USDA row linked.
 2. **My recipe** — your grams, your own ingredients, your flour, your weighed food, with or without meat.
 3. **Check a number** — flags a Phe figure outside 20–65 mg per gram of protein, the range of over 97% of foods ([Kim & Boutin 2015](https://agris.fao.org/search/en/records/65df573db766d82b180145b5)).
 4. **Evaluation, Data & method, kitchen card in Russian** — the card opens on the page and can be printed.

@@ -36,7 +36,7 @@ def add_style():
 def show_chart_wide(chart):
     """Show a chart with labels large enough for a phone and a video."""
     st.altair_chart(chart.configure_axis(labelFontSize=14, titleFontSize=13, labelLimit=200, labelColor="#22201C")
-                    .configure_legend(labelFontSize=13))
+                    .configure_legend(labelFontSize=13, labelLimit=300))
 
 
 def plate(grams, colour):

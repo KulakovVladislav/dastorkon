@@ -40,6 +40,8 @@ samsa,S1,https://t-j.ru/meat-samsa/,sunflower_oil,27,,baked_dough,15,unit_conver
 samsa,S1,https://t-j.ru/meat-samsa/,beef,400,,meat,15,yield_estimated
 samsa,S1,https://t-j.ru/meat-samsa/,onion,400,,other,15,
 samsa,S1,https://t-j.ru/meat-samsa/,sunflower_oil,27,,other,15,unit_converted
+samsa,S1,https://t-j.ru/meat-samsa/,sesame_seeds,18,,other,15,unit_converted
+samsa,S1,https://t-j.ru/meat-samsa/,egg_yolk,17,,other,15,unit_converted
 samsa,S2,https://lifehacker.ru/recipe/samsa-s-govyazhim-farshem/,wheat_flour,700,,baked_dough,5,yield_estimated
 samsa,S2,https://lifehacker.ru/recipe/samsa-s-govyazhim-farshem/,water,400,,baked_dough,5,unit_converted;yield_estimated
 samsa,S2,https://lifehacker.ru/recipe/samsa-s-govyazhim-farshem/,butter,120,,baked_dough,5,yield_estimated
@@ -67,7 +69,7 @@ boorsok,Bo2,https://www.zakon.kz/sovety/6470944-kak-prigotovit-pyshnye-baursaki.
 boorsok,Bo2,https://www.zakon.kz/sovety/6470944-kak-prigotovit-pyshnye-baursaki.html,water,50,,fried_dough,,unit_converted;yield_estimated
 boorsok,Bo2,https://www.zakon.kz/sovety/6470944-kak-prigotovit-pyshnye-baursaki.html,sugar,12.6,,fried_dough,,unit_converted;yield_estimated
 boorsok,Bo2,https://www.zakon.kz/sovety/6470944-kak-prigotovit-pyshnye-baursaki.html,yeast_dry,4,,fried_dough,,unit_converted;yield_estimated
-kuurdak,K1,https://www.nur.kz/food/recipes/1604681-kuyrdak-po-kazakhski/,lamb,1000,,meat,25,yield_estimated
+kuurdak,K1,https://www.nur.kz/food/recipes/1604681-kuyrdak-po-kazakhski/,lamb,1000,bone,meat,25,bone_assumed;yield_estimated
 kuurdak,K1,https://www.nur.kz/food/recipes/1604681-kuyrdak-po-kazakhski/,lamb_heart,700,,meat,25,yield_estimated
 kuurdak,K1,https://www.nur.kz/food/recipes/1604681-kuyrdak-po-kazakhski/,lamb_liver,700,,meat,25,yield_estimated
 kuurdak,K1,https://www.nur.kz/food/recipes/1604681-kuyrdak-po-kazakhski/,lamb_kidney,240,,meat,25,unit_converted;yield_estimated
@@ -138,6 +140,8 @@ lagman,L4-fresh,https://lifehacker.ru/recipe/lagman-s-govyadinoj/,onion,110,,sou
 lagman,L4-fresh,https://lifehacker.ru/recipe/lagman-s-govyadinoj/,wheat_flour,276,,other,6,noodle_form_assumed
 lagman,L4-fresh,https://lifehacker.ru/recipe/lagman-s-govyadinoj/,egg,36,,other,6,noodle_form_assumed
 lagman,L4-fresh,https://lifehacker.ru/recipe/lagman-s-govyadinoj/,water,88,,other,6,noodle_form_assumed
+lagman,L4-fresh,https://lifehacker.ru/recipe/lagman-s-govyadinoj/,tomato_paste,16,,soup,6,unit_converted;yield_estimated
+lagman,L4-fresh,https://lifehacker.ru/recipe/lagman-s-govyadinoj/,garlic,15,,soup,6,range_midpoint;unit_converted;yield_estimated
 lagman,L4-dry,https://lifehacker.ru/recipe/lagman-s-govyadinoj/,beef,325,,soup,6,range_midpoint;yield_estimated
 lagman,L4-dry,https://lifehacker.ru/recipe/lagman-s-govyadinoj/,daikon,100,,soup,6,yield_estimated
 lagman,L4-dry,https://lifehacker.ru/recipe/lagman-s-govyadinoj/,celery,100,,soup,6,yield_estimated
@@ -150,6 +154,8 @@ lagman,L4-dry,https://lifehacker.ru/recipe/lagman-s-govyadinoj/,bell_pepper_red,
 lagman,L4-dry,https://lifehacker.ru/recipe/lagman-s-govyadinoj/,tomato,246,,soup,6,unit_converted;yield_estimated
 lagman,L4-dry,https://lifehacker.ru/recipe/lagman-s-govyadinoj/,onion,110,,soup,6,unit_converted;yield_estimated
 lagman,L4-dry,https://lifehacker.ru/recipe/lagman-s-govyadinoj/,egg_noodles_dry,400,,pasta_dry,6,noodle_form_assumed;yield_estimated
+lagman,L4-dry,https://lifehacker.ru/recipe/lagman-s-govyadinoj/,tomato_paste,16,,soup,6,unit_converted;yield_estimated
+lagman,L4-dry,https://lifehacker.ru/recipe/lagman-s-govyadinoj/,garlic,15,,soup,6,range_midpoint;unit_converted;yield_estimated
 beshbarmak,B1,https://lifehacker.ru/recipe/beshbarmak-iz-govyadiny/,beef,1200,bone,meat,6,bone_assumed;yield_estimated
 beshbarmak,B1,https://lifehacker.ru/recipe/beshbarmak-iz-govyadiny/,sunflower_oil,27,,other,6,unit_converted
 beshbarmak,B1,https://lifehacker.ru/recipe/beshbarmak-iz-govyadiny/,onion,165,,other,6,range_midpoint;unit_converted
@@ -168,8 +174,9 @@ beshbarmak,B3,https://vkusvill.ru/media/recipes/beshbarmak.html,beef,400,soupset
 beshbarmak,B3,https://vkusvill.ru/media/recipes/beshbarmak.html,wheat_flour,400,,other,7,
 beshbarmak,B3,https://vkusvill.ru/media/recipes/beshbarmak.html,beef_broth,210,,other,7,unit_converted
 beshbarmak,B3,https://vkusvill.ru/media/recipes/beshbarmak.html,egg,44,,other,7,unit_converted
-beshbarmak,B3,https://vkusvill.ru/media/recipes/beshbarmak.html,onion,110,,other,7,unit_converted
+beshbarmak,B3,https://vkusvill.ru/media/recipes/beshbarmak.html,onion,220,,other,7,unit_converted
 beshbarmak,B3,https://vkusvill.ru/media/recipes/beshbarmak.html,carrot,61,,other,7,unit_converted
+beshbarmak,B3,https://vkusvill.ru/media/recipes/beshbarmak.html,garlic,9,,other,7,unit_converted
 beshbarmak,B4,https://www.rbc.ru/life/news/68fab4e59a7947fed6efd715,lamb,1500,,meat,,yield_estimated
 beshbarmak,B4,https://www.rbc.ru/life/news/68fab4e59a7947fed6efd715,onion,330,,other,,unit_converted
 beshbarmak,B4,https://www.rbc.ru/life/news/68fab4e59a7947fed6efd715,carrot,61,,other,,unit_converted
@@ -192,6 +199,7 @@ shorpo,Sh1,https://lifehacker.ru/recipe/shurpa-iz-baraniny/,carrot,122,,soup,6,u
 shorpo,Sh1,https://lifehacker.ru/recipe/shurpa-iz-baraniny/,onion,220,,soup,6,unit_converted;yield_estimated
 shorpo,Sh1,https://lifehacker.ru/recipe/shurpa-iz-baraniny/,tomato,246,,soup,6,unit_converted;yield_estimated
 shorpo,Sh1,https://lifehacker.ru/recipe/shurpa-iz-baraniny/,bell_pepper_red,238,,soup,6,unit_converted;yield_estimated
+shorpo,Sh1,https://lifehacker.ru/recipe/shurpa-iz-baraniny/,garlic,9,,soup,6,unit_converted;yield_estimated
 shorpo,Sh2,https://t-j.ru/lamb-shurpa/,lamb,700,bone,soup,6,bone_assumed;yield_estimated
 shorpo,Sh2,https://t-j.ru/lamb-shurpa/,potato,300,,soup,6,yield_estimated
 shorpo,Sh2,https://t-j.ru/lamb-shurpa/,tomato,200,,soup,6,yield_estimated
@@ -208,8 +216,6 @@ shorpo,Sh3,https://lady.mail.ru/recipe/16255-shorpo-iz-baraniny/,onion,110,,soup
 shorpo,Sh3,https://lady.mail.ru/recipe/16255-shorpo-iz-baraniny/,water,2170,,soup,,water_assumed;yield_estimated
 ashlyan_fu,A1-fresh,https://petersfoodadventures.com/ashlyamfu/,mung_starch_noodles,200,,pasta_dry,,yield_estimated
 ashlyan_fu,A1-fresh,https://petersfoodadventures.com/ashlyamfu/,beef,500,,meat,,yield_estimated
-ashlyan_fu,A1-fresh,https://petersfoodadventures.com/ashlyamfu/,corn_starch,200,,other,,component_assumed
-ashlyan_fu,A1-fresh,https://petersfoodadventures.com/ashlyamfu/,water,1500,,other,,component_assumed
 ashlyan_fu,A1-fresh,https://petersfoodadventures.com/ashlyamfu/,carrot,122,,other,,unit_converted
 ashlyan_fu,A1-fresh,https://petersfoodadventures.com/ashlyamfu/,bell_pepper_red,119,,other,,unit_converted
 ashlyan_fu,A1-fresh,https://petersfoodadventures.com/ashlyamfu/,tomato,246,,other,,unit_converted
@@ -223,8 +229,6 @@ ashlyan_fu,A1-fresh,https://petersfoodadventures.com/ashlyamfu/,egg,36,,other,,n
 ashlyan_fu,A1-fresh,https://petersfoodadventures.com/ashlyamfu/,water,88,,other,,noodle_form_assumed
 ashlyan_fu,A1-dry,https://petersfoodadventures.com/ashlyamfu/,mung_starch_noodles,200,,pasta_dry,,yield_estimated
 ashlyan_fu,A1-dry,https://petersfoodadventures.com/ashlyamfu/,beef,500,,meat,,yield_estimated
-ashlyan_fu,A1-dry,https://petersfoodadventures.com/ashlyamfu/,corn_starch,200,,other,,component_assumed
-ashlyan_fu,A1-dry,https://petersfoodadventures.com/ashlyamfu/,water,1500,,other,,component_assumed
 ashlyan_fu,A1-dry,https://petersfoodadventures.com/ashlyamfu/,carrot,122,,other,,unit_converted
 ashlyan_fu,A1-dry,https://petersfoodadventures.com/ashlyamfu/,bell_pepper_red,119,,other,,unit_converted
 ashlyan_fu,A1-dry,https://petersfoodadventures.com/ashlyamfu/,tomato,246,,other,,unit_converted
@@ -276,7 +280,7 @@ mastava,Ma2,https://news.ru/society/ne-prosto-sup-a-sobytie-mastava-po-ferganski
 mastava,Ma2,https://news.ru/society/ne-prosto-sup-a-sobytie-mastava-po-ferganski-kogda-hochetsya-nastoyashej-vostochnoj-kuhni,turnip,122,,soup,,unit_converted;yield_estimated
 mastava,Ma2,https://news.ru/society/ne-prosto-sup-a-sobytie-mastava-po-ferganski-kogda-hochetsya-nastoyashej-vostochnoj-kuhni,tomato,246,,soup,,unit_converted;yield_estimated
 mastava,Ma2,https://news.ru/society/ne-prosto-sup-a-sobytie-mastava-po-ferganski-kogda-hochetsya-nastoyashej-vostochnoj-kuhni,sunflower_oil,27,,soup,,unit_converted;yield_estimated
-mastava,Ma2,https://news.ru/society/ne-prosto-sup-a-sobytie-mastava-po-ferganski-kogda-hochetsya-nastoyashej-vostochnoj-kuhni,water,1800,,soup,,water_assumed;yield_estimated
+mastava,Ma2,https://news.ru/society/ne-prosto-sup-a-sobytie-mastava-po-ferganski-kogda-hochetsya-nastoyashej-vostochnoj-kuhni,water,1000,,soup,,unit_converted;yield_estimated
 mastava,Ma3,https://health-diet.ru/table_calorie_users/868694/,beef,800,,soup,,yield_estimated
 mastava,Ma3,https://health-diet.ru/table_calorie_users/868694/,beef_broth,2500,,soup,,proxy;yield_estimated
 mastava,Ma3,https://health-diet.ru/table_calorie_users/868694/,rice_dry,100,,soup,,yield_estimated

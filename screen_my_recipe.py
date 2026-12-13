@@ -1,7 +1,7 @@
 """Tab "My recipe": start from a recipe, change grams, see Phe per portion."""
 import streamlit as st
 
-from look import answer_card, readable
+from look import answer_card, readable, still_bars
 from my_pot import PART_WORDS, add_ingredients, my_pot
 from phe import exchange_grams, whole_grams
 
@@ -76,5 +76,5 @@ def show_my_recipe(recipes, ingredients, factors, dish_names):
         return
     with answer:
         show_result(totals, portion, limit, without_meat)
-    st.caption("Phe by ingredient in the whole pot, mg")
-    st.bar_chart(lines.groupby(lines["ingredient"].map(readable))["phe_mg"].sum(), horizontal=True)
+    pot = lines.groupby(lines["ingredient"].map(readable))["phe_mg"].sum().sort_values(ascending=False).reset_index()
+    still_bars(pot, "ingredient", "phe_mg", "mg Phe in the whole pot")

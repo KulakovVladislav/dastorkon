@@ -2,6 +2,8 @@
 import pandas as pd
 import streamlit as st
 
+from look import still_bars
+
 
 def read(name):
     """Read one evaluation file."""
@@ -27,7 +29,9 @@ def show_evaluation(dish_names):
     table = read("uncertainty")
     table["dish"] = table["dish"].map(names)
     st.caption("Width of the range, mg Phe per 100 g, when only one thing changes.")
-    st.bar_chart(table.set_index("dish")[["recipes", "usda_rows", "kitchen"]], stack=False, horizontal=True)
+    words = {"recipes": "which recipe", "usda_rows": "which USDA row", "kitchen": "kitchen weight loss"}
+    long = table.rename(columns=words).melt("dish", list(words.values()), "source", "width")
+    still_bars(long, "dish", "width", "mg Phe per 100 g", "source")
     st.subheader("Measure these first")
     st.write("Dishes whose upper value is furthest from the lower one:")
     for row in table.head(3).itertuples():

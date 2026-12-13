@@ -1,4 +1,5 @@
 """Looks only: a little CSS, the answer card and the source line."""
+import altair as alt
 import streamlit as st
 
 CSS = """
@@ -43,3 +44,13 @@ def source_line(n_recipes):
     """Say where the numbers come from."""
     st.caption(f"Source: [USDA FoodData Central SR Legacy](https://fdc.nal.usda.gov/) (CC0, April 2018 release) · "
                f"{n_recipes} public recipes, linked line by line below · all values calculated, not measured.")
+
+
+def still_bars(table, name, value, title, colour=None):
+    """Horizontal bars that do not move when the page is scrolled (st.bar_chart zooms with the wheel)."""
+    chart = alt.Chart(table).mark_bar(color="#A8481F").encode(
+        y=alt.Y(f"{name}:N", title=None, sort=None), x=alt.X(f"{value}:Q", title=title))
+    if colour:
+        chart = chart.encode(yOffset=f"{colour}:N", color=alt.Color(f"{colour}:N", title=None,
+                                                                    legend=alt.Legend(orient="bottom")))
+    st.altair_chart(chart)

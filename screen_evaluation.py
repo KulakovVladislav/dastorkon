@@ -1,9 +1,10 @@
 """Tab "Evaluation": shows the files written by evaluate.py, including the results we do not like."""
+import altair as alt
 import pandas as pd
 import streamlit as st
 
-from look import still_bars
-from texts import is_russian, t
+from look import show_chart_wide, show_stats, still_bars
+from texts import is_russian, t, tenths
 
 
 def read(name):
@@ -12,16 +13,35 @@ def read(name):
 
 
 def show_summary():
-    """The three results a reader needs first, counted from the files."""
+    """The results a reader needs first, counted from the files."""
     first, second, kg, manti = (read(name) for name in ["pairs", "pairs_second", "kg", "manti"])
     lab = pd.read_csv("data/measured.csv").set_index("item").loc["manti_kayseri_raw", "phe_mg_100g"]
-    st.markdown(t("- **Cooking arithmetic:** {a} of {b} foods inside our range in the first set, {c} of {d} in the second.\n"
-                  "- **Against the Kyrgyz food table (protein):** {e} of {f} dishes inside.\n"
-                  "- **The only laboratory value for a whole dish:** {lab:.0f} mg of Phe, above our {low:.0f}–{high:.0f} mg. "
-                  "So our cautious end is not a guarantee.").format(
-                      a=first["inside_range"].sum(), b=len(first), c=second["inside_range"].sum(), d=len(second),
-                      e=kg["inside_range"].sum(), f=len(kg), lab=lab,
-                      low=manti["phe_mg_100g"].min(), high=manti["phe_mg_100g"].max()))
+    of = t("{a} of {b}")
+    show_stats([
+        (t("{n:.0f} mg").format(n=lab), t("is the only laboratory value for a whole dish (raw manti). Ours is lower: "
+                                          "{low:.0f}–{high:.0f} mg. So our cautious end is not a guarantee.").format(
+                                              low=manti["phe_mg_100g"].min(), high=manti["phe_mg_100g"].max())),
+        (of.format(a=kg["inside_range"].sum(), b=len(kg)), t("dishes of the Kyrgyz food table fall inside our protein range")),
+        (of.format(a=first["inside_range"].sum(), b=len(first)), t("foods inside our range: cooking arithmetic, first set")),
+        (of.format(a=second["inside_range"].sum(), b=len(second)), t("foods inside our range: cooking arithmetic, second set"))])
+
+
+def show_kg_chart(kg):
+    """Our protein range for six dishes against the figure of the Kyrgyz table."""
+    kg = kg.assign(answer=kg["inside_range"].map({True: t("inside our range"), False: t("outside")}))
+    base = alt.Chart(kg, height=alt.Step(36)).encode(y=alt.Y("Dish:N", sort=None, title=None), tooltip=[
+        alt.Tooltip("Dish", title=t("dish")), alt.Tooltip("protein_low", title=t("ours, low")),
+        alt.Tooltip("protein_high", title=t("ours, high")), alt.Tooltip("protein_100g", title=t("Kyrgyz table"))])
+    bars = base.mark_bar(height=12, cornerRadius=4, color="#E0A526").encode(
+        x=alt.X("protein_low:Q", title=t("g of protein per 100 g")), x2="protein_high:Q")
+    points = base.mark_point(filled=True, size=130, opacity=1, stroke="#FAF7F0", strokeWidth=2).encode(
+        x="protein_100g:Q",
+        shape=alt.Shape("answer:N", title=None, legend=alt.Legend(orient="bottom"),
+                        scale=alt.Scale(domain=[t("inside our range"), t("outside")], range=["circle", "diamond"])),
+        color=alt.Color("answer:N", title=None, scale=alt.Scale(
+            domain=[t("inside our range"), t("outside")], range=["#4C7420", "#A8481F"])))
+    show_chart_wide(bars + points)
+    st.caption(t("Bar: our range. Mark: the figure in the Kyrgyz table, which is calculated too, not measured."))
 
 
 def show_evaluation(dish_names):
@@ -30,18 +50,22 @@ def show_evaluation(dish_names):
     st.write(t("What we could check, what each check really tests, and what came out. "
                "No Central Asian dish has been measured in a laboratory for this project."))
     show_summary()
-    if is_russian():  # подробные таблицы пишет evaluate.py, они на английском
-        st.caption("Подробные таблицы ниже — на английском.")
-    st.table(read("checks").set_index("check"))
     st.subheader(t("Against the Kyrgyz table 2022, protein per 100 g"))
     kg = read("kg")
     kg.insert(0, "Dish", kg.pop("dish").map(names))
-    st.dataframe(kg.drop(columns="kg_name"), hide_index=True)
-    st.caption(t("protein_100g is their value ([source](https://ndownloader.figshare.com/files/36169554), "
-               "CC BY 4.0, pages 67–68). The last column is one multiplication, protein × 50, in grams per "
-               "exchange. It cannot show the share of each ingredient, a child's version or a range."))
-    st.subheader(t("Raw Kayseri manti"))
-    st.dataframe(read("manti"), hide_index=True)
+    show_kg_chart(kg)
+    st.subheader(t("Every check, with its weak side"))
+    if is_russian():  # подробные таблицы пишет evaluate.py, они на английском
+        st.caption("Подробные таблицы ниже — на английском.")
+    st.table(read("checks").set_index("check"))
+    with st.expander(t("Numbers behind these checks")):
+        st.markdown(t("**The Kyrgyz table in numbers**"))
+        st.dataframe(kg.drop(columns="kg_name"), hide_index=True)
+        st.caption(t("protein_100g is their value ([source](https://ndownloader.figshare.com/files/36169554), "
+                   "CC BY 4.0, pages 67–68). The last column is one multiplication, protein × 50, in grams per "
+                   "exchange. It cannot show the share of each ingredient, a child's version or a range."))
+        st.markdown(t("**Raw Kayseri manti**"))
+        st.dataframe(read("manti"), hide_index=True)
     st.subheader(t("Where the doubt comes from"))
     table = read("uncertainty")
     table["dish"] = table["dish"].map(names)
@@ -52,5 +76,5 @@ def show_evaluation(dish_names):
     st.subheader(t("Measure these first"))
     st.write(t("Dishes whose upper value is furthest from the lower one:"))
     for row in table.head(3).itertuples():
-        st.write(t("- **{dish}**: the upper value is {ratio:.1f} times the lower one").format(
-            dish=row.dish, ratio=row.high_to_low))
+        st.write(t("- **{dish}**: the upper value is {ratio} times the lower one").format(
+            dish=row.dish, ratio=tenths(row.high_to_low)))

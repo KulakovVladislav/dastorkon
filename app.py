@@ -5,7 +5,7 @@ import pandas as pd
 import streamlit as st
 
 from checks import DataError
-from look import add_style
+from look import PLATE_G, add_style
 from phe import load_data as load_inputs
 from screen_check import show_check_number
 from screen_data import show_data
@@ -16,7 +16,6 @@ from texts import ask_language, choose, t
 
 REPO = "https://github.com/KulakovVladislav/dastorkon"
 LIMIT_PAGE = "https://pmc.ncbi.nlm.nih.gov/articles/PMC5639803/"  # 200–500 мг в день: van Wegberg 2017
-PLATE_G = 200  # порция плова по школьной карте № 370
 
 
 @st.cache_data
@@ -29,15 +28,6 @@ def load_data():
     return dishes, lines, load_inputs(), latam
 
 
-def show_sidebar():
-    """Short facts about the project."""
-    with st.sidebar:
-        st.write(t("Phenylalanine in Central Asian home dishes, from public recipes and USDA data."))
-        st.caption(t("USDA SR Legacy snapshot: April 2018 release."))
-        st.markdown(f"[{t('Code and data')}]({REPO})")
-        st.caption("IndiBros, Bishkek · #BlindSpot2026")
-
-
 def show_cuisine(dishes, lines, latam):
     """The Cuisine switch above the Dishes tab."""
     cuisine = choose(st.radio, "Cuisine", ["Central Asia", "Latin America"], "cuisine", "Central Asia",
@@ -45,29 +35,54 @@ def show_cuisine(dishes, lines, latam):
     if cuisine == "Central Asia":
         show_dishes(dishes, lines, "dastorkon_phe_table.csv", True)
     else:
-        st.info(t("Method test, {n} dishes: the same formulas on other recipes. Recipes not reviewed. "
-                  "Our checks cover Central Asian dishes only.").format(n=len(latam[0])))
+        st.write(t("Method test, {n} dishes: the same formulas on other recipes. Recipes not reviewed. "
+                   "Our checks cover Central Asian dishes only.").format(n=len(latam[0])))
         show_dishes(latam[0], latam[1], "latam_phe_table.csv", False)
 
 
-def show_stakes(dishes):
-    """Why it matters: one plate of plov against the whole day."""
+def day_bar(name, low, high, colour, end):
+    """One bar from low to high on a scale from 0 to end."""
+    return (f"<div>{name}<b>{low:.0f}–{high:.0f} {t('mg')}</b><div class='track'><i style='left:{low / end:.1%};"
+            f"width:{(high - low) / end:.1%};background:{colour}'></i></div></div>")
+
+
+def show_top(dishes):
+    """The header: the question, and one plate of plov against the whole day."""
     plov = dishes.set_index("dish").loc["plov"]
     low, high = (plov[column] * PLATE_G / 100 for column in ["phe_low", "phe_high"])
-    st.markdown(t("A child with classic PKU usually tolerates only [200–500 mg]({link}) of phenylalanine (Phe) **a day**. "
-                  "One {plate} g plate of plov holds **{low:.0f}–{high:.0f} mg**, by our calculation. "
-                  "See how many grams of a home dish hold 50 mg (one *exchange*), and what changes without meat.").format(
-                      link=LIMIT_PAGE, plate=PLATE_G, low=low, high=high))
+    words, bars = st.columns([3, 2], gap="large", vertical_alignment="center")
+    with words:
+        question = t("After a PKU diagnosis: what's for dinner?")
+        lead = t("A child with PKU has to count phenylalanine (Phe), which is in almost all protein. Pick a home dish "
+                 "and see how many grams hold 50 mg, and what changes when you cook it without meat.")
+        warning = t("Not medical advice. Portions are agreed with your dietitian.")
+        st.markdown(f"<h1 class='question'>{question}</h1><p class='lead about'>{lead}</p><p class='lead'><b>{warning}</b></p>",
+                    unsafe_allow_html=True)
+    with bars:
+        limit = t("The whole day, classic PKU: usual limit")
+        plate_name = t("One {n} g plate of plov").format(n=PLATE_G)
+        st.markdown("<div class='day'>" + day_bar(limit, 200, 500, "#FBF3E4", high) + day_bar(plate_name, low, high, "#E0A526", high)
+                    + f"<div class='small'>{t('Phe. Limit: <a href={link}>European guidelines, 2017</a>. Plov: our calculation.').format(link=LIMIT_PAGE)}</div></div>",
+                    unsafe_allow_html=True)
+
+
+def show_foot():
+    """Short facts about the project."""
+    st.markdown(f"<div class='foot'>{t('Phenylalanine in Central Asian home dishes, from public recipes and USDA data.')} "
+                f"<a href='{REPO}'>{t('Code and data')}</a> · IndiBros, Bishkek · #BlindSpot2026</div>", unsafe_allow_html=True)
 
 
 def main():
     """Page header and tabs."""
-    st.set_page_config(page_title="Dastorkon", layout="centered", initial_sidebar_state="collapsed")
+    st.set_page_config(page_title="Dastorkon", layout="wide")
     add_style()
-    ask_language()
-    show_sidebar()
-    st.title("Dastorkon")
-    st.subheader(t("After a PKU diagnosis: what's for dinner?"))
+    hero = st.container(key="hero")
+    with hero:
+        with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center"):
+            brand = st.empty()  # надпись зависит от языка, поэтому заполняем её после переключателя
+            ask_language()
+        brand.markdown(f"<div class='brand'>Dastorkon<span>{t('the cloth a family eats around')}</span></div>",
+                       unsafe_allow_html=True)
     if not os.path.exists("output/dastorkon_phe_table.csv"):
         st.error("Data files not found. Run python phe.py first.")
         st.stop()
@@ -76,8 +91,8 @@ def main():
     except DataError as error:
         st.error(f"Data problem:\n\n{error}")
         st.stop()
-    show_stakes(dishes)
-    st.markdown(t("**Not medical advice. Portions are agreed with your dietitian.**"))
+    with hero:
+        show_top(dishes)
     dishes_tab, my_tab, check_tab, evaluation_tab, data_tab = st.tabs(
         [t(name) for name in ["Dishes", "My recipe", "Check a number", "Evaluation", "Data & method"]])
     with dishes_tab:
@@ -90,6 +105,7 @@ def main():
         show_evaluation(inputs[3])
     with data_tab:
         show_data(lines, inputs[1], inputs[2])
+    show_foot()
 
 
 main()

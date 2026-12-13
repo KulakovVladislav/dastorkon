@@ -1,7 +1,7 @@
 """Tab "My recipe": start from a recipe, change grams, see Phe per portion."""
 import streamlit as st
 
-from look import answer_card, readable, rule_note, still_bars
+from look import answer_card, readable, rule_note, show_cards, still_bars
 from my_pot import PART_WORDS, add_ingredients, my_pot
 from phe import exchange_grams, whole_grams
 from texts import choose, is_russian, t
@@ -10,12 +10,14 @@ from texts import choose, is_russian, t
 def ask_settings():
     """Optional inputs under the answer."""
     st.markdown(t("**Make it yours**"))
-    flour = st.number_input(t("Protein in your flour, g/100 g (empty = ordinary flour)"), 0.0, 20.0, None, 0.1,
-                            key="flour")
-    pot = st.number_input(t("Weight of the cooked food, g, without the pot and without bones (empty = our estimate)"),
-                          100.0, 50000.0, None, 50.0, key="pot")
-    portion = st.number_input(t("Portion, g"), 1.0, 2000.0, 100.0, 10.0, key="portion")
-    limit = st.number_input(t("Daily Phe limit from your dietitian, mg (optional)"), 1.0, 5000.0, None, 10.0, key="limit")
+    left, right = st.columns(2)
+    flour = left.number_input(t("Protein in your flour, g/100 g"), 0.0, 20.0, None, 0.1, key="flour",
+                              placeholder=t("ordinary flour"))
+    pot = right.number_input(t("Cooked weight, g, no pot, no bones"), 100.0, 50000.0, None, 50.0, key="pot",
+                             placeholder=t("our estimate"))
+    portion = left.number_input(t("Portion, g"), 1.0, 2000.0, 100.0, 10.0, key="portion")
+    limit = right.number_input(t("Daily Phe limit, mg"), 1.0, 5000.0, None, 10.0, key="limit",
+                               placeholder=t("from your dietitian"))
     st.caption(t("50 mg is a counting unit, not a recommended amount. Your dietitian sets the limit."))
     return flour, pot, portion, limit
 
@@ -51,31 +53,32 @@ def show_result(totals, portion, limit, without_meat):
     """Two cards: grams per exchange and Phe in the portion."""
     low, mid, high = (totals[level]["phe_per_100g"] * portion / 100 for level in ["low", "mid", "high"])
     grams = exchange_grams(totals["high"]["phe_per_100g"])
-    left, right = st.columns(2)
-    with left:
-        notes = [t("cautious end of the range")]
-        if totals["high"]["protein_per_100g"] > 0:
-            notes.append(rule_note(totals["high"]["protein_per_100g"]))
-        notes.append(t("cooked separately — not a portion picked out of the shared pot" if without_meat
-                       else "the family pot"))
-        answer_card(t("1 exchange (50 mg Phe)"), t("≈ {n} g").format(n=whole_grams(grams)) if grams else t("no Phe"),
-                    notes, "child" if without_meat else "")
-    with right:
-        notes = [t("middle value; up to <b>{high:.0f} mg</b> at the cautious end").format(high=high),
-                 t("range {low:.0f}–{high:.0f} mg · calculated, not measured").format(low=low, high=high)]
-        if limit:
-            notes.append(t("<b>{share:.0%}</b> of the daily limit, counted at the upper end").format(share=high / limit))
-        answer_card(t("Phe in {n:.0f} g").format(n=portion), t("{n:.0f} mg").format(n=mid), notes)
+    notes = [t("cautious end of the range")]
+    if totals["high"]["protein_per_100g"] > 0:
+        notes.append(rule_note(totals["high"]["protein_per_100g"]))
+    notes.append(t("cooked separately — not a portion picked out of the shared pot" if without_meat else "the family pot"))
+    exchange = answer_card(t("1 exchange (50 mg Phe)"), t("≈ {n} g").format(n=whole_grams(grams)) if grams else t("no Phe"),
+                           t("holds 50 mg of Phe:<br>one <b>exchange</b>") if grams else "",
+                           notes, "child" if without_meat else "", grams)
+    notes = [t("range {low:.0f}–{high:.0f} mg · calculated, not measured").format(low=low, high=high)]
+    if limit:
+        notes.append(t("<b>{share:.0%}</b> of the daily limit, counted at the upper end").format(share=high / limit))
+    portion_card = answer_card(t("Phe in {n:.0f} g").format(n=portion), t("{n:.0f} mg").format(n=mid),
+                               t("middle value; up to <b>{high:.0f} mg</b> at the cautious end").format(high=high), notes, "word")
+    show_cards(exchange, portion_card)
     st.caption(t("Not medical advice. A number here does not make a dish allowed — ask your dietitian."))
 
 
 def show_my_recipe(recipes, ingredients, factors, dish_names):
     """The whole tab."""
-    recipe = ask_recipe(recipes, ingredients, dish_names)
-    without_meat = st.checkbox(t("Cook without meat, egg and pulses"), key="without meat")
-    st.caption(t("Without meat is not without phenylalanine: rice, flour and vegetables still count."))
-    answer = st.container()  # место для ответа: он стоит выше полей, от которых зависит
-    flour, pot, portion, limit = ask_settings()
+    left, right = st.columns([5, 6], gap="large")
+    with left:
+        recipe = ask_recipe(recipes, ingredients, dish_names)
+    with right:
+        without_meat = st.toggle(t("**Cook without meat, egg and pulses**"), key="without meat")
+        st.caption(t("Without meat is not without phenylalanine: rice, flour and vegetables still count."))
+        answer = st.container()  # место для ответа: он стоит выше полей, от которых зависит
+        flour, pot, portion, limit = ask_settings()
     if recipe["grams"].sum() == 0:
         answer.info(t("Enter at least one ingredient."))
         return
@@ -89,4 +92,5 @@ def show_my_recipe(recipes, ingredients, factors, dish_names):
     with answer:
         show_result(totals, portion, limit, without_meat)
     pot = lines.groupby(lines["ingredient"].map(readable))["phe_mg"].sum().sort_values(ascending=False).reset_index()
+    st.markdown(t("**Where the phenylalanine comes from**"))
     still_bars(pot, "ingredient", "phe_mg", t("mg Phe in the whole pot"))

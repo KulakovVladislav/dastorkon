@@ -3,13 +3,13 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from look import readable
+from look import readable, show_chart_wide
 from texts import t
 
 MEAT = ["lamb", "lamb_ground", "lamb_heart", "lamb_liver", "lamb_kidney", "beef", "beef_ground",
         "salted_beef", "horse", "chicken_cooked"]
 GRAIN_WORDS = ["rice", "flour", "noodles"]
-COLOURS = {"meat": "#A8481F", "rice or flour": "#E0A526", "other food": "#4F6B2E", "all the rest": "#8A857C"}
+COLOURS = {"meat": "#A8481F", "rice or flour": "#E0A526", "other food": "#4C7420", "all the rest": "#8A857C"}
 
 
 def food_group(ingredient):
@@ -53,12 +53,12 @@ def show_shares(lines, dish_name):
         "percent": percents.values,
         "label": [f"{value}%" for value in percents.values],
         "group": [t("all the rest" if name == "other" else food_group(name)) for name in percents.index]})
-    base = alt.Chart(table).encode(
+    base = alt.Chart(table, height=alt.Step(30)).encode(
         y=alt.Y("ingredient:N", sort=None, title=None),
         x=alt.X("percent:Q", axis=None, scale=alt.Scale(domain=[0, 112])))
     colour = alt.Color("group:N", title=None, legend=alt.Legend(orient="bottom", columns=2),
                        scale=alt.Scale(domain=[t(name) for name in COLOURS], range=list(COLOURS.values())))
-    bars = base.mark_bar().encode(color=colour)
-    labels = base.mark_text(align="left", dx=4).encode(text="label:N")
-    st.altair_chart(bars + labels)
+    bars = base.mark_bar(height=18, cornerRadiusEnd=4).encode(color=colour)
+    labels = base.mark_text(align="left", dx=6, fontSize=14, color="#22201C").encode(text="label:N")
+    show_chart_wide(bars + labels)
     st.caption(t("Share in each recipe, averaged over the recipes of this dish."))

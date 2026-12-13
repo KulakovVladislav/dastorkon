@@ -2,6 +2,7 @@
 import pandas as pd
 import streamlit as st
 
+from look import show_stats
 from texts import is_russian, t
 
 REPO = "https://github.com/KulakovVladislav/dastorkon"
@@ -19,10 +20,11 @@ def phe_by_origin(lines, ingredients):
 
 def show_downloads():
     """The open tables."""
-    for name, label in [("dastorkon_phe_table.csv", "Dish table (CSV)"),
-                        ("dastorkon_lines.csv", "Every recipe line (CSV)")]:
-        with open("output/" + name, "rb") as f:
-            st.download_button(t(label), f.read(), name, "text/csv")
+    with st.container(horizontal=True):
+        for name, label in [("dastorkon_phe_table.csv", "Dish table (CSV)"),
+                            ("dastorkon_lines.csv", "Every recipe line (CSV)")]:
+            with open("output/" + name, "rb") as f:
+                st.download_button(t(label), f.read(), name, "text/csv")
 
 
 def show_data(lines, ingredients, factors):
@@ -31,8 +33,8 @@ def show_data(lines, ingredients, factors):
              "Food values: USDA FoodData Central SR Legacy, April 2018 release."))
     show_downloads()
     st.subheader(t("Where the Phe values come from"))
-    for origin, share in phe_by_origin(lines, ingredients).items():
-        st.write(t("- {share:.0%} of the Phe in our recipes: {origin}").format(share=share, origin=t(origin)))
+    show_stats([(f"{share:.0%}", t(origin)) for origin, share in phe_by_origin(lines, ingredients).items()])
+    st.caption(t("Share of all the Phe in our recipes."))
     st.subheader(t("Kitchen factors"))
     st.dataframe(factors.reset_index(), hide_index=True)
     st.subheader(t("Our assumptions"))

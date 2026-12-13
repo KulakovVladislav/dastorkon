@@ -6,10 +6,10 @@ import pandas as pd
 import streamlit as st
 
 from kitchen_card import card_html
-from look import answer_card, readable, rule_note, source_line
+from look import PLATE_G, answer_card, readable, rule_note, show_cards, show_chart_wide, source_line
 from phe import CLINIC_RULE, whole_grams
 from share_chart import show_shares
-from texts import choose, is_russian, t
+from texts import choose, is_russian, t, tenths
 
 USDA_PAGE = "https://fdc.nal.usda.gov/fdc-app.html#/food-details/{}/nutrients"
 
@@ -24,34 +24,43 @@ def dish_label(row):
     return " · ".join(str(row[key]) for key in ["en", "ru", "ky"] if pd.notna(row[key]) and row[key] != "")
 
 
+def show_title(dish):
+    """The dish in three languages and what the numbers are made of."""
+    others = " · ".join(name for name in dict.fromkeys(dish_label(dish).split(" · ")) if name != dish_name(dish))
+    facts = [t("1 recipe" if dish["n_recipes"] == 1 else "{n} recipes").format(n=dish["n_recipes"]),
+             t("{low:.0f}–{high:.0f} mg Phe per 100 g · calculated, not measured").format(
+                 low=dish["phe_low"], high=dish["phe_high"])]
+    if dish["n_recipes"] == 1:
+        facts.append(t("one recipe only — the range does not cover other recipes"))
+    if dish["share_estimated"] > 0:
+        facts.append(t("≈ {share:.0%} of its Phe is estimated from protein").format(share=dish["share_estimated"]))
+    st.markdown(f"<h2 class='dish-name'>{dish_name(dish)}<i>{others}</i></h2>{' · '.join(facts)}",
+                unsafe_allow_html=True)
+
+
 def show_answers(dish, removed_food):
     """Two cards: the family dish and the child's version."""
-    left, right = st.columns(2)
-    notes = [t("cautious end of our range: {low}–{high} g").format(
-                 low=whole_grams(dish["exchange_g_cautious"]), high=whole_grams(dish["exchange_g_max"])),
-             t("{low:.0f}–{high:.0f} mg Phe per 100 g · calculated, not measured").format(
-                 low=dish["phe_low"], high=dish["phe_high"]),
-             t("1 recipe" if dish["n_recipes"] == 1 else "{n} recipes").format(n=dish["n_recipes"]),
-             rule_note(dish["protein_high"])]
-    if dish["n_recipes"] == 1:
-        notes.append(t("one recipe only — the range does not cover other recipes"))
-    if dish["share_estimated"] > 0:
-        notes.append(t("≈ {share:.0%} of its Phe is estimated from protein").format(share=dish["share_estimated"]))
-    with left:
-        answer_card(t("1 exchange (50 mg Phe) of the family dish"),
-                    t("≈ {n} g").format(n=whole_grams(dish["exchange_g_cautious"])), notes)
-    with right:
-        heading = t("Cooked separately without meat, egg, pulses")
-        if "mostly_meat" in str(dish["flags"]):
-            answer_card(heading, t("mostly {food}").format(food=t(removed_food)),
-                        [t("no child's version: over 40% of the raw weight would be removed")])
-        else:
-            answer_card(heading, t("≈ {n} g").format(n=whole_grams(dish["child_exchange_g_cautious"])),
-                        [t("range: {low}–{high} g per 1 exchange").format(
-                            low=whole_grams(dish["child_exchange_g_cautious"]),
-                            high=whole_grams(dish["child_exchange_g_max"])),
-                         rule_note(dish["child_protein_high"]),
-                         t("a separate pot — not a portion picked out of the shared one")], "child")
+    under = t("holds 50 mg of Phe:<br>one <b>exchange</b>")
+    family, child = dish["exchange_g_cautious"], dish["child_exchange_g_cautious"]
+    left = answer_card(t("From the family pot"), t("≈ {n} g").format(n=whole_grams(family)), under,
+                       [t("cautious end of our range: {low}–{high} g").format(
+                           low=whole_grams(family), high=whole_grams(dish["exchange_g_max"])),
+                        rule_note(dish["protein_high"])], grams=family)
+    heading = t("Cooked separately without meat, egg, pulses")
+    if "mostly_meat" in str(dish["flags"]):
+        right = answer_card(heading, t("mostly {food}").format(food=t(removed_food)),
+                            t("no child's version: over 40% of the raw weight would be removed"), [], "word")
+    else:
+        notes = [t("cautious end of our range: {low}–{high} g").format(
+                     low=whole_grams(child), high=whole_grams(dish["child_exchange_g_max"])),
+                 rule_note(dish["child_protein_high"]),
+                 t("a separate pot — not a portion picked out of the shared one")]
+        if child / family >= 1.1:  # у боорсока мяса нет: сравнивать нечего
+            notes.insert(0, t("<b>{n} times more food</b> for the same 50 mg").format(n=tenths(child / family)))
+        right = answer_card(heading, t("≈ {n} g").format(n=whole_grams(child)), under, notes, "child", child)
+    show_cards(left, right)
+    st.caption(t("The coloured slice is that many grams of a {plate} g portion. 50 mg is a counting unit, "
+                 "not a recommended amount.").format(plate=PLATE_G))
 
 
 def show_caveat():
@@ -87,20 +96,27 @@ def show_lines(lines):
 
 
 def show_chart(dishes):
-    """Range bar and middle point for every dish."""
-    dishes = dishes.assign(name=[dish_name(row) for _, row in dishes.iterrows()])
-    base = alt.Chart(dishes).encode(y=alt.Y("name:N", sort=alt.SortField("phe_mid"), title=None))
-    bars = base.mark_rule(strokeWidth=8, color="#E0A526").encode(
-        x=alt.X("phe_low:Q", title=t("mg phenylalanine per 100 g")), x2="phe_high:Q",
-        tooltip=["name", "phe_low", "phe_mid", "phe_high"])
-    points = base.mark_point(filled=True, size=90, color="#A8481F", opacity=1).encode(x="phe_mid:Q")
-    st.altair_chart(bars + points)
+    """Range bar, middle point and grams per exchange for every dish."""
+    dishes = dishes.assign(name=[dish_name(row) for _, row in dishes.iterrows()],
+                           grams=[t("{n} g").format(n=whole_grams(value)) for value in dishes["exchange_g_cautious"]])
+    tooltip = [alt.Tooltip("name", title=t("dish")), alt.Tooltip("phe_low", title=t("low"), format=".0f"),
+               alt.Tooltip("phe_mid", title=t("middle"), format=".0f"), alt.Tooltip("phe_high", title=t("high"), format=".0f")]
+    base = alt.Chart(dishes, height=alt.Step(34)).encode(
+        y=alt.Y("name:N", sort=alt.SortField("phe_mid"), title=None), tooltip=tooltip)
+    bars = base.mark_bar(height=12, cornerRadius=4, color="#E0A526").encode(
+        x=alt.X("phe_low:Q", title=t("mg phenylalanine per 100 g")), x2="phe_high:Q")
+    points = base.mark_point(filled=True, size=110, color="#A8481F", opacity=1, stroke="#FAF7F0", strokeWidth=2).encode(
+        x="phe_mid:Q")
+    grams = base.mark_text(align="left", dx=8, fontSize=14, fontWeight=700, color="#22201C").encode(
+        x="phe_high:Q", text="grams:N")
+    show_chart_wide(bars + points + grams)
+    st.caption(t("Bar: lowest to highest value over the recipes; dot: the middle. Number: grams in one 50 mg exchange, cautious end."))
 
 
 def show_all_dishes(dishes, table_file, removed_food):
     """Table or chart of all dishes, with a download button."""
     st.subheader(t("All dishes"))
-    view = choose(st.radio, t("View"), ["Table", "Chart"], "view", "Table", horizontal=True,
+    view = choose(st.radio, t("View"), ["Chart", "Table"], "view", "Chart", horizontal=True,
                   label_visibility="collapsed", format_func=t)
     if view == "Chart":
         show_chart(dishes)
@@ -114,28 +130,39 @@ def show_all_dishes(dishes, table_file, removed_food):
                          "no meat, g": t("mostly {food}").format(food=t(removed_food)) if pd.isna(child) else f"{whole_grams(child)}",
                          "recipes": dish["n_recipes"]})
         st.table(pd.DataFrame(rows).rename(columns=t).set_index(t("dish")))  # st.table переносит строки: видны все колонки
-    st.caption(t("Brackets mark calculated values. Grams per exchange use the upper Phe value."))
+        st.caption(t("Brackets mark calculated values. Grams per exchange use the upper Phe value."))
     with open("output/" + table_file, "rb") as f:
         st.download_button(t("Download data (CSV)"), f.read(), table_file, "text/csv")
 
 
+def show_kitchen_card(dish):
+    """The page a family takes home, in Russian."""
+    card = card_html(dish, datetime.date.today().isoformat())
+    st.markdown(t("**Take it to the kitchen**"))
+    st.write(t("One page in Russian with these numbers, for the family and the dietitian."))
+    st.download_button(t("Save or print the card"), card, f"dastorkon_{dish['en'].lower()}.html", "text/html", type="primary")
+    with st.expander(t("Read the card here")):
+        st.html(card)
+
+
 def show_dishes(dishes, lines, table_file, central_asia):
     """The whole tab."""
-    ids = list(dishes["dish"])
-    labels = {row["dish"]: dish_label(row) for _, row in dishes.iterrows()}
-    chosen = st.selectbox(t("Dish"), ids, index=ids.index("plov") if central_asia else 0, format_func=labels.get,
-                          key="dish " + table_file)
+    names = {row["dish"]: dish_name(row) for _, row in dishes.iterrows()}
+    ids = sorted(names, key=lambda dish_id: dish_id != "plov")  # плов первым, остальные как в таблице
+    chosen = choose(st.pills, t("Dish"), ids, "dish " + table_file, ids[0], format_func=names.get, required=True,
+                    label_visibility="collapsed")
     dish = dishes.set_index("dish").loc[chosen]
     removed_food = "meat" if central_asia else "pulses"  # в gallo pinto убирают бобы, не мясо
+    show_title(dish)
     show_answers(dish, removed_food)
     show_caveat()
-    show_shares(lines[lines["dish"] == chosen], dish_name(dish))
-    source_line(dish["n_recipes"])
+    chart, card_place = st.columns([3, 2], gap="large")
+    with chart:
+        show_shares(lines[lines["dish"] == chosen], dish_name(dish))
     if central_asia:  # памятка на русском есть только для блюд Центральной Азии
-        card = card_html(dish, datetime.date.today().isoformat())
-        with st.expander(t("Kitchen card for the family, in Russian · Памятка на кухню")):
-            st.html(card)
-            st.download_button(t("Save or print the card"), card, f"dastorkon_{chosen}.html", "text/html")
+        with card_place:
+            show_kitchen_card(dish)
+    source_line(dish["n_recipes"])
     with st.expander(t("How this number is calculated")):
         dish_lines = lines[lines["dish"] == chosen].copy()
         dish_lines["fdc_id_link"] = dish_lines["fdc_mid"].map(USDA_PAGE.format)

@@ -6,13 +6,14 @@ secondaryBackgroundColor = "#F2EDE3"
 textColor = "#22201C"
 linkColor = "#A8481F"
 borderColor = "#E4DED2"
-chartCategoricalColors = ["#A8481F", "#E0A526", "#4F6B2E"]
+chartCategoricalColors = ["#A8481F", "#E0A526", "#4C7420"]
 baseRadius = "6px"
 font = "Inter, sans-serif"
 
 [[theme.fontFaces]]
 family = "Inter"
 url = "app/static/fonts/Inter.ttf"
+weight = "100 900"
 
 [client]
 toolbarMode = "minimal"

@@ -7,17 +7,8 @@ LANGUAGES = ["English", "Русский"]
 RU = {
     # app.py
     "After a PKU diagnosis: what's for dinner?": "После диагноза ФКУ: что на ужин?",
-    "A child with classic PKU usually tolerates only [200–500 mg]({link}) of phenylalanine (Phe) **a day**. "
-    "One {plate} g plate of plov holds **{low:.0f}–{high:.0f} mg**, by our calculation. "
-    "See how many grams of a home dish hold 50 mg (one *exchange*), and what changes without meat.":
-        "Ребёнку с классической ФКУ обычно можно только [200–500 мг]({link}) фенилаланина (ФА) **в день**. "
-        "В одной порции плова, {plate} г, по нашему расчёту **{low:.0f}–{high:.0f} мг**. "
-        "Здесь видно, сколько граммов домашнего блюда содержат 50 мг (один *обмен*) и что меняется без мяса.",
-    "**Not medical advice. Portions are agreed with your dietitian.**":
-        "**Это не медицинская рекомендация. Порции согласуйте с диетологом.**",
     "Phenylalanine in Central Asian home dishes, from public recipes and USDA data.":
         "Фенилаланин в домашних блюдах Центральной Азии: открытые рецепты и данные USDA.",
-    "USDA SR Legacy snapshot: April 2018 release.": "Данные USDA SR Legacy: выпуск апреля 2018 года.",
     "Code and data": "Код и данные",
     "Dishes": "Блюда", "My recipe": "Мой рецепт", "Check a number": "Проверить число",
     "Evaluation": "Проверки", "Data & method": "Данные и метод",
@@ -36,7 +27,6 @@ RU = {
     # screen_dishes.py
     "Dish": "Блюдо",
     "≈ {n} g": "≈ {n} г",
-    "1 exchange (50 mg Phe) of the family dish": "1 обмен (50 мг ФА) семейного блюда",
     "cautious end of our range: {low}–{high} g": "осторожный край диапазона: {low}–{high} г",
     "{low:.0f}–{high:.0f} mg Phe per 100 g · calculated, not measured":
         "{low:.0f}–{high:.0f} мг ФА в 100 г · расчёт, не измерение",
@@ -48,7 +38,6 @@ RU = {
     "mostly {food}": "в основном {food}", "meat": "мясо", "pulses": "бобовые",
     "no child's version: over 40% of the raw weight would be removed":
         "детской версии нет: пришлось бы убрать больше 40% сырого веса",
-    "range: {low}–{high} g per 1 exchange": "диапазон: {low}–{high} г на 1 обмен",
     "a separate pot — not a portion picked out of the shared one":
         "готовится в отдельной кастрюле, а не выбирается из общего казана",
     "**“Cautious” means the upper end of our recipes, not a guarantee.** In our only laboratory check "
@@ -73,7 +62,6 @@ RU = {
     "Brackets mark calculated values. Grams per exchange use the upper Phe value.":
         "В скобках расчётные значения. Граммы на обмен посчитаны по верхнему значению ФА.",
     "Download data (CSV)": "Скачать данные (CSV)",
-    "Kitchen card for the family, in Russian · Памятка на кухню": "Памятка на кухню",
     "Save or print the card": "Сохранить или распечатать памятку",
     "How this number is calculated": "Как получено это число",
     # share_chart.py
@@ -85,11 +73,7 @@ RU = {
         "Доля в каждом рецепте, в среднем по рецептам блюда.",
     # screen_my_recipe.py
     "**Make it yours**": "**Под вашу кухню**",
-    "Protein in your flour, g/100 g (empty = ordinary flour)": "Белок в вашей муке, г/100 г (пусто = обычная мука)",
-    "Weight of the cooked food, g, without the pot and without bones (empty = our estimate)":
-        "Вес готовой еды, г, без посуды и без костей (пусто = наша оценка)",
     "Portion, g": "Порция, г",
-    "Daily Phe limit from your dietitian, mg (optional)": "Дневной лимит ФА от диетолога, мг (по желанию)",
     "50 mg is a counting unit, not a recommended amount. Your dietitian sets the limit.":
         "50 мг — единица счёта, а не рекомендованное количество. Лимит назначает диетолог.",
     "{dish} · recipe {name}": "{dish} · рецепт {name}",
@@ -113,7 +97,6 @@ RU = {
     "Phe in {n:.0f} g": "ФА в {n:.0f} г", "{n:.0f} mg": "{n:.0f} мг",
     "Not medical advice. A number here does not make a dish allowed — ask your dietitian.":
         "Это не медицинская рекомендация. Число не значит, что блюдо разрешено: спросите диетолога.",
-    "Cook without meat, egg and pulses": "Готовить без мяса, яиц и бобовых",
     "Without meat is not without phenylalanine: rice, flour and vegetables still count.":
         "Без мяса — не значит без фенилаланина: рис, мука и овощи тоже считаются.",
     "Enter at least one ingredient.": "Введите хотя бы один продукт.",
@@ -122,18 +105,10 @@ RU = {
     "Nothing is left in this version.": "В этой версии ничего не осталось.",
     "mg Phe in the whole pot": "мг ФА во всём казане",
     # screen_check.py
-    "Found a phenylalanine (Phe) figure on a website? Compare it with the protein on the same page.":
-        "Нашли в интернете число фенилаланина (ФА)? Сравните его с белком на той же странице.",
-    "Try 4 and 9: a [baursak page]({link}) gives 4 mg of Phe next to 9 g of protein. "
-    "We opened 8 calculator pages with Central Asian dishes, and 3 of them fail this check.":
-        "Попробуйте 4 и 9: на [странице о баурсаках]({link}) указаны 4 мг ФА при 9 г белка. "
-        "Мы открыли 8 страниц калькуляторов с блюдами Центральной Азии, 3 из них не проходят эту проверку.",
     "Phe, mg per 100 g": "ФА, мг в 100 г", "Protein, g per 100 g": "Белок, г в 100 г",
-    "for example 4": "например, 4", "for example 9": "например, 9",
     "Enter both numbers.": "Введите оба числа.",
     "Too little protein to check this way (under 1 g per 100 g).":
         "Слишком мало белка для такой проверки (меньше 1 г в 100 г).",
-    "That is {ratio:.0f} mg of Phe per 1 g of protein.": "Это {ratio:.0f} мг ФА на 1 г белка.",
     "⚠ Outside the {low:.0f}–{high:.0f} mg per g range that covers over 97% of foods — check before using.":
         "⚠ Вне диапазона {low:.0f}–{high:.0f} мг на 1 г, в который попадают более 97% продуктов. "
         "Проверьте, прежде чем использовать.",
@@ -146,14 +121,6 @@ RU = {
     "No Central Asian dish has been measured in a laboratory for this project.":
         "Что мы смогли проверить и что получилось. "
         "Ни одно блюдо Центральной Азии для этого проекта в лаборатории не измеряли.",
-    "- **Cooking arithmetic:** {a} of {b} foods inside our range in the first set, {c} of {d} in the second.\n"
-    "- **Against the Kyrgyz food table (protein):** {e} of {f} dishes inside.\n"
-    "- **The only laboratory value for a whole dish:** {lab:.0f} mg of Phe, above our {low:.0f}–{high:.0f} mg. "
-    "So our cautious end is not a guarantee.":
-        "- **Изменение веса при готовке:** в первом наборе в диапазон попали {a} продукта из {b}, во втором {c} из {d}.\n"
-        "- **Сравнение с кыргызской таблицей (белок):** в диапазоне {e} блюда из {f}.\n"
-        "- **Единственное лабораторное значение целого блюда:** {lab:.0f} мг ФА, выше наших {low:.0f}–{high:.0f} мг. "
-        "Значит, осторожный край — не гарантия.",
     "Against the Kyrgyz table 2022, protein per 100 g": "Сравнение с кыргызской таблицей 2022 года, белок в 100 г",
     "protein_100g is their value ([source](https://ndownloader.figshare.com/files/36169554), "
     "CC BY 4.0, pages 67–68). The last column is one multiplication, protein × 50, in grams per "
@@ -161,7 +128,6 @@ RU = {
         "protein_100g — их значение ([источник](https://ndownloader.figshare.com/files/36169554), "
         "CC BY 4.0, стр. 67–68). Последний столбец — одно умножение, белок × 50, в граммах на обмен. "
         "Оно не показывает долю каждого продукта, детскую версию и диапазон.",
-    "Raw Kayseri manti": "Сырые манты Кайсери",
     "Where the doubt comes from": "Откуда берётся неточность",
     "Width of the range, mg Phe per 100 g, when only one thing changes.":
         "Ширина диапазона, мг ФА в 100 г, если меняется только одно.",
@@ -169,7 +135,7 @@ RU = {
     "mg Phe per 100 g": "мг ФА в 100 г",
     "Measure these first": "Что измерить первым",
     "Dishes whose upper value is furthest from the lower one:": "Блюда, у которых верх сильнее всего отличается от низа:",
-    "- **{dish}**: the upper value is {ratio:.1f} times the lower one": "- **{dish}**: верх больше низа в {ratio:.1f} раза",
+    "- **{dish}**: the upper value is {ratio} times the lower one": "- **{dish}**: верх больше низа в {ratio} раза",
     # screen_data.py
     "Units: mg of phenylalanine (Phe) per 100 g of the cooked dish; 1 exchange = 50 mg. "
     "Food values: USDA FoodData Central SR Legacy, April 2018 release.":
@@ -177,7 +143,6 @@ RU = {
         "Состав продуктов: USDA FoodData Central SR Legacy, выпуск апреля 2018 года.",
     "Dish table (CSV)": "Таблица блюд (CSV)", "Every recipe line (CSV)": "Все строки рецептов (CSV)",
     "Where the Phe values come from": "Откуда значения ФА",
-    "- {share:.0%} of the Phe in our recipes: {origin}": "- {share:.0%} ФА в наших рецептах: {origin}",
     "USDA value, not marked as analysed": "значение USDA без пометки об анализе",
     "analysed in a laboratory (USDA code A)": "измерено в лаборатории (код A в USDA)",
     "estimated from protein": "оценено по белку",
@@ -198,6 +163,69 @@ RU = {
         "Код: MIT. Наши таблицы: CC BY 4.0. Данные USDA: CC0. Кыргызская таблица состава 2022: CC BY 4.0. "
         "Шрифт Inter: SIL Open Font License. Рецепты: только количества продуктов, у каждого ссылка на страницу.",
     "How to cite": "Как ссылаться",
+    # тарелка, карточки и шапка
+    "the cloth a family eats around": "скатерть, за которой ест вся семья",
+    "A child with PKU has to count phenylalanine (Phe), which is in almost all protein. Pick a home dish "
+    "and see how many grams hold 50 mg, and what changes when you cook it without meat.":
+        "Ребёнку с ФКУ нужно считать фенилаланин (ФА), он есть почти в любом белке. Выберите домашнее блюдо "
+        "и посмотрите, сколько граммов содержат 50 мг и что меняется, если готовить без мяса.",
+    "Not medical advice. Portions are agreed with your dietitian.":
+        "Это не медицинская рекомендация. Порции согласуйте с диетологом.",
+    "mg": "мг", "{n} g": "{n} г", "{n} mg": "{n} мг", "{a} of {b}": "{a} из {b}",
+    "The whole day, classic PKU: usual limit": "Весь день, классическая ФКУ: обычный лимит",
+    "One {n} g plate of plov": "Одна тарелка плова, {n} г",
+    "Phe. Limit: <a href={link}>European guidelines, 2017</a>. Plov: our calculation.":
+        "ФА. Лимит: <a href={link}>европейское руководство, 2017</a>. Плов: наш расчёт.",
+    "{n} g of a {plate} g portion": "{n} г из порции {plate} г",
+    "holds 50 mg of Phe:<br>one <b>exchange</b>": "содержат 50 мг ФА:<br>один <b>обмен</b>",
+    "From the family pot": "Из семейного казана",
+    "<b>{n} times more food</b> for the same 50 mg": "<b>в {n} раза больше еды</b> на те же 50 мг",
+    "The coloured slice is that many grams of a {plate} g portion. 50 mg is a counting unit, "
+    "not a recommended amount.":
+        "Закрашенный кусочек — столько граммов от порции {plate} г. 50 мг — единица счёта, "
+        "а не рекомендованное количество.",
+    "**Take it to the kitchen**": "**Возьмите на кухню**",
+    "One page in Russian with these numbers, for the family and the dietitian.":
+        "Одна страница с этими числами: для семьи и для разговора с диетологом.",
+    "Read the card here": "Прочитать памятку здесь",
+    "low": "низ", "middle": "середина", "high": "верх",
+    "Bar: lowest to highest value over the recipes; dot: the middle. Number: grams in one 50 mg exchange, cautious end.":
+        "Полоса — от низа до верха по рецептам, точка — середина. Число — граммы в одном обмене 50 мг, осторожный край.",
+    # новые надписи в «Моём рецепте»
+    "**Cook without meat, egg and pulses**": "**Готовить без мяса, яиц и бобовых**",
+    "Protein in your flour, g/100 g": "Белок в вашей муке, г/100 г", "ordinary flour": "обычная мука",
+    "Cooked weight, g, no pot, no bones": "Вес готового, г, без посуды и костей", "our estimate": "наша оценка",
+    "Daily Phe limit, mg": "Дневной лимит ФА, мг", "from your dietitian": "от диетолога",
+    # новые надписи в «Проверить число»
+    "Can you trust a number from the internet?": "Можно ли верить числу из интернета?",
+    "Protein is made of amino acids, and phenylalanine (Phe) is one of them. So the two figures must fit "
+    "each other. Type both from the same page.":
+        "Белок состоит из аминокислот, и фенилаланин (ФА) — одна из них. Поэтому эти два числа должны "
+        "подходить друг к другу. Введите оба с одной страницы.",
+    "4 and 9 come from a real [baursak page]({link}). We opened 8 calculator pages with Central Asian "
+    "dishes, and 3 of them fail this check.":
+        "4 и 9 взяты с настоящей [страницы о баурсаках]({link}). Мы открыли 8 страниц калькуляторов с блюдами "
+        "Центральной Азии, 3 из них не проходят эту проверку.",
+    "of Phe per 1 g of protein": "ФА на 1 г белка",
+    # новые надписи в «Проверках» и «Данных»
+    "is the only laboratory value for a whole dish (raw manti). Ours is lower: "
+    "{low:.0f}–{high:.0f} mg. So our cautious end is not a guarantee.":
+        "— единственное лабораторное значение целого блюда (сырые манты). Наше ниже: "
+        "{low:.0f}–{high:.0f} мг. Значит, осторожный край — не гарантия.",
+    "dishes of the Kyrgyz food table fall inside our protein range":
+        "блюд из кыргызской таблицы попали в наш диапазон белка",
+    "foods inside our range: cooking arithmetic, first set": "продуктов в диапазоне: вес при готовке, первый набор",
+    "foods inside our range: cooking arithmetic, second set": "продуктов в диапазоне: вес при готовке, второй набор",
+    "inside our range": "внутри нашего диапазона", "outside": "вне диапазона",
+    "g of protein per 100 g": "г белка в 100 г",
+    "ours, low": "наш низ", "ours, high": "наш верх", "Kyrgyz table": "кыргызская таблица",
+    "Bar: our range. Mark: the figure in the Kyrgyz table, which is calculated too, not measured.":
+        "Полоса — наш диапазон. Метка — число из кыргызской таблицы; оно тоже расчётное, не измеренное.",
+    "Every check, with its weak side": "Все проверки и их слабые места",
+    "Numbers behind these checks": "Числа этих проверок",
+    "**The Kyrgyz table in numbers**": "**Кыргызская таблица в числах**",
+    "**Raw Kayseri manti**": "**Сырые манты Кайсери**",
+    "Share of all the Phe in our recipes.": "Доля всего ФА в наших рецептах.",
 }
 
 FOODS_RU = {
@@ -234,6 +262,12 @@ def is_russian():
 def t(text):
     """Return the phrase in the chosen language; a phrase without a translation stays English."""
     return RU.get(text, text) if is_russian() else text
+
+
+def tenths(number):
+    """One digit after the point; Russian writes a comma."""
+    text = f"{number:.1f}"
+    return text.replace(".", ",") if is_russian() else text
 
 
 def ask_language():

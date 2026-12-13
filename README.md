@@ -15,7 +15,7 @@ A child with phenylketonuria (PKU) counts phenylalanine (Phe), found in almost a
 
 **App and 2-minute video:** links will be added here before submission · [Run it yourself](#how-to-run) · [Dish table (CSV)](output/dastorkon_phe_table.csv) · [Full evidence and search log](docs/details.md)
 
-![Dishes tab: plov, 11 g per exchange, 37 g cooked without meat](docs/dishes.jpg)
+<img src="docs/dishes.jpg" width="70%" alt="Dishes tab: the coloured slice of a plate shows 11 g of plov per exchange, 37 g when cooked without meat"> <img src="docs/phone.jpg" width="26%" alt="The same tab on a phone">
 
 ## Importance
 **After the headlines.** In December 2023 Kyrgyzstan's news warned that PKU can cause brain damage and reported that newborn screening had begun ([24.kg](https://24.kg/english/281449_Kyrgyzstan_starts_conducting_neonatal_screening_for_phenylketonuria_/)). A test only finds the child; the diet protects the brain. Too much Phe over childhood costs IQ points even in treated children ([van Wegberg 2017](https://pmc.ncbi.nlm.nih.gov/articles/PMC5639803/)).
